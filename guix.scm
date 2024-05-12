@@ -48,9 +48,6 @@
              (gnu packages libffi)
              (gnu packages machine-learning)
              (gnu packages pkg-config)
-             (gnu packages python)
-             (gnu packages python-science)
-             (gnu packages python-xyz)
              (gnu packages swig)
              (gnu packages texinfo)
              (ice-9 match))
@@ -128,10 +125,7 @@
             (add-after 'install  'install-main
               (lambda _
                 (copy-file "bin/main" (string-append #$output "/bin/llama")))))))
-      (inputs (list python))
       (native-inputs (list pkg-config))
-      (propagated-inputs
-       (list python-numpy  python-sentencepiece))
       (properties '((tunable? . #true))) ;use AVX512, FMA, etc. when available
       (home-page "https://github.com/ggerganov/llama.cpp")
       (synopsis "Port of Facebook's LLaMA model in C/C++")
