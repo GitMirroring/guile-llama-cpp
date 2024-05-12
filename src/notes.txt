@@ -1,5 +1,5 @@
 manual build steps:
 
 swig -guile -Linkage module -I${C_INCLUDE_PATH}  llama.i
-gcc -I${C_INCLUDE_PATH}/guile/3.0 -fPIC  -c ./llama_wrap.c -lllama -o llama_wrap.o -lm -lguile-3.0 -lstdc++
-gcc  -fPIC  -shared  -o libguile_llama_cpp.so llama_wrap.o   -lllama  -lm -lguile-3.0 -lstdc++
+gcc `pkg-config --cflags guile-3.0` -fPIC  -shared  ./llama_wrap.c -lllama -o libguile_llama_cpp.so -lm  -lstdc++
+

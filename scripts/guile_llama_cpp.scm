@@ -27,13 +27,15 @@ exec guile -e main -s "$0" "$@"
 
 (define (main args)
   (let ((prog_name "guile_llama_cpp")
-        (version_string "0.1"))
+        (version_string "0.1")
+        (t #f) )
     (format #t "~:a ~:a Copyright 2024 Li-Cheng (Andy) Tai ~%" prog_name  version_string)
     (format #t "License: GNU LGPL3+ ~%")
     (load-extension "./libguile_llama_cpp.so" "scm_init_guile_llama_cpp_module")
 
 
     (format #t "libguile_llama_cpp.so loaded ~%")
-    (llama-time-us)
+    (set! t ((@ (guile-llama-cpp) llama-time-us)))
+    (format #t "time ~:a ~%" t)
 
     (exit 0)))

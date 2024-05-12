@@ -13148,7 +13148,7 @@ scm_c_export("LLAMA-VOCAB-TYPE-NONE", "LLAMA-VOCAB-TYPE-SPM", "LLAMA-VOCAB-TYPE-
 SCM
 scm_init_guile_llama_cpp_module (void)
 {
-scm_c_define_module("guile_llama_cpp",
+scm_c_define_module("guile-llama-cpp",
   SWIG_init_helper, NULL);
 return SCM_UNSPECIFIED;
 }
