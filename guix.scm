@@ -147,12 +147,12 @@ independently to be able to run a LLaMA model.")
   (native-inputs
     (list autoconf
       automake
-      pkg-config))
+      pkg-config
+      swig-next))
   (inputs (list
   		  guile-3.0
   		  guile-lib
-  		  llama-cpp-git
-  		  swig-next))
+  		  llama-cpp-git))
   (synopsis "")
   (description "")
   (home-page "")
