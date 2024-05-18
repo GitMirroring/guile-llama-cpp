@@ -1,5 +1,8 @@
-manual build steps:
+manual build steps (in this src directory):
 
 swig -guile -Linkage module -I${C_INCLUDE_PATH}  llama.i
 gcc `pkg-config --cflags guile-3.0` -fPIC  -shared  ./llama_wrap.c -lllama -o libguile_llama_cpp.so -lm  -lstdc++
+
+then run from this src directory with:
+../scripts/guile_llama_cpp.scm
 

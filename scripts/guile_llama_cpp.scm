@@ -19,6 +19,8 @@ exec guile -e main -s "$0" "$@"
 ;;;     You should have received a copy of the GNU Lesser General Public License along with
 ;;;     gclip_select. If not, see http://www.gnu.org/licenses/.
 
+(use-modules (rnrs)            ; for bytevectors
+             (system foreign)) ; for FFI
 
 (use-modules (ice-9 format)
              ((rnrs) :version (6) #:prefix r6rs:)
@@ -36,6 +38,6 @@ exec guile -e main -s "$0" "$@"
 
     (format #t "libguile_llama_cpp.so loaded ~%")
     (set! t ((@ (guile-llama-cpp) llama-time-us)))
-    (format #t "time ~:a ~%" t)
+    (format #t "time  ~:a  ~%"  ((@ (guile-llama-cpp) int64p-value) t)  )
 
     (exit 0)))
