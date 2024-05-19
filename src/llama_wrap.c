@@ -1368,12 +1368,11 @@ static swig_guile_clientdata _swig_guile_clientdatallama_beams_state = { NULL, S
 #define SWIGTYPE_p_p_llama_grammar_element swig_types[30]
 #define SWIGTYPE_p_size_t swig_types[31]
 #define SWIGTYPE_p_uint32_t swig_types[32]
-#define SWIGTYPE_p_uint64_t swig_types[33]
-#define SWIGTYPE_p_uint8_t swig_types[34]
-#define SWIGTYPE_p_unsigned_long swig_types[35]
-#define SWIGTYPE_p_void swig_types[36]
-static swig_type_info *swig_types[38];
-static swig_module_info swig_module = {swig_types, 37, 0, 0, 0, 0};
+#define SWIGTYPE_p_uint8_t swig_types[33]
+#define SWIGTYPE_p_unsigned_long swig_types[34]
+#define SWIGTYPE_p_void swig_types[35]
+static swig_type_info *swig_types[37];
+static swig_module_info swig_module = {swig_types, 36, 0, 0, 0, 0};
 #define SWIG_TypeQuery(name) SWIG_TypeQueryModule(&swig_module, &swig_module, name)
 #define SWIG_MangledTypeQuery(name) SWIG_MangledTypeQueryModule(&swig_module, &swig_module, name)
 
@@ -2591,10 +2590,7 @@ _wrap_llama_token_data_id_get (SCM s_0)
   }
   result =  ((arg1)->id);
   {
-    llama_token * resultptr;
-    resultptr = (llama_token *) malloc(sizeof(llama_token));
-    memmove(resultptr, &result, sizeof(llama_token));
-    gswig_result = SWIG_NewPointerObj(resultptr, SWIGTYPE_p_int32_t, 1);
+    gswig_result = scm_from_int32(result);
   }
   
   
@@ -2641,7 +2637,7 @@ _wrap_llama_token_data_logit_get (SCM s_0)
   }
   result = (float) ((arg1)->logit);
   {
-    gswig_result = scm_from_double(result);
+    gswig_result = scm_from_float(result);
   }
   
   
@@ -2688,7 +2684,7 @@ _wrap_llama_token_data_p_get (SCM s_0)
   }
   result = (float) ((arg1)->p);
   {
-    gswig_result = scm_from_double(result);
+    gswig_result = scm_from_float(result);
   }
   
   
@@ -2822,7 +2818,7 @@ _wrap_llama_token_data_array_size_get (SCM s_0)
   }
   result =  ((arg1)->size);
   {
-    gswig_result = scm_from_ulong(result);
+    gswig_result = scm_from_size_t(result);
   }
   
   
@@ -2960,10 +2956,7 @@ _wrap_llama_batch_n_tokens_get (SCM s_0)
   }
   result =  ((arg1)->n_tokens);
   {
-    int32_t * resultptr;
-    resultptr = (int32_t *) malloc(sizeof(int32_t));
-    memmove(resultptr, &result, sizeof(int32_t));
-    gswig_result = SWIG_NewPointerObj(resultptr, SWIGTYPE_p_int32_t, 1);
+    gswig_result = scm_from_int32(result);
   }
   
   
@@ -3303,10 +3296,7 @@ _wrap_llama_batch_all_pos_0_get (SCM s_0)
   }
   result =  ((arg1)->all_pos_0);
   {
-    llama_pos * resultptr;
-    resultptr = (llama_pos *) malloc(sizeof(llama_pos));
-    memmove(resultptr, &result, sizeof(llama_pos));
-    gswig_result = SWIG_NewPointerObj(resultptr, SWIGTYPE_p_int32_t, 1);
+    gswig_result = scm_from_int32(result);
   }
   
   
@@ -3358,10 +3348,7 @@ _wrap_llama_batch_all_pos_1_get (SCM s_0)
   }
   result =  ((arg1)->all_pos_1);
   {
-    llama_pos * resultptr;
-    resultptr = (llama_pos *) malloc(sizeof(llama_pos));
-    memmove(resultptr, &result, sizeof(llama_pos));
-    gswig_result = SWIG_NewPointerObj(resultptr, SWIGTYPE_p_int32_t, 1);
+    gswig_result = scm_from_int32(result);
   }
   
   
@@ -3413,10 +3400,7 @@ _wrap_llama_batch_all_seq_id_get (SCM s_0)
   }
   result =  ((arg1)->all_seq_id);
   {
-    llama_seq_id * resultptr;
-    resultptr = (llama_seq_id *) malloc(sizeof(llama_seq_id));
-    memmove(resultptr, &result, sizeof(llama_seq_id));
-    gswig_result = SWIG_NewPointerObj(resultptr, SWIGTYPE_p_int32_t, 1);
+    gswig_result = scm_from_int32(result);
   }
   
   
@@ -3909,10 +3893,7 @@ _wrap_llama_model_params_n_gpu_layers_get (SCM s_0)
   }
   result =  ((arg1)->n_gpu_layers);
   {
-    int32_t * resultptr;
-    resultptr = (int32_t *) malloc(sizeof(int32_t));
-    memmove(resultptr, &result, sizeof(int32_t));
-    gswig_result = SWIG_NewPointerObj(resultptr, SWIGTYPE_p_int32_t, 1);
+    gswig_result = scm_from_int32(result);
   }
   
   
@@ -4011,10 +3992,7 @@ _wrap_llama_model_params_main_gpu_get (SCM s_0)
   }
   result =  ((arg1)->main_gpu);
   {
-    int32_t * resultptr;
-    resultptr = (int32_t *) malloc(sizeof(int32_t));
-    memmove(resultptr, &result, sizeof(int32_t));
-    gswig_result = SWIG_NewPointerObj(resultptr, SWIGTYPE_p_int32_t, 1);
+    gswig_result = scm_from_int32(result);
   }
   
   
@@ -4485,10 +4463,7 @@ _wrap_llama_context_params_seed_get (SCM s_0)
   }
   result =  ((arg1)->seed);
   {
-    uint32_t * resultptr;
-    resultptr = (uint32_t *) malloc(sizeof(uint32_t));
-    memmove(resultptr, &result, sizeof(uint32_t));
-    gswig_result = SWIG_NewPointerObj(resultptr, SWIGTYPE_p_uint32_t, 1);
+    gswig_result = scm_from_uint32(result);
   }
   
   
@@ -4540,10 +4515,7 @@ _wrap_llama_context_params_n_ctx_get (SCM s_0)
   }
   result =  ((arg1)->n_ctx);
   {
-    uint32_t * resultptr;
-    resultptr = (uint32_t *) malloc(sizeof(uint32_t));
-    memmove(resultptr, &result, sizeof(uint32_t));
-    gswig_result = SWIG_NewPointerObj(resultptr, SWIGTYPE_p_uint32_t, 1);
+    gswig_result = scm_from_uint32(result);
   }
   
   
@@ -4595,10 +4567,7 @@ _wrap_llama_context_params_n_batch_get (SCM s_0)
   }
   result =  ((arg1)->n_batch);
   {
-    uint32_t * resultptr;
-    resultptr = (uint32_t *) malloc(sizeof(uint32_t));
-    memmove(resultptr, &result, sizeof(uint32_t));
-    gswig_result = SWIG_NewPointerObj(resultptr, SWIGTYPE_p_uint32_t, 1);
+    gswig_result = scm_from_uint32(result);
   }
   
   
@@ -4650,10 +4619,7 @@ _wrap_llama_context_params_n_ubatch_get (SCM s_0)
   }
   result =  ((arg1)->n_ubatch);
   {
-    uint32_t * resultptr;
-    resultptr = (uint32_t *) malloc(sizeof(uint32_t));
-    memmove(resultptr, &result, sizeof(uint32_t));
-    gswig_result = SWIG_NewPointerObj(resultptr, SWIGTYPE_p_uint32_t, 1);
+    gswig_result = scm_from_uint32(result);
   }
   
   
@@ -4705,10 +4671,7 @@ _wrap_llama_context_params_n_seq_max_get (SCM s_0)
   }
   result =  ((arg1)->n_seq_max);
   {
-    uint32_t * resultptr;
-    resultptr = (uint32_t *) malloc(sizeof(uint32_t));
-    memmove(resultptr, &result, sizeof(uint32_t));
-    gswig_result = SWIG_NewPointerObj(resultptr, SWIGTYPE_p_uint32_t, 1);
+    gswig_result = scm_from_uint32(result);
   }
   
   
@@ -4760,10 +4723,7 @@ _wrap_llama_context_params_n_threads_get (SCM s_0)
   }
   result =  ((arg1)->n_threads);
   {
-    uint32_t * resultptr;
-    resultptr = (uint32_t *) malloc(sizeof(uint32_t));
-    memmove(resultptr, &result, sizeof(uint32_t));
-    gswig_result = SWIG_NewPointerObj(resultptr, SWIGTYPE_p_uint32_t, 1);
+    gswig_result = scm_from_uint32(result);
   }
   
   
@@ -4815,10 +4775,7 @@ _wrap_llama_context_params_n_threads_batch_get (SCM s_0)
   }
   result =  ((arg1)->n_threads_batch);
   {
-    uint32_t * resultptr;
-    resultptr = (uint32_t *) malloc(sizeof(uint32_t));
-    memmove(resultptr, &result, sizeof(uint32_t));
-    gswig_result = SWIG_NewPointerObj(resultptr, SWIGTYPE_p_uint32_t, 1);
+    gswig_result = scm_from_uint32(result);
   }
   
   
@@ -4959,7 +4916,7 @@ _wrap_llama_context_params_rope_freq_base_get (SCM s_0)
   }
   result = (float) ((arg1)->rope_freq_base);
   {
-    gswig_result = scm_from_double(result);
+    gswig_result = scm_from_float(result);
   }
   
   
@@ -5006,7 +4963,7 @@ _wrap_llama_context_params_rope_freq_scale_get (SCM s_0)
   }
   result = (float) ((arg1)->rope_freq_scale);
   {
-    gswig_result = scm_from_double(result);
+    gswig_result = scm_from_float(result);
   }
   
   
@@ -5053,7 +5010,7 @@ _wrap_llama_context_params_yarn_ext_factor_get (SCM s_0)
   }
   result = (float) ((arg1)->yarn_ext_factor);
   {
-    gswig_result = scm_from_double(result);
+    gswig_result = scm_from_float(result);
   }
   
   
@@ -5100,7 +5057,7 @@ _wrap_llama_context_params_yarn_attn_factor_get (SCM s_0)
   }
   result = (float) ((arg1)->yarn_attn_factor);
   {
-    gswig_result = scm_from_double(result);
+    gswig_result = scm_from_float(result);
   }
   
   
@@ -5147,7 +5104,7 @@ _wrap_llama_context_params_yarn_beta_fast_get (SCM s_0)
   }
   result = (float) ((arg1)->yarn_beta_fast);
   {
-    gswig_result = scm_from_double(result);
+    gswig_result = scm_from_float(result);
   }
   
   
@@ -5194,7 +5151,7 @@ _wrap_llama_context_params_yarn_beta_slow_get (SCM s_0)
   }
   result = (float) ((arg1)->yarn_beta_slow);
   {
-    gswig_result = scm_from_double(result);
+    gswig_result = scm_from_float(result);
   }
   
   
@@ -5246,10 +5203,7 @@ _wrap_llama_context_params_yarn_orig_ctx_get (SCM s_0)
   }
   result =  ((arg1)->yarn_orig_ctx);
   {
-    uint32_t * resultptr;
-    resultptr = (uint32_t *) malloc(sizeof(uint32_t));
-    memmove(resultptr, &result, sizeof(uint32_t));
-    gswig_result = SWIG_NewPointerObj(resultptr, SWIGTYPE_p_uint32_t, 1);
+    gswig_result = scm_from_uint32(result);
   }
   
   
@@ -5296,7 +5250,7 @@ _wrap_llama_context_params_defrag_thold_get (SCM s_0)
   }
   result = (float) ((arg1)->defrag_thold);
   {
-    gswig_result = scm_from_double(result);
+    gswig_result = scm_from_float(result);
   }
   
   
@@ -5875,10 +5829,7 @@ _wrap_llama_model_quantize_params_nthread_get (SCM s_0)
   }
   result =  ((arg1)->nthread);
   {
-    int32_t * resultptr;
-    resultptr = (int32_t *) malloc(sizeof(int32_t));
-    memmove(resultptr, &result, sizeof(int32_t));
-    gswig_result = SWIG_NewPointerObj(resultptr, SWIGTYPE_p_int32_t, 1);
+    gswig_result = scm_from_int32(result);
   }
   
   
@@ -6593,10 +6544,7 @@ _wrap_llama_grammar_element_value_get (SCM s_0)
   }
   result =  ((arg1)->value);
   {
-    uint32_t * resultptr;
-    resultptr = (uint32_t *) malloc(sizeof(uint32_t));
-    memmove(resultptr, &result, sizeof(uint32_t));
-    gswig_result = SWIG_NewPointerObj(resultptr, SWIGTYPE_p_uint32_t, 1);
+    gswig_result = scm_from_uint32(result);
   }
   
   
@@ -6969,10 +6917,7 @@ _wrap_llama_timings_n_sample_get (SCM s_0)
   }
   result =  ((arg1)->n_sample);
   {
-    int32_t * resultptr;
-    resultptr = (int32_t *) malloc(sizeof(int32_t));
-    memmove(resultptr, &result, sizeof(int32_t));
-    gswig_result = SWIG_NewPointerObj(resultptr, SWIGTYPE_p_int32_t, 1);
+    gswig_result = scm_from_int32(result);
   }
   
   
@@ -7024,10 +6969,7 @@ _wrap_llama_timings_n_p_eval_get (SCM s_0)
   }
   result =  ((arg1)->n_p_eval);
   {
-    int32_t * resultptr;
-    resultptr = (int32_t *) malloc(sizeof(int32_t));
-    memmove(resultptr, &result, sizeof(int32_t));
-    gswig_result = SWIG_NewPointerObj(resultptr, SWIGTYPE_p_int32_t, 1);
+    gswig_result = scm_from_int32(result);
   }
   
   
@@ -7079,10 +7021,7 @@ _wrap_llama_timings_n_eval_get (SCM s_0)
   }
   result =  ((arg1)->n_eval);
   {
-    int32_t * resultptr;
-    resultptr = (int32_t *) malloc(sizeof(int32_t));
-    memmove(resultptr, &result, sizeof(int32_t));
-    gswig_result = SWIG_NewPointerObj(resultptr, SWIGTYPE_p_int32_t, 1);
+    gswig_result = scm_from_int32(result);
   }
   
   
@@ -7529,7 +7468,7 @@ _wrap_llama_max_devices ()
   
   result = llama_max_devices();
   {
-    gswig_result = scm_from_ulong(result);
+    gswig_result = scm_from_size_t(result);
   }
   
   return gswig_result;
@@ -7628,10 +7567,7 @@ _wrap_llama_n_ctx (SCM s_0)
   }
   result = llama_n_ctx((struct llama_context const *)arg1);
   {
-    uint32_t * resultptr;
-    resultptr = (uint32_t *) malloc(sizeof(uint32_t));
-    memmove(resultptr, &result, sizeof(uint32_t));
-    gswig_result = SWIG_NewPointerObj(resultptr, SWIGTYPE_p_uint32_t, 1);
+    gswig_result = scm_from_uint32(result);
   }
   
   
@@ -7654,10 +7590,7 @@ _wrap_llama_n_batch (SCM s_0)
   }
   result = llama_n_batch((struct llama_context const *)arg1);
   {
-    uint32_t * resultptr;
-    resultptr = (uint32_t *) malloc(sizeof(uint32_t));
-    memmove(resultptr, &result, sizeof(uint32_t));
-    gswig_result = SWIG_NewPointerObj(resultptr, SWIGTYPE_p_uint32_t, 1);
+    gswig_result = scm_from_uint32(result);
   }
   
   
@@ -7680,10 +7613,7 @@ _wrap_llama_n_ubatch (SCM s_0)
   }
   result = llama_n_ubatch((struct llama_context const *)arg1);
   {
-    uint32_t * resultptr;
-    resultptr = (uint32_t *) malloc(sizeof(uint32_t));
-    memmove(resultptr, &result, sizeof(uint32_t));
-    gswig_result = SWIG_NewPointerObj(resultptr, SWIGTYPE_p_uint32_t, 1);
+    gswig_result = scm_from_uint32(result);
   }
   
   
@@ -7706,10 +7636,7 @@ _wrap_llama_n_seq_max (SCM s_0)
   }
   result = llama_n_seq_max((struct llama_context const *)arg1);
   {
-    uint32_t * resultptr;
-    resultptr = (uint32_t *) malloc(sizeof(uint32_t));
-    memmove(resultptr, &result, sizeof(uint32_t));
-    gswig_result = SWIG_NewPointerObj(resultptr, SWIGTYPE_p_uint32_t, 1);
+    gswig_result = scm_from_uint32(result);
   }
   
   
@@ -7732,10 +7659,7 @@ _wrap_llama_n_vocab (SCM s_0)
   }
   result = llama_n_vocab((struct llama_model const *)arg1);
   {
-    int32_t * resultptr;
-    resultptr = (int32_t *) malloc(sizeof(int32_t));
-    memmove(resultptr, &result, sizeof(int32_t));
-    gswig_result = SWIG_NewPointerObj(resultptr, SWIGTYPE_p_int32_t, 1);
+    gswig_result = scm_from_int32(result);
   }
   
   
@@ -7758,10 +7682,7 @@ _wrap_llama_n_ctx_train (SCM s_0)
   }
   result = llama_n_ctx_train((struct llama_model const *)arg1);
   {
-    int32_t * resultptr;
-    resultptr = (int32_t *) malloc(sizeof(int32_t));
-    memmove(resultptr, &result, sizeof(int32_t));
-    gswig_result = SWIG_NewPointerObj(resultptr, SWIGTYPE_p_int32_t, 1);
+    gswig_result = scm_from_int32(result);
   }
   
   
@@ -7784,10 +7705,7 @@ _wrap_llama_n_embd (SCM s_0)
   }
   result = llama_n_embd((struct llama_model const *)arg1);
   {
-    int32_t * resultptr;
-    resultptr = (int32_t *) malloc(sizeof(int32_t));
-    memmove(resultptr, &result, sizeof(int32_t));
-    gswig_result = SWIG_NewPointerObj(resultptr, SWIGTYPE_p_int32_t, 1);
+    gswig_result = scm_from_int32(result);
   }
   
   
@@ -7810,10 +7728,7 @@ _wrap_llama_n_layer (SCM s_0)
   }
   result = llama_n_layer((struct llama_model const *)arg1);
   {
-    int32_t * resultptr;
-    resultptr = (int32_t *) malloc(sizeof(int32_t));
-    memmove(resultptr, &result, sizeof(int32_t));
-    gswig_result = SWIG_NewPointerObj(resultptr, SWIGTYPE_p_int32_t, 1);
+    gswig_result = scm_from_int32(result);
   }
   
   
@@ -7836,7 +7751,7 @@ _wrap_llama_rope_freq_scale_train (SCM s_0)
   }
   result = (float)llama_rope_freq_scale_train((struct llama_model const *)arg1);
   {
-    gswig_result = scm_from_double(result);
+    gswig_result = scm_from_float(result);
   }
   
   
@@ -7875,10 +7790,7 @@ _wrap_llama_model_meta_val_str (SCM s_0, SCM s_1, SCM s_2, SCM s_3)
   }
   result = llama_model_meta_val_str((struct llama_model const *)arg1,(char const *)arg2,arg3,arg4);
   {
-    int32_t * resultptr;
-    resultptr = (int32_t *) malloc(sizeof(int32_t));
-    memmove(resultptr, &result, sizeof(int32_t));
-    gswig_result = SWIG_NewPointerObj(resultptr, SWIGTYPE_p_int32_t, 1);
+    gswig_result = scm_from_int32(result);
   }
   
   if (must_free2) SWIG_free(arg2);
@@ -7903,10 +7815,7 @@ _wrap_llama_model_meta_count (SCM s_0)
   }
   result = llama_model_meta_count((struct llama_model const *)arg1);
   {
-    int32_t * resultptr;
-    resultptr = (int32_t *) malloc(sizeof(int32_t));
-    memmove(resultptr, &result, sizeof(int32_t));
-    gswig_result = SWIG_NewPointerObj(resultptr, SWIGTYPE_p_int32_t, 1);
+    gswig_result = scm_from_int32(result);
   }
   
   
@@ -7948,10 +7857,7 @@ _wrap_llama_model_meta_key_by_index (SCM s_0, SCM s_1, SCM s_2, SCM s_3)
   }
   result = llama_model_meta_key_by_index((struct llama_model const *)arg1,arg2,arg3,arg4);
   {
-    int32_t * resultptr;
-    resultptr = (int32_t *) malloc(sizeof(int32_t));
-    memmove(resultptr, &result, sizeof(int32_t));
-    gswig_result = SWIG_NewPointerObj(resultptr, SWIGTYPE_p_int32_t, 1);
+    gswig_result = scm_from_int32(result);
   }
   
   if (must_free3) SWIG_free(arg3);
@@ -7994,10 +7900,7 @@ _wrap_llama_model_meta_val_str_by_index (SCM s_0, SCM s_1, SCM s_2, SCM s_3)
   }
   result = llama_model_meta_val_str_by_index((struct llama_model const *)arg1,arg2,arg3,arg4);
   {
-    int32_t * resultptr;
-    resultptr = (int32_t *) malloc(sizeof(int32_t));
-    memmove(resultptr, &result, sizeof(int32_t));
-    gswig_result = SWIG_NewPointerObj(resultptr, SWIGTYPE_p_int32_t, 1);
+    gswig_result = scm_from_int32(result);
   }
   
   if (must_free3) SWIG_free(arg3);
@@ -8031,10 +7934,7 @@ _wrap_llama_model_desc (SCM s_0, SCM s_1, SCM s_2)
   }
   result = llama_model_desc((struct llama_model const *)arg1,arg2,arg3);
   {
-    int32_t * resultptr;
-    resultptr = (int32_t *) malloc(sizeof(int32_t));
-    memmove(resultptr, &result, sizeof(int32_t));
-    gswig_result = SWIG_NewPointerObj(resultptr, SWIGTYPE_p_int32_t, 1);
+    gswig_result = scm_from_int32(result);
   }
   
   if (must_free2) SWIG_free(arg2);
@@ -8058,10 +7958,7 @@ _wrap_llama_model_size (SCM s_0)
   }
   result = llama_model_size((struct llama_model const *)arg1);
   {
-    uint64_t * resultptr;
-    resultptr = (uint64_t *) malloc(sizeof(uint64_t));
-    memmove(resultptr, &result, sizeof(uint64_t));
-    gswig_result = SWIG_NewPointerObj(resultptr, SWIGTYPE_p_uint64_t, 1);
+    gswig_result = scm_from_uint64(result);
   }
   
   
@@ -8084,10 +7981,7 @@ _wrap_llama_model_n_params (SCM s_0)
   }
   result = llama_model_n_params((struct llama_model const *)arg1);
   {
-    uint64_t * resultptr;
-    resultptr = (uint64_t *) malloc(sizeof(uint64_t));
-    memmove(resultptr, &result, sizeof(uint64_t));
-    gswig_result = SWIG_NewPointerObj(resultptr, SWIGTYPE_p_uint64_t, 1);
+    gswig_result = scm_from_uint64(result);
   }
   
   
@@ -8152,10 +8046,7 @@ _wrap_llama_model_quantize (SCM s_0, SCM s_1, SCM s_2)
   }
   result = llama_model_quantize((char const *)arg1,(char const *)arg2,(struct llama_model_quantize_params const *)arg3);
   {
-    uint32_t * resultptr;
-    resultptr = (uint32_t *) malloc(sizeof(uint32_t));
-    memmove(resultptr, &result, sizeof(uint32_t));
-    gswig_result = SWIG_NewPointerObj(resultptr, SWIGTYPE_p_uint32_t, 1);
+    gswig_result = scm_from_uint32(result);
   }
   if (must_free1) SWIG_free(arg1);
   if (must_free2) SWIG_free(arg2);
@@ -8205,10 +8096,7 @@ _wrap_llama_model_apply_lora_from_file (SCM s_0, SCM s_1, SCM s_2, SCM s_3, SCM 
   }
   result = llama_model_apply_lora_from_file((struct llama_model const *)arg1,(char const *)arg2,arg3,(char const *)arg4,arg5);
   {
-    int32_t * resultptr;
-    resultptr = (int32_t *) malloc(sizeof(int32_t));
-    memmove(resultptr, &result, sizeof(int32_t));
-    gswig_result = SWIG_NewPointerObj(resultptr, SWIGTYPE_p_int32_t, 1);
+    gswig_result = scm_from_int32(result);
   }
   
   if (must_free2) SWIG_free(arg2);
@@ -8268,10 +8156,7 @@ _wrap_llama_control_vector_apply (SCM s_0, SCM s_1, SCM s_2, SCM s_3, SCM s_4, S
   }
   result = llama_control_vector_apply(arg1,(float const *)arg2,arg3,arg4,arg5,arg6);
   {
-    int32_t * resultptr;
-    resultptr = (int32_t *) malloc(sizeof(int32_t));
-    memmove(resultptr, &result, sizeof(int32_t));
-    gswig_result = SWIG_NewPointerObj(resultptr, SWIGTYPE_p_int32_t, 1);
+    gswig_result = scm_from_int32(result);
   }
   
   
@@ -8324,10 +8209,7 @@ _wrap_llama_kv_cache_view_cell_pos_get (SCM s_0)
   }
   result =  ((arg1)->pos);
   {
-    llama_pos * resultptr;
-    resultptr = (llama_pos *) malloc(sizeof(llama_pos));
-    memmove(resultptr, &result, sizeof(llama_pos));
-    gswig_result = SWIG_NewPointerObj(resultptr, SWIGTYPE_p_int32_t, 1);
+    gswig_result = scm_from_int32(result);
   }
   
   
@@ -8418,10 +8300,7 @@ _wrap_llama_kv_cache_view_n_cells_get (SCM s_0)
   }
   result =  ((arg1)->n_cells);
   {
-    int32_t * resultptr;
-    resultptr = (int32_t *) malloc(sizeof(int32_t));
-    memmove(resultptr, &result, sizeof(int32_t));
-    gswig_result = SWIG_NewPointerObj(resultptr, SWIGTYPE_p_int32_t, 1);
+    gswig_result = scm_from_int32(result);
   }
   
   
@@ -8473,10 +8352,7 @@ _wrap_llama_kv_cache_view_n_seq_max_get (SCM s_0)
   }
   result =  ((arg1)->n_seq_max);
   {
-    int32_t * resultptr;
-    resultptr = (int32_t *) malloc(sizeof(int32_t));
-    memmove(resultptr, &result, sizeof(int32_t));
-    gswig_result = SWIG_NewPointerObj(resultptr, SWIGTYPE_p_int32_t, 1);
+    gswig_result = scm_from_int32(result);
   }
   
   
@@ -8528,10 +8404,7 @@ _wrap_llama_kv_cache_view_token_count_get (SCM s_0)
   }
   result =  ((arg1)->token_count);
   {
-    int32_t * resultptr;
-    resultptr = (int32_t *) malloc(sizeof(int32_t));
-    memmove(resultptr, &result, sizeof(int32_t));
-    gswig_result = SWIG_NewPointerObj(resultptr, SWIGTYPE_p_int32_t, 1);
+    gswig_result = scm_from_int32(result);
   }
   
   
@@ -8583,10 +8456,7 @@ _wrap_llama_kv_cache_view_used_cells_get (SCM s_0)
   }
   result =  ((arg1)->used_cells);
   {
-    int32_t * resultptr;
-    resultptr = (int32_t *) malloc(sizeof(int32_t));
-    memmove(resultptr, &result, sizeof(int32_t));
-    gswig_result = SWIG_NewPointerObj(resultptr, SWIGTYPE_p_int32_t, 1);
+    gswig_result = scm_from_int32(result);
   }
   
   
@@ -8638,10 +8508,7 @@ _wrap_llama_kv_cache_view_max_contiguous_get (SCM s_0)
   }
   result =  ((arg1)->max_contiguous);
   {
-    int32_t * resultptr;
-    resultptr = (int32_t *) malloc(sizeof(int32_t));
-    memmove(resultptr, &result, sizeof(int32_t));
-    gswig_result = SWIG_NewPointerObj(resultptr, SWIGTYPE_p_int32_t, 1);
+    gswig_result = scm_from_int32(result);
   }
   
   
@@ -8693,10 +8560,7 @@ _wrap_llama_kv_cache_view_max_contiguous_idx_get (SCM s_0)
   }
   result =  ((arg1)->max_contiguous_idx);
   {
-    int32_t * resultptr;
-    resultptr = (int32_t *) malloc(sizeof(int32_t));
-    memmove(resultptr, &result, sizeof(int32_t));
-    gswig_result = SWIG_NewPointerObj(resultptr, SWIGTYPE_p_int32_t, 1);
+    gswig_result = scm_from_int32(result);
   }
   
   
@@ -8934,10 +8798,7 @@ _wrap_llama_get_kv_cache_token_count (SCM s_0)
   }
   result = llama_get_kv_cache_token_count((struct llama_context const *)arg1);
   {
-    int32_t * resultptr;
-    resultptr = (int32_t *) malloc(sizeof(int32_t));
-    memmove(resultptr, &result, sizeof(int32_t));
-    gswig_result = SWIG_NewPointerObj(resultptr, SWIGTYPE_p_int32_t, 1);
+    gswig_result = scm_from_int32(result);
   }
   
   
@@ -8960,10 +8821,7 @@ _wrap_llama_get_kv_cache_used_cells (SCM s_0)
   }
   result = llama_get_kv_cache_used_cells((struct llama_context const *)arg1);
   {
-    int32_t * resultptr;
-    resultptr = (int32_t *) malloc(sizeof(int32_t));
-    memmove(resultptr, &result, sizeof(int32_t));
-    gswig_result = SWIG_NewPointerObj(resultptr, SWIGTYPE_p_int32_t, 1);
+    gswig_result = scm_from_int32(result);
   }
   
   
@@ -9257,10 +9115,7 @@ _wrap_llama_kv_cache_seq_pos_max (SCM s_0, SCM s_1)
   }
   result = llama_kv_cache_seq_pos_max(arg1,arg2);
   {
-    llama_pos * resultptr;
-    resultptr = (llama_pos *) malloc(sizeof(llama_pos));
-    memmove(resultptr, &result, sizeof(llama_pos));
-    gswig_result = SWIG_NewPointerObj(resultptr, SWIGTYPE_p_int32_t, 1);
+    gswig_result = scm_from_int32(result);
   }
   
   
@@ -9323,7 +9178,7 @@ _wrap_llama_state_get_size (SCM s_0)
   }
   result = llama_state_get_size((struct llama_context const *)arg1);
   {
-    gswig_result = scm_from_ulong(result);
+    gswig_result = scm_from_size_t(result);
   }
   
   
@@ -9346,7 +9201,7 @@ _wrap_llama_get_state_size (SCM s_0)
   }
   result = llama_get_state_size((struct llama_context const *)arg1);
   {
-    gswig_result = scm_from_ulong(result);
+    gswig_result = scm_from_size_t(result);
   }
   
   
@@ -9373,7 +9228,7 @@ _wrap_llama_state_get_data (SCM s_0, SCM s_1)
   }
   result = llama_state_get_data(arg1,arg2);
   {
-    gswig_result = scm_from_ulong(result);
+    gswig_result = scm_from_size_t(result);
   }
   
   
@@ -9401,7 +9256,7 @@ _wrap_llama_copy_state_data (SCM s_0, SCM s_1)
   }
   result = llama_copy_state_data(arg1,arg2);
   {
-    gswig_result = scm_from_ulong(result);
+    gswig_result = scm_from_size_t(result);
   }
   
   
@@ -9429,7 +9284,7 @@ _wrap_llama_state_set_data (SCM s_0, SCM s_1)
   }
   result = llama_state_set_data(arg1,(uint8_t const *)arg2);
   {
-    gswig_result = scm_from_ulong(result);
+    gswig_result = scm_from_size_t(result);
   }
   
   
@@ -9457,7 +9312,7 @@ _wrap_llama_set_state_data (SCM s_0, SCM s_1)
   }
   result = llama_set_state_data(arg1,(uint8_t const *)arg2);
   {
-    gswig_result = scm_from_ulong(result);
+    gswig_result = scm_from_size_t(result);
   }
   
   
@@ -9656,7 +9511,7 @@ _wrap_llama_state_seq_get_size (SCM s_0, SCM s_1)
   }
   result = llama_state_seq_get_size(arg1,arg2);
   {
-    gswig_result = scm_from_ulong(result);
+    gswig_result = scm_from_size_t(result);
   }
   
   
@@ -9692,7 +9547,7 @@ _wrap_llama_state_seq_get_data (SCM s_0, SCM s_1, SCM s_2)
   }
   result = llama_state_seq_get_data(arg1,arg2,arg3);
   {
-    gswig_result = scm_from_ulong(result);
+    gswig_result = scm_from_size_t(result);
   }
   
   
@@ -9729,7 +9584,7 @@ _wrap_llama_state_seq_set_data (SCM s_0, SCM s_1, SCM s_2)
   }
   result = llama_state_seq_set_data(arg1,(uint8_t const *)arg2,arg3);
   {
-    gswig_result = scm_from_ulong(result);
+    gswig_result = scm_from_size_t(result);
   }
   
   
@@ -9776,7 +9631,7 @@ _wrap_llama_state_seq_save_file (SCM s_0, SCM s_1, SCM s_2, SCM s_3, SCM s_4)
   }
   result = llama_state_seq_save_file(arg1,(char const *)arg2,arg3,(int32_t const *)arg4,arg5);
   {
-    gswig_result = scm_from_ulong(result);
+    gswig_result = scm_from_size_t(result);
   }
   
   if (must_free2) SWIG_free(arg2);
@@ -9828,7 +9683,7 @@ _wrap_llama_state_seq_load_file (SCM s_0, SCM s_1, SCM s_2, SCM s_3, SCM s_4, SC
   }
   result = llama_state_seq_load_file(arg1,(char const *)arg2,arg3,arg4,arg5,arg6);
   {
-    gswig_result = scm_from_ulong(result);
+    gswig_result = scm_from_size_t(result);
   }
   
   if (must_free2) SWIG_free(arg2);
@@ -9988,10 +9843,7 @@ _wrap_llama_decode (SCM s_0, SCM s_1)
   }
   result = llama_decode(arg1,arg2);
   {
-    int32_t * resultptr;
-    resultptr = (int32_t *) malloc(sizeof(int32_t));
-    memmove(resultptr, &result, sizeof(int32_t));
-    gswig_result = SWIG_NewPointerObj(resultptr, SWIGTYPE_p_int32_t, 1);
+    gswig_result = scm_from_int32(result);
   }
   
   
@@ -10313,7 +10165,7 @@ _wrap_llama_token_get_score (SCM s_0, SCM s_1)
   }
   result = (float)llama_token_get_score((struct llama_model const *)arg1,arg2);
   {
-    gswig_result = scm_from_double(result);
+    gswig_result = scm_from_float(result);
   }
   
   
@@ -10400,10 +10252,7 @@ _wrap_llama_token_bos (SCM s_0)
   }
   result = llama_token_bos((struct llama_model const *)arg1);
   {
-    llama_token * resultptr;
-    resultptr = (llama_token *) malloc(sizeof(llama_token));
-    memmove(resultptr, &result, sizeof(llama_token));
-    gswig_result = SWIG_NewPointerObj(resultptr, SWIGTYPE_p_int32_t, 1);
+    gswig_result = scm_from_int32(result);
   }
   
   
@@ -10426,10 +10275,7 @@ _wrap_llama_token_eos (SCM s_0)
   }
   result = llama_token_eos((struct llama_model const *)arg1);
   {
-    llama_token * resultptr;
-    resultptr = (llama_token *) malloc(sizeof(llama_token));
-    memmove(resultptr, &result, sizeof(llama_token));
-    gswig_result = SWIG_NewPointerObj(resultptr, SWIGTYPE_p_int32_t, 1);
+    gswig_result = scm_from_int32(result);
   }
   
   
@@ -10452,10 +10298,7 @@ _wrap_llama_token_cls (SCM s_0)
   }
   result = llama_token_cls((struct llama_model const *)arg1);
   {
-    llama_token * resultptr;
-    resultptr = (llama_token *) malloc(sizeof(llama_token));
-    memmove(resultptr, &result, sizeof(llama_token));
-    gswig_result = SWIG_NewPointerObj(resultptr, SWIGTYPE_p_int32_t, 1);
+    gswig_result = scm_from_int32(result);
   }
   
   
@@ -10478,10 +10321,7 @@ _wrap_llama_token_sep (SCM s_0)
   }
   result = llama_token_sep((struct llama_model const *)arg1);
   {
-    llama_token * resultptr;
-    resultptr = (llama_token *) malloc(sizeof(llama_token));
-    memmove(resultptr, &result, sizeof(llama_token));
-    gswig_result = SWIG_NewPointerObj(resultptr, SWIGTYPE_p_int32_t, 1);
+    gswig_result = scm_from_int32(result);
   }
   
   
@@ -10504,10 +10344,7 @@ _wrap_llama_token_nl (SCM s_0)
   }
   result = llama_token_nl((struct llama_model const *)arg1);
   {
-    llama_token * resultptr;
-    resultptr = (llama_token *) malloc(sizeof(llama_token));
-    memmove(resultptr, &result, sizeof(llama_token));
-    gswig_result = SWIG_NewPointerObj(resultptr, SWIGTYPE_p_int32_t, 1);
+    gswig_result = scm_from_int32(result);
   }
   
   
@@ -10530,10 +10367,7 @@ _wrap_llama_add_bos_token (SCM s_0)
   }
   result = llama_add_bos_token((struct llama_model const *)arg1);
   {
-    int32_t * resultptr;
-    resultptr = (int32_t *) malloc(sizeof(int32_t));
-    memmove(resultptr, &result, sizeof(int32_t));
-    gswig_result = SWIG_NewPointerObj(resultptr, SWIGTYPE_p_int32_t, 1);
+    gswig_result = scm_from_int32(result);
   }
   
   
@@ -10556,10 +10390,7 @@ _wrap_llama_add_eos_token (SCM s_0)
   }
   result = llama_add_eos_token((struct llama_model const *)arg1);
   {
-    int32_t * resultptr;
-    resultptr = (int32_t *) malloc(sizeof(int32_t));
-    memmove(resultptr, &result, sizeof(int32_t));
-    gswig_result = SWIG_NewPointerObj(resultptr, SWIGTYPE_p_int32_t, 1);
+    gswig_result = scm_from_int32(result);
   }
   
   
@@ -10582,10 +10413,7 @@ _wrap_llama_token_prefix (SCM s_0)
   }
   result = llama_token_prefix((struct llama_model const *)arg1);
   {
-    llama_token * resultptr;
-    resultptr = (llama_token *) malloc(sizeof(llama_token));
-    memmove(resultptr, &result, sizeof(llama_token));
-    gswig_result = SWIG_NewPointerObj(resultptr, SWIGTYPE_p_int32_t, 1);
+    gswig_result = scm_from_int32(result);
   }
   
   
@@ -10608,10 +10436,7 @@ _wrap_llama_token_middle (SCM s_0)
   }
   result = llama_token_middle((struct llama_model const *)arg1);
   {
-    llama_token * resultptr;
-    resultptr = (llama_token *) malloc(sizeof(llama_token));
-    memmove(resultptr, &result, sizeof(llama_token));
-    gswig_result = SWIG_NewPointerObj(resultptr, SWIGTYPE_p_int32_t, 1);
+    gswig_result = scm_from_int32(result);
   }
   
   
@@ -10634,10 +10459,7 @@ _wrap_llama_token_suffix (SCM s_0)
   }
   result = llama_token_suffix((struct llama_model const *)arg1);
   {
-    llama_token * resultptr;
-    resultptr = (llama_token *) malloc(sizeof(llama_token));
-    memmove(resultptr, &result, sizeof(llama_token));
-    gswig_result = SWIG_NewPointerObj(resultptr, SWIGTYPE_p_int32_t, 1);
+    gswig_result = scm_from_int32(result);
   }
   
   
@@ -10660,10 +10482,7 @@ _wrap_llama_token_eot (SCM s_0)
   }
   result = llama_token_eot((struct llama_model const *)arg1);
   {
-    llama_token * resultptr;
-    resultptr = (llama_token *) malloc(sizeof(llama_token));
-    memmove(resultptr, &result, sizeof(llama_token));
-    gswig_result = SWIG_NewPointerObj(resultptr, SWIGTYPE_p_int32_t, 1);
+    gswig_result = scm_from_int32(result);
   }
   
   
@@ -10722,10 +10541,7 @@ _wrap_llama_tokenize (SCM s_0, SCM s_1, SCM s_2, SCM s_3, SCM s_4, SCM s_5, SCM 
   }
   result = llama_tokenize((struct llama_model const *)arg1,(char const *)arg2,arg3,arg4,arg5,arg6,arg7);
   {
-    int32_t * resultptr;
-    resultptr = (int32_t *) malloc(sizeof(int32_t));
-    memmove(resultptr, &result, sizeof(int32_t));
-    gswig_result = SWIG_NewPointerObj(resultptr, SWIGTYPE_p_int32_t, 1);
+    gswig_result = scm_from_int32(result);
   }
   
   if (must_free2) SWIG_free(arg2);
@@ -10778,10 +10594,7 @@ _wrap_llama_token_to_piece (SCM s_0, SCM s_1, SCM s_2, SCM s_3, SCM s_4)
   }
   result = llama_token_to_piece((struct llama_model const *)arg1,arg2,arg3,arg4,arg5);
   {
-    int32_t * resultptr;
-    resultptr = (int32_t *) malloc(sizeof(int32_t));
-    memmove(resultptr, &result, sizeof(int32_t));
-    gswig_result = SWIG_NewPointerObj(resultptr, SWIGTYPE_p_int32_t, 1);
+    gswig_result = scm_from_int32(result);
   }
   
   if (must_free3) SWIG_free(arg3);
@@ -10838,10 +10651,7 @@ _wrap_llama_chat_apply_template (SCM s_0, SCM s_1, SCM s_2, SCM s_3, SCM s_4, SC
   }
   result = llama_chat_apply_template((struct llama_model const *)arg1,(char const *)arg2,(struct llama_chat_message const *)arg3,arg4,arg5,arg6,arg7);
   {
-    int32_t * resultptr;
-    resultptr = (int32_t *) malloc(sizeof(int32_t));
-    memmove(resultptr, &result, sizeof(int32_t));
-    gswig_result = SWIG_NewPointerObj(resultptr, SWIGTYPE_p_int32_t, 1);
+    gswig_result = scm_from_int32(result);
   }
   
   if (must_free2) SWIG_free(arg2);
@@ -11366,10 +11176,7 @@ _wrap_llama_sample_token_mirostat (SCM s_0, SCM s_1, SCM s_2, SCM s_3, SCM s_4, 
   }
   result = llama_sample_token_mirostat(arg1,arg2,arg3,arg4,arg5,arg6);
   {
-    llama_token * resultptr;
-    resultptr = (llama_token *) malloc(sizeof(llama_token));
-    memmove(resultptr, &result, sizeof(llama_token));
-    gswig_result = SWIG_NewPointerObj(resultptr, SWIGTYPE_p_int32_t, 1);
+    gswig_result = scm_from_int32(result);
   }
   
   
@@ -11410,10 +11217,7 @@ _wrap_llama_sample_token_mirostat_v2 (SCM s_0, SCM s_1, SCM s_2, SCM s_3, SCM s_
   }
   result = llama_sample_token_mirostat_v2(arg1,arg2,arg3,arg4,arg5);
   {
-    llama_token * resultptr;
-    resultptr = (llama_token *) malloc(sizeof(llama_token));
-    memmove(resultptr, &result, sizeof(llama_token));
-    gswig_result = SWIG_NewPointerObj(resultptr, SWIGTYPE_p_int32_t, 1);
+    gswig_result = scm_from_int32(result);
   }
   
   
@@ -11442,10 +11246,7 @@ _wrap_llama_sample_token_greedy (SCM s_0, SCM s_1)
   }
   result = llama_sample_token_greedy(arg1,arg2);
   {
-    llama_token * resultptr;
-    resultptr = (llama_token *) malloc(sizeof(llama_token));
-    memmove(resultptr, &result, sizeof(llama_token));
-    gswig_result = SWIG_NewPointerObj(resultptr, SWIGTYPE_p_int32_t, 1);
+    gswig_result = scm_from_int32(result);
   }
   
   
@@ -11473,10 +11274,7 @@ _wrap_llama_sample_token (SCM s_0, SCM s_1)
   }
   result = llama_sample_token(arg1,arg2);
   {
-    llama_token * resultptr;
-    resultptr = (llama_token *) malloc(sizeof(llama_token));
-    memmove(resultptr, &result, sizeof(llama_token));
-    gswig_result = SWIG_NewPointerObj(resultptr, SWIGTYPE_p_int32_t, 1);
+    gswig_result = scm_from_int32(result);
   }
   
   
@@ -11606,7 +11404,7 @@ _wrap_llama_beam_view_n_tokens_get (SCM s_0)
   }
   result =  ((arg1)->n_tokens);
   {
-    gswig_result = scm_from_ulong(result);
+    gswig_result = scm_from_size_t(result);
   }
   
   
@@ -11653,7 +11451,7 @@ _wrap_llama_beam_view_p_get (SCM s_0)
   }
   result = (float) ((arg1)->p);
   {
-    gswig_result = scm_from_double(result);
+    gswig_result = scm_from_float(result);
   }
   
   
@@ -11834,7 +11632,7 @@ _wrap_llama_beams_state_n_beams_get (SCM s_0)
   }
   result =  ((arg1)->n_beams);
   {
-    gswig_result = scm_from_ulong(result);
+    gswig_result = scm_from_size_t(result);
   }
   
   
@@ -11881,7 +11679,7 @@ _wrap_llama_beams_state_common_prefix_length_get (SCM s_0)
   }
   result =  ((arg1)->common_prefix_length);
   {
-    gswig_result = scm_from_ulong(result);
+    gswig_result = scm_from_size_t(result);
   }
   
   
@@ -12062,7 +11860,7 @@ _wrap_llama_split_path (SCM s_0, SCM s_1, SCM s_2, SCM s_3, SCM s_4)
   }
   result = (int)llama_split_path(arg1,arg2,(char const *)arg3,arg4,arg5);
   {
-    gswig_result = scm_from_long(result);
+    gswig_result = scm_from_int(result);
   }
   if (must_free1) SWIG_free(arg1);
   if (must_free3) SWIG_free(arg3);
@@ -12106,7 +11904,7 @@ _wrap_llama_split_prefix (SCM s_0, SCM s_1, SCM s_2, SCM s_3, SCM s_4)
   }
   result = (int)llama_split_prefix(arg1,arg2,(char const *)arg3,arg4,arg5);
   {
-    gswig_result = scm_from_long(result);
+    gswig_result = scm_from_int(result);
   }
   if (must_free1) SWIG_free(arg1);
   if (must_free3) SWIG_free(arg3);
@@ -12293,7 +12091,6 @@ static swig_type_info _swigt__p_p_int32_t = {"_p_p_int32_t", "llama_seq_id **|in
 static swig_type_info _swigt__p_p_llama_grammar_element = {"_p_p_llama_grammar_element", "llama_grammar_element **|struct llama_grammar_element **", 0, 0, (void*)0, 0};
 static swig_type_info _swigt__p_size_t = {"_p_size_t", "size_t *", 0, 0, (void*)0, 0};
 static swig_type_info _swigt__p_uint32_t = {"_p_uint32_t", "uint32_t *", 0, 0, (void*)0, 0};
-static swig_type_info _swigt__p_uint64_t = {"_p_uint64_t", "uint64_t *", 0, 0, (void*)0, 0};
 static swig_type_info _swigt__p_uint8_t = {"_p_uint8_t", "uint8_t *", 0, 0, (void*)0, 0};
 static swig_type_info _swigt__p_unsigned_long = {"_p_unsigned_long", "SCM *|unsigned long *", 0, 0, (void*)0, 0};
 static swig_type_info _swigt__p_void = {"_p_void", "void *", 0, 0, (void*)0, 0};
@@ -12332,7 +12129,6 @@ static swig_type_info *swig_type_initial[] = {
   &_swigt__p_p_llama_grammar_element,
   &_swigt__p_size_t,
   &_swigt__p_uint32_t,
-  &_swigt__p_uint64_t,
   &_swigt__p_uint8_t,
   &_swigt__p_unsigned_long,
   &_swigt__p_void,
@@ -12371,7 +12167,6 @@ static swig_cast_info _swigc__p_p_int32_t[] = {  {&_swigt__p_p_int32_t, 0, 0, 0}
 static swig_cast_info _swigc__p_p_llama_grammar_element[] = {  {&_swigt__p_p_llama_grammar_element, 0, 0, 0},{0, 0, 0, 0}};
 static swig_cast_info _swigc__p_size_t[] = {  {&_swigt__p_size_t, 0, 0, 0},{0, 0, 0, 0}};
 static swig_cast_info _swigc__p_uint32_t[] = {  {&_swigt__p_uint32_t, 0, 0, 0},{0, 0, 0, 0}};
-static swig_cast_info _swigc__p_uint64_t[] = {  {&_swigt__p_uint64_t, 0, 0, 0},{0, 0, 0, 0}};
 static swig_cast_info _swigc__p_uint8_t[] = {  {&_swigt__p_uint8_t, 0, 0, 0},{0, 0, 0, 0}};
 static swig_cast_info _swigc__p_unsigned_long[] = {  {&_swigt__p_unsigned_long, 0, 0, 0},{0, 0, 0, 0}};
 static swig_cast_info _swigc__p_void[] = {  {&_swigt__p_void, 0, 0, 0},{0, 0, 0, 0}};
@@ -12410,7 +12205,6 @@ static swig_cast_info *swig_cast_initial[] = {
   _swigc__p_p_llama_grammar_element,
   _swigc__p_size_t,
   _swigc__p_uint32_t,
-  _swigc__p_uint64_t,
   _swigc__p_uint8_t,
   _swigc__p_unsigned_long,
   _swigc__p_void,
