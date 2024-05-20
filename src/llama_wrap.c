@@ -10492,7 +10492,7 @@ _wrap_llama_token_eot (SCM s_0)
 
 
 static SCM
-_wrap_llama_tokenize (SCM s_0, SCM s_1, SCM s_2, SCM s_3, SCM s_4, SCM s_5, SCM s_6)
+_wrap_llama_tokenize (SCM s_0, SCM s_1, SCM s_2, SCM s_3, SCM s_4, SCM s_5)
 {
 #define FUNC_NAME "llama-tokenize"
   struct llama_model *arg1 = (struct llama_model *) 0 ;
@@ -10502,8 +10502,6 @@ _wrap_llama_tokenize (SCM s_0, SCM s_1, SCM s_2, SCM s_3, SCM s_4, SCM s_5, SCM 
   int32_t arg5 ;
   bool arg6 ;
   bool arg7 ;
-  int must_free2 = 0 ;
-  int32_t *argp3 ;
   int32_t *argp5 ;
   SCM gswig_result;
   SWIGUNUSED int gswig_list_p = 0;
@@ -10513,38 +10511,31 @@ _wrap_llama_tokenize (SCM s_0, SCM s_1, SCM s_2, SCM s_3, SCM s_4, SCM s_5, SCM 
     arg1 = (struct llama_model *)SWIG_MustGetPtr(s_0, SWIGTYPE_p_llama_model, 1, 0);
   }
   {
-    arg2 = (char *)SWIG_scm2str(s_1);
-    must_free2 = 1;
+    size_t temp;
+    arg2 = SWIG_Guile_scm2newstr(s_1,&temp);
+    arg3 = temp;
   }
   {
-    argp3 = (int32_t *)SWIG_MustGetPtr(s_2, SWIGTYPE_p_int32_t, 3, 0);
-    if (!argp3) {
-      scm_misc_error(FUNC_NAME, "invalid null reference for argument ""3" " of type '" "int32_t" "'", SCM_EOL); 
-    }
-    arg3 = *argp3;
+    arg4 = (llama_token *)SWIG_MustGetPtr(s_2, SWIGTYPE_p_int32_t, 4, 0);
   }
   {
-    arg4 = (llama_token *)SWIG_MustGetPtr(s_3, SWIGTYPE_p_int32_t, 4, 0);
-  }
-  {
-    argp5 = (int32_t *)SWIG_MustGetPtr(s_4, SWIGTYPE_p_int32_t, 5, 0);
+    argp5 = (int32_t *)SWIG_MustGetPtr(s_3, SWIGTYPE_p_int32_t, 5, 0);
     if (!argp5) {
       scm_misc_error(FUNC_NAME, "invalid null reference for argument ""5" " of type '" "int32_t" "'", SCM_EOL); 
     }
     arg5 = *argp5;
   }
   {
-    arg6 = (bool) scm_is_true(s_5);
+    arg6 = (bool) scm_is_true(s_4);
   }
   {
-    arg7 = (bool) scm_is_true(s_6);
+    arg7 = (bool) scm_is_true(s_5);
   }
   result = llama_tokenize((struct llama_model const *)arg1,(char const *)arg2,arg3,arg4,arg5,arg6,arg7);
   {
     gswig_result = scm_from_int32(result);
   }
   
-  if (must_free2) SWIG_free(arg2);
   
   
   return gswig_result;
@@ -12864,7 +12855,7 @@ SWIG_init(void)
   scm_c_define_gsubr("llama-token-middle", 1, 0, 0, (swig_guile_proc) _wrap_llama_token_middle);
   scm_c_define_gsubr("llama-token-suffix", 1, 0, 0, (swig_guile_proc) _wrap_llama_token_suffix);
   scm_c_define_gsubr("llama-token-eot", 1, 0, 0, (swig_guile_proc) _wrap_llama_token_eot);
-  scm_c_define_gsubr("llama-tokenize", 7, 0, 0, (swig_guile_proc) _wrap_llama_tokenize);
+  scm_c_define_gsubr("llama-tokenize", 6, 0, 0, (swig_guile_proc) _wrap_llama_tokenize);
   scm_c_define_gsubr("llama-token-to-piece", 5, 0, 0, (swig_guile_proc) _wrap_llama_token_to_piece);
   scm_c_define_gsubr("llama-chat-apply-template", 7, 0, 0, (swig_guile_proc) _wrap_llama_chat_apply_template);
   scm_c_define_gsubr("llama-grammar-init", 3, 0, 0, (swig_guile_proc) _wrap_llama_grammar_init);
