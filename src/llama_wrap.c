@@ -1467,6 +1467,11 @@ static int gswig_const_LLAMA_GRETYPE_CHAR = (int)(LLAMA_GRETYPE_CHAR);
 static int gswig_const_LLAMA_GRETYPE_CHAR_NOT = (int)(LLAMA_GRETYPE_CHAR_NOT);
 static int gswig_const_LLAMA_GRETYPE_CHAR_RNG_UPPER = (int)(LLAMA_GRETYPE_CHAR_RNG_UPPER);
 static int gswig_const_LLAMA_GRETYPE_CHAR_ALT = (int)(LLAMA_GRETYPE_CHAR_ALT);
+
+llama_token *llama_token_array_create(size_t n) {
+    return (llama_token*) malloc(sizeof(llama_token) * n);
+}
+
 static SCM
 _wrap_LLAMA_VOCAB_TYPE_NONE(SCM s_0)
 {
@@ -2553,7 +2558,6 @@ _wrap_llama_token_data_id_set (SCM s_0, SCM s_1)
 #define FUNC_NAME "llama-token-data-id-set"
   struct llama_token_data *arg1 = (struct llama_token_data *) 0 ;
   llama_token arg2 ;
-  llama_token *argp2 ;
   SCM gswig_result;
   SWIGUNUSED int gswig_list_p = 0;
   
@@ -2561,11 +2565,7 @@ _wrap_llama_token_data_id_set (SCM s_0, SCM s_1)
     arg1 = (struct llama_token_data *)SWIG_MustGetPtr(s_0, SWIGTYPE_p_llama_token_data, 1, 0);
   }
   {
-    argp2 = (llama_token *)SWIG_MustGetPtr(s_1, SWIGTYPE_p_int32_t, 2, 0);
-    if (!argp2) {
-      scm_misc_error(FUNC_NAME, "invalid null reference for argument ""2" " of type '" "llama_token" "'", SCM_EOL); 
-    }
-    arg2 = *argp2;
+    arg2 = scm_to_int32(s_1);
   }
   if (arg1) (arg1)->id = arg2;
   gswig_result = SCM_UNSPECIFIED;
@@ -2612,7 +2612,7 @@ _wrap_llama_token_data_logit_set (SCM s_0, SCM s_1)
     arg1 = (struct llama_token_data *)SWIG_MustGetPtr(s_0, SWIGTYPE_p_llama_token_data, 1, 0);
   }
   {
-    arg2 = (float) scm_to_double(s_1);
+    arg2 = scm_to_float(s_1);
   }
   if (arg1) (arg1)->logit = arg2;
   gswig_result = SCM_UNSPECIFIED;
@@ -2659,7 +2659,7 @@ _wrap_llama_token_data_p_set (SCM s_0, SCM s_1)
     arg1 = (struct llama_token_data *)SWIG_MustGetPtr(s_0, SWIGTYPE_p_llama_token_data, 1, 0);
   }
   {
-    arg2 = (float) scm_to_double(s_1);
+    arg2 = scm_to_float(s_1);
   }
   if (arg1) (arg1)->p = arg2;
   gswig_result = SCM_UNSPECIFIED;
@@ -2793,7 +2793,7 @@ _wrap_llama_token_data_array_size_set (SCM s_0, SCM s_1)
     arg1 = (struct llama_token_data_array *)SWIG_MustGetPtr(s_0, SWIGTYPE_p_llama_token_data_array, 1, 0);
   }
   {
-    arg2 = (size_t) scm_to_ulong(s_1);
+    arg2 = scm_to_size_t(s_1);
   }
   if (arg1) (arg1)->size = arg2;
   gswig_result = SCM_UNSPECIFIED;
@@ -2840,7 +2840,7 @@ _wrap_llama_token_data_array_sorted_set (SCM s_0, SCM s_1)
     arg1 = (struct llama_token_data_array *)SWIG_MustGetPtr(s_0, SWIGTYPE_p_llama_token_data_array, 1, 0);
   }
   {
-    arg2 = (bool) scm_is_true(s_1);
+    arg2 = scm_to_bool(s_1);
   }
   if (arg1) (arg1)->sorted = arg2;
   gswig_result = SCM_UNSPECIFIED;
@@ -2919,7 +2919,6 @@ _wrap_llama_batch_n_tokens_set (SCM s_0, SCM s_1)
 #define FUNC_NAME "llama-batch-n-tokens-set"
   struct llama_batch *arg1 = (struct llama_batch *) 0 ;
   int32_t arg2 ;
-  int32_t *argp2 ;
   SCM gswig_result;
   SWIGUNUSED int gswig_list_p = 0;
   
@@ -2927,11 +2926,7 @@ _wrap_llama_batch_n_tokens_set (SCM s_0, SCM s_1)
     arg1 = (struct llama_batch *)SWIG_MustGetPtr(s_0, SWIGTYPE_p_llama_batch, 1, 0);
   }
   {
-    argp2 = (int32_t *)SWIG_MustGetPtr(s_1, SWIGTYPE_p_int32_t, 2, 0);
-    if (!argp2) {
-      scm_misc_error(FUNC_NAME, "invalid null reference for argument ""2" " of type '" "int32_t" "'", SCM_EOL); 
-    }
-    arg2 = *argp2;
+    arg2 = scm_to_int32(s_1);
   }
   if (arg1) (arg1)->n_tokens = arg2;
   gswig_result = SCM_UNSPECIFIED;
@@ -3259,7 +3254,6 @@ _wrap_llama_batch_all_pos_0_set (SCM s_0, SCM s_1)
 #define FUNC_NAME "llama-batch-all-pos-0-set"
   struct llama_batch *arg1 = (struct llama_batch *) 0 ;
   llama_pos arg2 ;
-  llama_pos *argp2 ;
   SCM gswig_result;
   SWIGUNUSED int gswig_list_p = 0;
   
@@ -3267,11 +3261,7 @@ _wrap_llama_batch_all_pos_0_set (SCM s_0, SCM s_1)
     arg1 = (struct llama_batch *)SWIG_MustGetPtr(s_0, SWIGTYPE_p_llama_batch, 1, 0);
   }
   {
-    argp2 = (llama_pos *)SWIG_MustGetPtr(s_1, SWIGTYPE_p_int32_t, 2, 0);
-    if (!argp2) {
-      scm_misc_error(FUNC_NAME, "invalid null reference for argument ""2" " of type '" "llama_pos" "'", SCM_EOL); 
-    }
-    arg2 = *argp2;
+    arg2 = scm_to_int32(s_1);
   }
   if (arg1) (arg1)->all_pos_0 = arg2;
   gswig_result = SCM_UNSPECIFIED;
@@ -3311,7 +3301,6 @@ _wrap_llama_batch_all_pos_1_set (SCM s_0, SCM s_1)
 #define FUNC_NAME "llama-batch-all-pos-1-set"
   struct llama_batch *arg1 = (struct llama_batch *) 0 ;
   llama_pos arg2 ;
-  llama_pos *argp2 ;
   SCM gswig_result;
   SWIGUNUSED int gswig_list_p = 0;
   
@@ -3319,11 +3308,7 @@ _wrap_llama_batch_all_pos_1_set (SCM s_0, SCM s_1)
     arg1 = (struct llama_batch *)SWIG_MustGetPtr(s_0, SWIGTYPE_p_llama_batch, 1, 0);
   }
   {
-    argp2 = (llama_pos *)SWIG_MustGetPtr(s_1, SWIGTYPE_p_int32_t, 2, 0);
-    if (!argp2) {
-      scm_misc_error(FUNC_NAME, "invalid null reference for argument ""2" " of type '" "llama_pos" "'", SCM_EOL); 
-    }
-    arg2 = *argp2;
+    arg2 = scm_to_int32(s_1);
   }
   if (arg1) (arg1)->all_pos_1 = arg2;
   gswig_result = SCM_UNSPECIFIED;
@@ -3363,7 +3348,6 @@ _wrap_llama_batch_all_seq_id_set (SCM s_0, SCM s_1)
 #define FUNC_NAME "llama-batch-all-seq-id-set"
   struct llama_batch *arg1 = (struct llama_batch *) 0 ;
   llama_seq_id arg2 ;
-  llama_seq_id *argp2 ;
   SCM gswig_result;
   SWIGUNUSED int gswig_list_p = 0;
   
@@ -3371,11 +3355,7 @@ _wrap_llama_batch_all_seq_id_set (SCM s_0, SCM s_1)
     arg1 = (struct llama_batch *)SWIG_MustGetPtr(s_0, SWIGTYPE_p_llama_batch, 1, 0);
   }
   {
-    argp2 = (llama_seq_id *)SWIG_MustGetPtr(s_1, SWIGTYPE_p_int32_t, 2, 0);
-    if (!argp2) {
-      scm_misc_error(FUNC_NAME, "invalid null reference for argument ""2" " of type '" "llama_seq_id" "'", SCM_EOL); 
-    }
-    arg2 = *argp2;
+    arg2 = scm_to_int32(s_1);
   }
   if (arg1) (arg1)->all_seq_id = arg2;
   gswig_result = SCM_UNSPECIFIED;
@@ -3616,7 +3596,6 @@ _wrap_llama_model_kv_override_val_i64_set (SCM s_0, SCM s_1)
 #define FUNC_NAME "llama-model-kv-override-val-i64-set"
   struct llama_model_kv_override *arg1 = (struct llama_model_kv_override *) 0 ;
   int64_t arg2 ;
-  int64_t *argp2 ;
   SCM gswig_result;
   SWIGUNUSED int gswig_list_p = 0;
   
@@ -3624,11 +3603,7 @@ _wrap_llama_model_kv_override_val_i64_set (SCM s_0, SCM s_1)
     arg1 = (struct llama_model_kv_override *)SWIG_MustGetPtr(s_0, SWIGTYPE_p_llama_model_kv_override, 1, 0);
   }
   {
-    argp2 = (int64_t *)SWIG_MustGetPtr(s_1, SWIGTYPE_p_int64_t, 2, 0);
-    if (!argp2) {
-      scm_misc_error(FUNC_NAME, "invalid null reference for argument ""2" " of type '" "int64_t" "'", SCM_EOL); 
-    }
-    arg2 = *argp2;
+    arg2 = scm_to_int64(s_1);
   }
   if (arg1) (arg1)->val_i64 = arg2;
   gswig_result = SCM_UNSPECIFIED;
@@ -3675,7 +3650,7 @@ _wrap_llama_model_kv_override_val_f64_set (SCM s_0, SCM s_1)
     arg1 = (struct llama_model_kv_override *)SWIG_MustGetPtr(s_0, SWIGTYPE_p_llama_model_kv_override, 1, 0);
   }
   {
-    arg2 = (double) scm_to_double(s_1);
+    arg2 = scm_to_double(s_1);
   }
   if (arg1) (arg1)->val_f64 = arg2;
   gswig_result = SCM_UNSPECIFIED;
@@ -3722,7 +3697,7 @@ _wrap_llama_model_kv_override_val_bool_set (SCM s_0, SCM s_1)
     arg1 = (struct llama_model_kv_override *)SWIG_MustGetPtr(s_0, SWIGTYPE_p_llama_model_kv_override, 1, 0);
   }
   {
-    arg2 = (bool) scm_is_true(s_1);
+    arg2 = scm_to_bool(s_1);
   }
   if (arg1) (arg1)->val_bool = arg2;
   gswig_result = SCM_UNSPECIFIED;
@@ -3856,7 +3831,6 @@ _wrap_llama_model_params_n_gpu_layers_set (SCM s_0, SCM s_1)
 #define FUNC_NAME "llama-model-params-n-gpu-layers-set"
   struct llama_model_params *arg1 = (struct llama_model_params *) 0 ;
   int32_t arg2 ;
-  int32_t *argp2 ;
   SCM gswig_result;
   SWIGUNUSED int gswig_list_p = 0;
   
@@ -3864,11 +3838,7 @@ _wrap_llama_model_params_n_gpu_layers_set (SCM s_0, SCM s_1)
     arg1 = (struct llama_model_params *)SWIG_MustGetPtr(s_0, SWIGTYPE_p_llama_model_params, 1, 0);
   }
   {
-    argp2 = (int32_t *)SWIG_MustGetPtr(s_1, SWIGTYPE_p_int32_t, 2, 0);
-    if (!argp2) {
-      scm_misc_error(FUNC_NAME, "invalid null reference for argument ""2" " of type '" "int32_t" "'", SCM_EOL); 
-    }
-    arg2 = *argp2;
+    arg2 = scm_to_int32(s_1);
   }
   if (arg1) (arg1)->n_gpu_layers = arg2;
   gswig_result = SCM_UNSPECIFIED;
@@ -3955,7 +3925,6 @@ _wrap_llama_model_params_main_gpu_set (SCM s_0, SCM s_1)
 #define FUNC_NAME "llama-model-params-main-gpu-set"
   struct llama_model_params *arg1 = (struct llama_model_params *) 0 ;
   int32_t arg2 ;
-  int32_t *argp2 ;
   SCM gswig_result;
   SWIGUNUSED int gswig_list_p = 0;
   
@@ -3963,11 +3932,7 @@ _wrap_llama_model_params_main_gpu_set (SCM s_0, SCM s_1)
     arg1 = (struct llama_model_params *)SWIG_MustGetPtr(s_0, SWIGTYPE_p_llama_model_params, 1, 0);
   }
   {
-    argp2 = (int32_t *)SWIG_MustGetPtr(s_1, SWIGTYPE_p_int32_t, 2, 0);
-    if (!argp2) {
-      scm_misc_error(FUNC_NAME, "invalid null reference for argument ""2" " of type '" "int32_t" "'", SCM_EOL); 
-    }
-    arg2 = *argp2;
+    arg2 = scm_to_int32(s_1);
   }
   if (arg1) (arg1)->main_gpu = arg2;
   gswig_result = SCM_UNSPECIFIED;
@@ -4206,7 +4171,7 @@ _wrap_llama_model_params_vocab_only_set (SCM s_0, SCM s_1)
     arg1 = (struct llama_model_params *)SWIG_MustGetPtr(s_0, SWIGTYPE_p_llama_model_params, 1, 0);
   }
   {
-    arg2 = (bool) scm_is_true(s_1);
+    arg2 = scm_to_bool(s_1);
   }
   if (arg1) (arg1)->vocab_only = arg2;
   gswig_result = SCM_UNSPECIFIED;
@@ -4253,7 +4218,7 @@ _wrap_llama_model_params_use_mmap_set (SCM s_0, SCM s_1)
     arg1 = (struct llama_model_params *)SWIG_MustGetPtr(s_0, SWIGTYPE_p_llama_model_params, 1, 0);
   }
   {
-    arg2 = (bool) scm_is_true(s_1);
+    arg2 = scm_to_bool(s_1);
   }
   if (arg1) (arg1)->use_mmap = arg2;
   gswig_result = SCM_UNSPECIFIED;
@@ -4300,7 +4265,7 @@ _wrap_llama_model_params_use_mlock_set (SCM s_0, SCM s_1)
     arg1 = (struct llama_model_params *)SWIG_MustGetPtr(s_0, SWIGTYPE_p_llama_model_params, 1, 0);
   }
   {
-    arg2 = (bool) scm_is_true(s_1);
+    arg2 = scm_to_bool(s_1);
   }
   if (arg1) (arg1)->use_mlock = arg2;
   gswig_result = SCM_UNSPECIFIED;
@@ -4347,7 +4312,7 @@ _wrap_llama_model_params_check_tensors_set (SCM s_0, SCM s_1)
     arg1 = (struct llama_model_params *)SWIG_MustGetPtr(s_0, SWIGTYPE_p_llama_model_params, 1, 0);
   }
   {
-    arg2 = (bool) scm_is_true(s_1);
+    arg2 = scm_to_bool(s_1);
   }
   if (arg1) (arg1)->check_tensors = arg2;
   gswig_result = SCM_UNSPECIFIED;
@@ -4426,7 +4391,6 @@ _wrap_llama_context_params_seed_set (SCM s_0, SCM s_1)
 #define FUNC_NAME "llama-context-params-seed-set"
   struct llama_context_params *arg1 = (struct llama_context_params *) 0 ;
   uint32_t arg2 ;
-  uint32_t *argp2 ;
   SCM gswig_result;
   SWIGUNUSED int gswig_list_p = 0;
   
@@ -4434,11 +4398,7 @@ _wrap_llama_context_params_seed_set (SCM s_0, SCM s_1)
     arg1 = (struct llama_context_params *)SWIG_MustGetPtr(s_0, SWIGTYPE_p_llama_context_params, 1, 0);
   }
   {
-    argp2 = (uint32_t *)SWIG_MustGetPtr(s_1, SWIGTYPE_p_uint32_t, 2, 0);
-    if (!argp2) {
-      scm_misc_error(FUNC_NAME, "invalid null reference for argument ""2" " of type '" "uint32_t" "'", SCM_EOL); 
-    }
-    arg2 = *argp2;
+    arg2 = scm_to_uint32(s_1);
   }
   if (arg1) (arg1)->seed = arg2;
   gswig_result = SCM_UNSPECIFIED;
@@ -4478,7 +4438,6 @@ _wrap_llama_context_params_n_ctx_set (SCM s_0, SCM s_1)
 #define FUNC_NAME "llama-context-params-n-ctx-set"
   struct llama_context_params *arg1 = (struct llama_context_params *) 0 ;
   uint32_t arg2 ;
-  uint32_t *argp2 ;
   SCM gswig_result;
   SWIGUNUSED int gswig_list_p = 0;
   
@@ -4486,11 +4445,7 @@ _wrap_llama_context_params_n_ctx_set (SCM s_0, SCM s_1)
     arg1 = (struct llama_context_params *)SWIG_MustGetPtr(s_0, SWIGTYPE_p_llama_context_params, 1, 0);
   }
   {
-    argp2 = (uint32_t *)SWIG_MustGetPtr(s_1, SWIGTYPE_p_uint32_t, 2, 0);
-    if (!argp2) {
-      scm_misc_error(FUNC_NAME, "invalid null reference for argument ""2" " of type '" "uint32_t" "'", SCM_EOL); 
-    }
-    arg2 = *argp2;
+    arg2 = scm_to_uint32(s_1);
   }
   if (arg1) (arg1)->n_ctx = arg2;
   gswig_result = SCM_UNSPECIFIED;
@@ -4530,7 +4485,6 @@ _wrap_llama_context_params_n_batch_set (SCM s_0, SCM s_1)
 #define FUNC_NAME "llama-context-params-n-batch-set"
   struct llama_context_params *arg1 = (struct llama_context_params *) 0 ;
   uint32_t arg2 ;
-  uint32_t *argp2 ;
   SCM gswig_result;
   SWIGUNUSED int gswig_list_p = 0;
   
@@ -4538,11 +4492,7 @@ _wrap_llama_context_params_n_batch_set (SCM s_0, SCM s_1)
     arg1 = (struct llama_context_params *)SWIG_MustGetPtr(s_0, SWIGTYPE_p_llama_context_params, 1, 0);
   }
   {
-    argp2 = (uint32_t *)SWIG_MustGetPtr(s_1, SWIGTYPE_p_uint32_t, 2, 0);
-    if (!argp2) {
-      scm_misc_error(FUNC_NAME, "invalid null reference for argument ""2" " of type '" "uint32_t" "'", SCM_EOL); 
-    }
-    arg2 = *argp2;
+    arg2 = scm_to_uint32(s_1);
   }
   if (arg1) (arg1)->n_batch = arg2;
   gswig_result = SCM_UNSPECIFIED;
@@ -4582,7 +4532,6 @@ _wrap_llama_context_params_n_ubatch_set (SCM s_0, SCM s_1)
 #define FUNC_NAME "llama-context-params-n-ubatch-set"
   struct llama_context_params *arg1 = (struct llama_context_params *) 0 ;
   uint32_t arg2 ;
-  uint32_t *argp2 ;
   SCM gswig_result;
   SWIGUNUSED int gswig_list_p = 0;
   
@@ -4590,11 +4539,7 @@ _wrap_llama_context_params_n_ubatch_set (SCM s_0, SCM s_1)
     arg1 = (struct llama_context_params *)SWIG_MustGetPtr(s_0, SWIGTYPE_p_llama_context_params, 1, 0);
   }
   {
-    argp2 = (uint32_t *)SWIG_MustGetPtr(s_1, SWIGTYPE_p_uint32_t, 2, 0);
-    if (!argp2) {
-      scm_misc_error(FUNC_NAME, "invalid null reference for argument ""2" " of type '" "uint32_t" "'", SCM_EOL); 
-    }
-    arg2 = *argp2;
+    arg2 = scm_to_uint32(s_1);
   }
   if (arg1) (arg1)->n_ubatch = arg2;
   gswig_result = SCM_UNSPECIFIED;
@@ -4634,7 +4579,6 @@ _wrap_llama_context_params_n_seq_max_set (SCM s_0, SCM s_1)
 #define FUNC_NAME "llama-context-params-n-seq-max-set"
   struct llama_context_params *arg1 = (struct llama_context_params *) 0 ;
   uint32_t arg2 ;
-  uint32_t *argp2 ;
   SCM gswig_result;
   SWIGUNUSED int gswig_list_p = 0;
   
@@ -4642,11 +4586,7 @@ _wrap_llama_context_params_n_seq_max_set (SCM s_0, SCM s_1)
     arg1 = (struct llama_context_params *)SWIG_MustGetPtr(s_0, SWIGTYPE_p_llama_context_params, 1, 0);
   }
   {
-    argp2 = (uint32_t *)SWIG_MustGetPtr(s_1, SWIGTYPE_p_uint32_t, 2, 0);
-    if (!argp2) {
-      scm_misc_error(FUNC_NAME, "invalid null reference for argument ""2" " of type '" "uint32_t" "'", SCM_EOL); 
-    }
-    arg2 = *argp2;
+    arg2 = scm_to_uint32(s_1);
   }
   if (arg1) (arg1)->n_seq_max = arg2;
   gswig_result = SCM_UNSPECIFIED;
@@ -4686,7 +4626,6 @@ _wrap_llama_context_params_n_threads_set (SCM s_0, SCM s_1)
 #define FUNC_NAME "llama-context-params-n-threads-set"
   struct llama_context_params *arg1 = (struct llama_context_params *) 0 ;
   uint32_t arg2 ;
-  uint32_t *argp2 ;
   SCM gswig_result;
   SWIGUNUSED int gswig_list_p = 0;
   
@@ -4694,11 +4633,7 @@ _wrap_llama_context_params_n_threads_set (SCM s_0, SCM s_1)
     arg1 = (struct llama_context_params *)SWIG_MustGetPtr(s_0, SWIGTYPE_p_llama_context_params, 1, 0);
   }
   {
-    argp2 = (uint32_t *)SWIG_MustGetPtr(s_1, SWIGTYPE_p_uint32_t, 2, 0);
-    if (!argp2) {
-      scm_misc_error(FUNC_NAME, "invalid null reference for argument ""2" " of type '" "uint32_t" "'", SCM_EOL); 
-    }
-    arg2 = *argp2;
+    arg2 = scm_to_uint32(s_1);
   }
   if (arg1) (arg1)->n_threads = arg2;
   gswig_result = SCM_UNSPECIFIED;
@@ -4738,7 +4673,6 @@ _wrap_llama_context_params_n_threads_batch_set (SCM s_0, SCM s_1)
 #define FUNC_NAME "llama-context-params-n-threads-batch-set"
   struct llama_context_params *arg1 = (struct llama_context_params *) 0 ;
   uint32_t arg2 ;
-  uint32_t *argp2 ;
   SCM gswig_result;
   SWIGUNUSED int gswig_list_p = 0;
   
@@ -4746,11 +4680,7 @@ _wrap_llama_context_params_n_threads_batch_set (SCM s_0, SCM s_1)
     arg1 = (struct llama_context_params *)SWIG_MustGetPtr(s_0, SWIGTYPE_p_llama_context_params, 1, 0);
   }
   {
-    argp2 = (uint32_t *)SWIG_MustGetPtr(s_1, SWIGTYPE_p_uint32_t, 2, 0);
-    if (!argp2) {
-      scm_misc_error(FUNC_NAME, "invalid null reference for argument ""2" " of type '" "uint32_t" "'", SCM_EOL); 
-    }
-    arg2 = *argp2;
+    arg2 = scm_to_uint32(s_1);
   }
   if (arg1) (arg1)->n_threads_batch = arg2;
   gswig_result = SCM_UNSPECIFIED;
@@ -4891,7 +4821,7 @@ _wrap_llama_context_params_rope_freq_base_set (SCM s_0, SCM s_1)
     arg1 = (struct llama_context_params *)SWIG_MustGetPtr(s_0, SWIGTYPE_p_llama_context_params, 1, 0);
   }
   {
-    arg2 = (float) scm_to_double(s_1);
+    arg2 = scm_to_float(s_1);
   }
   if (arg1) (arg1)->rope_freq_base = arg2;
   gswig_result = SCM_UNSPECIFIED;
@@ -4938,7 +4868,7 @@ _wrap_llama_context_params_rope_freq_scale_set (SCM s_0, SCM s_1)
     arg1 = (struct llama_context_params *)SWIG_MustGetPtr(s_0, SWIGTYPE_p_llama_context_params, 1, 0);
   }
   {
-    arg2 = (float) scm_to_double(s_1);
+    arg2 = scm_to_float(s_1);
   }
   if (arg1) (arg1)->rope_freq_scale = arg2;
   gswig_result = SCM_UNSPECIFIED;
@@ -4985,7 +4915,7 @@ _wrap_llama_context_params_yarn_ext_factor_set (SCM s_0, SCM s_1)
     arg1 = (struct llama_context_params *)SWIG_MustGetPtr(s_0, SWIGTYPE_p_llama_context_params, 1, 0);
   }
   {
-    arg2 = (float) scm_to_double(s_1);
+    arg2 = scm_to_float(s_1);
   }
   if (arg1) (arg1)->yarn_ext_factor = arg2;
   gswig_result = SCM_UNSPECIFIED;
@@ -5032,7 +4962,7 @@ _wrap_llama_context_params_yarn_attn_factor_set (SCM s_0, SCM s_1)
     arg1 = (struct llama_context_params *)SWIG_MustGetPtr(s_0, SWIGTYPE_p_llama_context_params, 1, 0);
   }
   {
-    arg2 = (float) scm_to_double(s_1);
+    arg2 = scm_to_float(s_1);
   }
   if (arg1) (arg1)->yarn_attn_factor = arg2;
   gswig_result = SCM_UNSPECIFIED;
@@ -5079,7 +5009,7 @@ _wrap_llama_context_params_yarn_beta_fast_set (SCM s_0, SCM s_1)
     arg1 = (struct llama_context_params *)SWIG_MustGetPtr(s_0, SWIGTYPE_p_llama_context_params, 1, 0);
   }
   {
-    arg2 = (float) scm_to_double(s_1);
+    arg2 = scm_to_float(s_1);
   }
   if (arg1) (arg1)->yarn_beta_fast = arg2;
   gswig_result = SCM_UNSPECIFIED;
@@ -5126,7 +5056,7 @@ _wrap_llama_context_params_yarn_beta_slow_set (SCM s_0, SCM s_1)
     arg1 = (struct llama_context_params *)SWIG_MustGetPtr(s_0, SWIGTYPE_p_llama_context_params, 1, 0);
   }
   {
-    arg2 = (float) scm_to_double(s_1);
+    arg2 = scm_to_float(s_1);
   }
   if (arg1) (arg1)->yarn_beta_slow = arg2;
   gswig_result = SCM_UNSPECIFIED;
@@ -5166,7 +5096,6 @@ _wrap_llama_context_params_yarn_orig_ctx_set (SCM s_0, SCM s_1)
 #define FUNC_NAME "llama-context-params-yarn-orig-ctx-set"
   struct llama_context_params *arg1 = (struct llama_context_params *) 0 ;
   uint32_t arg2 ;
-  uint32_t *argp2 ;
   SCM gswig_result;
   SWIGUNUSED int gswig_list_p = 0;
   
@@ -5174,11 +5103,7 @@ _wrap_llama_context_params_yarn_orig_ctx_set (SCM s_0, SCM s_1)
     arg1 = (struct llama_context_params *)SWIG_MustGetPtr(s_0, SWIGTYPE_p_llama_context_params, 1, 0);
   }
   {
-    argp2 = (uint32_t *)SWIG_MustGetPtr(s_1, SWIGTYPE_p_uint32_t, 2, 0);
-    if (!argp2) {
-      scm_misc_error(FUNC_NAME, "invalid null reference for argument ""2" " of type '" "uint32_t" "'", SCM_EOL); 
-    }
-    arg2 = *argp2;
+    arg2 = scm_to_uint32(s_1);
   }
   if (arg1) (arg1)->yarn_orig_ctx = arg2;
   gswig_result = SCM_UNSPECIFIED;
@@ -5225,7 +5150,7 @@ _wrap_llama_context_params_defrag_thold_set (SCM s_0, SCM s_1)
     arg1 = (struct llama_context_params *)SWIG_MustGetPtr(s_0, SWIGTYPE_p_llama_context_params, 1, 0);
   }
   {
-    arg2 = (float) scm_to_double(s_1);
+    arg2 = scm_to_float(s_1);
   }
   if (arg1) (arg1)->defrag_thold = arg2;
   gswig_result = SCM_UNSPECIFIED;
@@ -5469,7 +5394,7 @@ _wrap_llama_context_params_logits_all_set (SCM s_0, SCM s_1)
     arg1 = (struct llama_context_params *)SWIG_MustGetPtr(s_0, SWIGTYPE_p_llama_context_params, 1, 0);
   }
   {
-    arg2 = (bool) scm_is_true(s_1);
+    arg2 = scm_to_bool(s_1);
   }
   if (arg1) (arg1)->logits_all = arg2;
   gswig_result = SCM_UNSPECIFIED;
@@ -5516,7 +5441,7 @@ _wrap_llama_context_params_embeddings_set (SCM s_0, SCM s_1)
     arg1 = (struct llama_context_params *)SWIG_MustGetPtr(s_0, SWIGTYPE_p_llama_context_params, 1, 0);
   }
   {
-    arg2 = (bool) scm_is_true(s_1);
+    arg2 = scm_to_bool(s_1);
   }
   if (arg1) (arg1)->embeddings = arg2;
   gswig_result = SCM_UNSPECIFIED;
@@ -5563,7 +5488,7 @@ _wrap_llama_context_params_offload_kqv_set (SCM s_0, SCM s_1)
     arg1 = (struct llama_context_params *)SWIG_MustGetPtr(s_0, SWIGTYPE_p_llama_context_params, 1, 0);
   }
   {
-    arg2 = (bool) scm_is_true(s_1);
+    arg2 = scm_to_bool(s_1);
   }
   if (arg1) (arg1)->offload_kqv = arg2;
   gswig_result = SCM_UNSPECIFIED;
@@ -5610,7 +5535,7 @@ _wrap_llama_context_params_flash_attn_set (SCM s_0, SCM s_1)
     arg1 = (struct llama_context_params *)SWIG_MustGetPtr(s_0, SWIGTYPE_p_llama_context_params, 1, 0);
   }
   {
-    arg2 = (bool) scm_is_true(s_1);
+    arg2 = scm_to_bool(s_1);
   }
   if (arg1) (arg1)->flash_attn = arg2;
   gswig_result = SCM_UNSPECIFIED;
@@ -5792,7 +5717,6 @@ _wrap_llama_model_quantize_params_nthread_set (SCM s_0, SCM s_1)
 #define FUNC_NAME "llama-model-quantize-params-nthread-set"
   struct llama_model_quantize_params *arg1 = (struct llama_model_quantize_params *) 0 ;
   int32_t arg2 ;
-  int32_t *argp2 ;
   SCM gswig_result;
   SWIGUNUSED int gswig_list_p = 0;
   
@@ -5800,11 +5724,7 @@ _wrap_llama_model_quantize_params_nthread_set (SCM s_0, SCM s_1)
     arg1 = (struct llama_model_quantize_params *)SWIG_MustGetPtr(s_0, SWIGTYPE_p_llama_model_quantize_params, 1, 0);
   }
   {
-    argp2 = (int32_t *)SWIG_MustGetPtr(s_1, SWIGTYPE_p_int32_t, 2, 0);
-    if (!argp2) {
-      scm_misc_error(FUNC_NAME, "invalid null reference for argument ""2" " of type '" "int32_t" "'", SCM_EOL); 
-    }
-    arg2 = *argp2;
+    arg2 = scm_to_int32(s_1);
   }
   if (arg1) (arg1)->nthread = arg2;
   gswig_result = SCM_UNSPECIFIED;
@@ -5992,7 +5912,7 @@ _wrap_llama_model_quantize_params_allow_requantize_set (SCM s_0, SCM s_1)
     arg1 = (struct llama_model_quantize_params *)SWIG_MustGetPtr(s_0, SWIGTYPE_p_llama_model_quantize_params, 1, 0);
   }
   {
-    arg2 = (bool) scm_is_true(s_1);
+    arg2 = scm_to_bool(s_1);
   }
   if (arg1) (arg1)->allow_requantize = arg2;
   gswig_result = SCM_UNSPECIFIED;
@@ -6039,7 +5959,7 @@ _wrap_llama_model_quantize_params_quantize_output_tensor_set (SCM s_0, SCM s_1)
     arg1 = (struct llama_model_quantize_params *)SWIG_MustGetPtr(s_0, SWIGTYPE_p_llama_model_quantize_params, 1, 0);
   }
   {
-    arg2 = (bool) scm_is_true(s_1);
+    arg2 = scm_to_bool(s_1);
   }
   if (arg1) (arg1)->quantize_output_tensor = arg2;
   gswig_result = SCM_UNSPECIFIED;
@@ -6086,7 +6006,7 @@ _wrap_llama_model_quantize_params_only_copy_set (SCM s_0, SCM s_1)
     arg1 = (struct llama_model_quantize_params *)SWIG_MustGetPtr(s_0, SWIGTYPE_p_llama_model_quantize_params, 1, 0);
   }
   {
-    arg2 = (bool) scm_is_true(s_1);
+    arg2 = scm_to_bool(s_1);
   }
   if (arg1) (arg1)->only_copy = arg2;
   gswig_result = SCM_UNSPECIFIED;
@@ -6133,7 +6053,7 @@ _wrap_llama_model_quantize_params_pure_set (SCM s_0, SCM s_1)
     arg1 = (struct llama_model_quantize_params *)SWIG_MustGetPtr(s_0, SWIGTYPE_p_llama_model_quantize_params, 1, 0);
   }
   {
-    arg2 = (bool) scm_is_true(s_1);
+    arg2 = scm_to_bool(s_1);
   }
   if (arg1) (arg1)->pure = arg2;
   gswig_result = SCM_UNSPECIFIED;
@@ -6180,7 +6100,7 @@ _wrap_llama_model_quantize_params_keep_split_set (SCM s_0, SCM s_1)
     arg1 = (struct llama_model_quantize_params *)SWIG_MustGetPtr(s_0, SWIGTYPE_p_llama_model_quantize_params, 1, 0);
   }
   {
-    arg2 = (bool) scm_is_true(s_1);
+    arg2 = scm_to_bool(s_1);
   }
   if (arg1) (arg1)->keep_split = arg2;
   gswig_result = SCM_UNSPECIFIED;
@@ -6507,7 +6427,6 @@ _wrap_llama_grammar_element_value_set (SCM s_0, SCM s_1)
 #define FUNC_NAME "llama-grammar-element-value-set"
   struct llama_grammar_element *arg1 = (struct llama_grammar_element *) 0 ;
   uint32_t arg2 ;
-  uint32_t *argp2 ;
   SCM gswig_result;
   SWIGUNUSED int gswig_list_p = 0;
   
@@ -6515,11 +6434,7 @@ _wrap_llama_grammar_element_value_set (SCM s_0, SCM s_1)
     arg1 = (struct llama_grammar_element *)SWIG_MustGetPtr(s_0, SWIGTYPE_p_llama_grammar_element, 1, 0);
   }
   {
-    argp2 = (uint32_t *)SWIG_MustGetPtr(s_1, SWIGTYPE_p_uint32_t, 2, 0);
-    if (!argp2) {
-      scm_misc_error(FUNC_NAME, "invalid null reference for argument ""2" " of type '" "uint32_t" "'", SCM_EOL); 
-    }
-    arg2 = *argp2;
+    arg2 = scm_to_uint32(s_1);
   }
   if (arg1) (arg1)->value = arg2;
   gswig_result = SCM_UNSPECIFIED;
@@ -6605,7 +6520,7 @@ _wrap_llama_timings_t_start_ms_set (SCM s_0, SCM s_1)
     arg1 = (struct llama_timings *)SWIG_MustGetPtr(s_0, SWIGTYPE_p_llama_timings, 1, 0);
   }
   {
-    arg2 = (double) scm_to_double(s_1);
+    arg2 = scm_to_double(s_1);
   }
   if (arg1) (arg1)->t_start_ms = arg2;
   gswig_result = SCM_UNSPECIFIED;
@@ -6652,7 +6567,7 @@ _wrap_llama_timings_t_end_ms_set (SCM s_0, SCM s_1)
     arg1 = (struct llama_timings *)SWIG_MustGetPtr(s_0, SWIGTYPE_p_llama_timings, 1, 0);
   }
   {
-    arg2 = (double) scm_to_double(s_1);
+    arg2 = scm_to_double(s_1);
   }
   if (arg1) (arg1)->t_end_ms = arg2;
   gswig_result = SCM_UNSPECIFIED;
@@ -6699,7 +6614,7 @@ _wrap_llama_timings_t_load_ms_set (SCM s_0, SCM s_1)
     arg1 = (struct llama_timings *)SWIG_MustGetPtr(s_0, SWIGTYPE_p_llama_timings, 1, 0);
   }
   {
-    arg2 = (double) scm_to_double(s_1);
+    arg2 = scm_to_double(s_1);
   }
   if (arg1) (arg1)->t_load_ms = arg2;
   gswig_result = SCM_UNSPECIFIED;
@@ -6746,7 +6661,7 @@ _wrap_llama_timings_t_sample_ms_set (SCM s_0, SCM s_1)
     arg1 = (struct llama_timings *)SWIG_MustGetPtr(s_0, SWIGTYPE_p_llama_timings, 1, 0);
   }
   {
-    arg2 = (double) scm_to_double(s_1);
+    arg2 = scm_to_double(s_1);
   }
   if (arg1) (arg1)->t_sample_ms = arg2;
   gswig_result = SCM_UNSPECIFIED;
@@ -6793,7 +6708,7 @@ _wrap_llama_timings_t_p_eval_ms_set (SCM s_0, SCM s_1)
     arg1 = (struct llama_timings *)SWIG_MustGetPtr(s_0, SWIGTYPE_p_llama_timings, 1, 0);
   }
   {
-    arg2 = (double) scm_to_double(s_1);
+    arg2 = scm_to_double(s_1);
   }
   if (arg1) (arg1)->t_p_eval_ms = arg2;
   gswig_result = SCM_UNSPECIFIED;
@@ -6840,7 +6755,7 @@ _wrap_llama_timings_t_eval_ms_set (SCM s_0, SCM s_1)
     arg1 = (struct llama_timings *)SWIG_MustGetPtr(s_0, SWIGTYPE_p_llama_timings, 1, 0);
   }
   {
-    arg2 = (double) scm_to_double(s_1);
+    arg2 = scm_to_double(s_1);
   }
   if (arg1) (arg1)->t_eval_ms = arg2;
   gswig_result = SCM_UNSPECIFIED;
@@ -6880,7 +6795,6 @@ _wrap_llama_timings_n_sample_set (SCM s_0, SCM s_1)
 #define FUNC_NAME "llama-timings-n-sample-set"
   struct llama_timings *arg1 = (struct llama_timings *) 0 ;
   int32_t arg2 ;
-  int32_t *argp2 ;
   SCM gswig_result;
   SWIGUNUSED int gswig_list_p = 0;
   
@@ -6888,11 +6802,7 @@ _wrap_llama_timings_n_sample_set (SCM s_0, SCM s_1)
     arg1 = (struct llama_timings *)SWIG_MustGetPtr(s_0, SWIGTYPE_p_llama_timings, 1, 0);
   }
   {
-    argp2 = (int32_t *)SWIG_MustGetPtr(s_1, SWIGTYPE_p_int32_t, 2, 0);
-    if (!argp2) {
-      scm_misc_error(FUNC_NAME, "invalid null reference for argument ""2" " of type '" "int32_t" "'", SCM_EOL); 
-    }
-    arg2 = *argp2;
+    arg2 = scm_to_int32(s_1);
   }
   if (arg1) (arg1)->n_sample = arg2;
   gswig_result = SCM_UNSPECIFIED;
@@ -6932,7 +6842,6 @@ _wrap_llama_timings_n_p_eval_set (SCM s_0, SCM s_1)
 #define FUNC_NAME "llama-timings-n-p-eval-set"
   struct llama_timings *arg1 = (struct llama_timings *) 0 ;
   int32_t arg2 ;
-  int32_t *argp2 ;
   SCM gswig_result;
   SWIGUNUSED int gswig_list_p = 0;
   
@@ -6940,11 +6849,7 @@ _wrap_llama_timings_n_p_eval_set (SCM s_0, SCM s_1)
     arg1 = (struct llama_timings *)SWIG_MustGetPtr(s_0, SWIGTYPE_p_llama_timings, 1, 0);
   }
   {
-    argp2 = (int32_t *)SWIG_MustGetPtr(s_1, SWIGTYPE_p_int32_t, 2, 0);
-    if (!argp2) {
-      scm_misc_error(FUNC_NAME, "invalid null reference for argument ""2" " of type '" "int32_t" "'", SCM_EOL); 
-    }
-    arg2 = *argp2;
+    arg2 = scm_to_int32(s_1);
   }
   if (arg1) (arg1)->n_p_eval = arg2;
   gswig_result = SCM_UNSPECIFIED;
@@ -6984,7 +6889,6 @@ _wrap_llama_timings_n_eval_set (SCM s_0, SCM s_1)
 #define FUNC_NAME "llama-timings-n-eval-set"
   struct llama_timings *arg1 = (struct llama_timings *) 0 ;
   int32_t arg2 ;
-  int32_t *argp2 ;
   SCM gswig_result;
   SWIGUNUSED int gswig_list_p = 0;
   
@@ -6992,11 +6896,7 @@ _wrap_llama_timings_n_eval_set (SCM s_0, SCM s_1)
     arg1 = (struct llama_timings *)SWIG_MustGetPtr(s_0, SWIGTYPE_p_llama_timings, 1, 0);
   }
   {
-    argp2 = (int32_t *)SWIG_MustGetPtr(s_1, SWIGTYPE_p_int32_t, 2, 0);
-    if (!argp2) {
-      scm_misc_error(FUNC_NAME, "invalid null reference for argument ""2" " of type '" "int32_t" "'", SCM_EOL); 
-    }
-    arg2 = *argp2;
+    arg2 = scm_to_int32(s_1);
   }
   if (arg1) (arg1)->n_eval = arg2;
   gswig_result = SCM_UNSPECIFIED;
@@ -7786,7 +7686,7 @@ _wrap_llama_model_meta_val_str (SCM s_0, SCM s_1, SCM s_2, SCM s_3)
     must_free3 = 1;
   }
   {
-    arg4 = (size_t) scm_to_ulong(s_3);
+    arg4 = scm_to_size_t(s_3);
   }
   result = llama_model_meta_val_str((struct llama_model const *)arg1,(char const *)arg2,arg3,arg4);
   {
@@ -7832,7 +7732,6 @@ _wrap_llama_model_meta_key_by_index (SCM s_0, SCM s_1, SCM s_2, SCM s_3)
   int32_t arg2 ;
   char *arg3 = (char *) 0 ;
   size_t arg4 ;
-  int32_t *argp2 ;
   int must_free3 = 0 ;
   SCM gswig_result;
   SWIGUNUSED int gswig_list_p = 0;
@@ -7842,18 +7741,14 @@ _wrap_llama_model_meta_key_by_index (SCM s_0, SCM s_1, SCM s_2, SCM s_3)
     arg1 = (struct llama_model *)SWIG_MustGetPtr(s_0, SWIGTYPE_p_llama_model, 1, 0);
   }
   {
-    argp2 = (int32_t *)SWIG_MustGetPtr(s_1, SWIGTYPE_p_int32_t, 2, 0);
-    if (!argp2) {
-      scm_misc_error(FUNC_NAME, "invalid null reference for argument ""2" " of type '" "int32_t" "'", SCM_EOL); 
-    }
-    arg2 = *argp2;
+    arg2 = scm_to_int32(s_1);
   }
   {
     arg3 = (char *)SWIG_scm2str(s_2);
     must_free3 = 1;
   }
   {
-    arg4 = (size_t) scm_to_ulong(s_3);
+    arg4 = scm_to_size_t(s_3);
   }
   result = llama_model_meta_key_by_index((struct llama_model const *)arg1,arg2,arg3,arg4);
   {
@@ -7875,7 +7770,6 @@ _wrap_llama_model_meta_val_str_by_index (SCM s_0, SCM s_1, SCM s_2, SCM s_3)
   int32_t arg2 ;
   char *arg3 = (char *) 0 ;
   size_t arg4 ;
-  int32_t *argp2 ;
   int must_free3 = 0 ;
   SCM gswig_result;
   SWIGUNUSED int gswig_list_p = 0;
@@ -7885,18 +7779,14 @@ _wrap_llama_model_meta_val_str_by_index (SCM s_0, SCM s_1, SCM s_2, SCM s_3)
     arg1 = (struct llama_model *)SWIG_MustGetPtr(s_0, SWIGTYPE_p_llama_model, 1, 0);
   }
   {
-    argp2 = (int32_t *)SWIG_MustGetPtr(s_1, SWIGTYPE_p_int32_t, 2, 0);
-    if (!argp2) {
-      scm_misc_error(FUNC_NAME, "invalid null reference for argument ""2" " of type '" "int32_t" "'", SCM_EOL); 
-    }
-    arg2 = *argp2;
+    arg2 = scm_to_int32(s_1);
   }
   {
     arg3 = (char *)SWIG_scm2str(s_2);
     must_free3 = 1;
   }
   {
-    arg4 = (size_t) scm_to_ulong(s_3);
+    arg4 = scm_to_size_t(s_3);
   }
   result = llama_model_meta_val_str_by_index((struct llama_model const *)arg1,arg2,arg3,arg4);
   {
@@ -7930,7 +7820,7 @@ _wrap_llama_model_desc (SCM s_0, SCM s_1, SCM s_2)
     must_free2 = 1;
   }
   {
-    arg3 = (size_t) scm_to_ulong(s_2);
+    arg3 = scm_to_size_t(s_2);
   }
   result = llama_model_desc((struct llama_model const *)arg1,arg2,arg3);
   {
@@ -8068,7 +7958,6 @@ _wrap_llama_model_apply_lora_from_file (SCM s_0, SCM s_1, SCM s_2, SCM s_3, SCM 
   int32_t arg5 ;
   int must_free2 = 0 ;
   int must_free4 = 0 ;
-  int32_t *argp5 ;
   SCM gswig_result;
   SWIGUNUSED int gswig_list_p = 0;
   int32_t result;
@@ -8081,18 +7970,14 @@ _wrap_llama_model_apply_lora_from_file (SCM s_0, SCM s_1, SCM s_2, SCM s_3, SCM 
     must_free2 = 1;
   }
   {
-    arg3 = (float) scm_to_double(s_2);
+    arg3 = scm_to_float(s_2);
   }
   {
     arg4 = (char *)SWIG_scm2str(s_3);
     must_free4 = 1;
   }
   {
-    argp5 = (int32_t *)SWIG_MustGetPtr(s_4, SWIGTYPE_p_int32_t, 5, 0);
-    if (!argp5) {
-      scm_misc_error(FUNC_NAME, "invalid null reference for argument ""5" " of type '" "int32_t" "'", SCM_EOL); 
-    }
-    arg5 = *argp5;
+    arg5 = scm_to_int32(s_4);
   }
   result = llama_model_apply_lora_from_file((struct llama_model const *)arg1,(char const *)arg2,arg3,(char const *)arg4,arg5);
   {
@@ -8117,9 +8002,6 @@ _wrap_llama_control_vector_apply (SCM s_0, SCM s_1, SCM s_2, SCM s_3, SCM s_4, S
   int32_t arg4 ;
   int32_t arg5 ;
   int32_t arg6 ;
-  int32_t *argp4 ;
-  int32_t *argp5 ;
-  int32_t *argp6 ;
   SCM gswig_result;
   SWIGUNUSED int gswig_list_p = 0;
   int32_t result;
@@ -8131,28 +8013,16 @@ _wrap_llama_control_vector_apply (SCM s_0, SCM s_1, SCM s_2, SCM s_3, SCM s_4, S
     arg2 = (float *)SWIG_MustGetPtr(s_1, SWIGTYPE_p_float, 2, 0);
   }
   {
-    arg3 = (size_t) scm_to_ulong(s_2);
+    arg3 = scm_to_size_t(s_2);
   }
   {
-    argp4 = (int32_t *)SWIG_MustGetPtr(s_3, SWIGTYPE_p_int32_t, 4, 0);
-    if (!argp4) {
-      scm_misc_error(FUNC_NAME, "invalid null reference for argument ""4" " of type '" "int32_t" "'", SCM_EOL); 
-    }
-    arg4 = *argp4;
+    arg4 = scm_to_int32(s_3);
   }
   {
-    argp5 = (int32_t *)SWIG_MustGetPtr(s_4, SWIGTYPE_p_int32_t, 5, 0);
-    if (!argp5) {
-      scm_misc_error(FUNC_NAME, "invalid null reference for argument ""5" " of type '" "int32_t" "'", SCM_EOL); 
-    }
-    arg5 = *argp5;
+    arg5 = scm_to_int32(s_4);
   }
   {
-    argp6 = (int32_t *)SWIG_MustGetPtr(s_5, SWIGTYPE_p_int32_t, 6, 0);
-    if (!argp6) {
-      scm_misc_error(FUNC_NAME, "invalid null reference for argument ""6" " of type '" "int32_t" "'", SCM_EOL); 
-    }
-    arg6 = *argp6;
+    arg6 = scm_to_int32(s_5);
   }
   result = llama_control_vector_apply(arg1,(float const *)arg2,arg3,arg4,arg5,arg6);
   {
@@ -8172,7 +8042,6 @@ _wrap_llama_kv_cache_view_cell_pos_set (SCM s_0, SCM s_1)
 #define FUNC_NAME "llama-kv-cache-view-cell-pos-set"
   struct llama_kv_cache_view_cell *arg1 = (struct llama_kv_cache_view_cell *) 0 ;
   llama_pos arg2 ;
-  llama_pos *argp2 ;
   SCM gswig_result;
   SWIGUNUSED int gswig_list_p = 0;
   
@@ -8180,11 +8049,7 @@ _wrap_llama_kv_cache_view_cell_pos_set (SCM s_0, SCM s_1)
     arg1 = (struct llama_kv_cache_view_cell *)SWIG_MustGetPtr(s_0, SWIGTYPE_p_llama_kv_cache_view_cell, 1, 0);
   }
   {
-    argp2 = (llama_pos *)SWIG_MustGetPtr(s_1, SWIGTYPE_p_int32_t, 2, 0);
-    if (!argp2) {
-      scm_misc_error(FUNC_NAME, "invalid null reference for argument ""2" " of type '" "llama_pos" "'", SCM_EOL); 
-    }
-    arg2 = *argp2;
+    arg2 = scm_to_int32(s_1);
   }
   if (arg1) (arg1)->pos = arg2;
   gswig_result = SCM_UNSPECIFIED;
@@ -8263,7 +8128,6 @@ _wrap_llama_kv_cache_view_n_cells_set (SCM s_0, SCM s_1)
 #define FUNC_NAME "llama-kv-cache-view-n-cells-set"
   struct llama_kv_cache_view *arg1 = (struct llama_kv_cache_view *) 0 ;
   int32_t arg2 ;
-  int32_t *argp2 ;
   SCM gswig_result;
   SWIGUNUSED int gswig_list_p = 0;
   
@@ -8271,11 +8135,7 @@ _wrap_llama_kv_cache_view_n_cells_set (SCM s_0, SCM s_1)
     arg1 = (struct llama_kv_cache_view *)SWIG_MustGetPtr(s_0, SWIGTYPE_p_llama_kv_cache_view, 1, 0);
   }
   {
-    argp2 = (int32_t *)SWIG_MustGetPtr(s_1, SWIGTYPE_p_int32_t, 2, 0);
-    if (!argp2) {
-      scm_misc_error(FUNC_NAME, "invalid null reference for argument ""2" " of type '" "int32_t" "'", SCM_EOL); 
-    }
-    arg2 = *argp2;
+    arg2 = scm_to_int32(s_1);
   }
   if (arg1) (arg1)->n_cells = arg2;
   gswig_result = SCM_UNSPECIFIED;
@@ -8315,7 +8175,6 @@ _wrap_llama_kv_cache_view_n_seq_max_set (SCM s_0, SCM s_1)
 #define FUNC_NAME "llama-kv-cache-view-n-seq-max-set"
   struct llama_kv_cache_view *arg1 = (struct llama_kv_cache_view *) 0 ;
   int32_t arg2 ;
-  int32_t *argp2 ;
   SCM gswig_result;
   SWIGUNUSED int gswig_list_p = 0;
   
@@ -8323,11 +8182,7 @@ _wrap_llama_kv_cache_view_n_seq_max_set (SCM s_0, SCM s_1)
     arg1 = (struct llama_kv_cache_view *)SWIG_MustGetPtr(s_0, SWIGTYPE_p_llama_kv_cache_view, 1, 0);
   }
   {
-    argp2 = (int32_t *)SWIG_MustGetPtr(s_1, SWIGTYPE_p_int32_t, 2, 0);
-    if (!argp2) {
-      scm_misc_error(FUNC_NAME, "invalid null reference for argument ""2" " of type '" "int32_t" "'", SCM_EOL); 
-    }
-    arg2 = *argp2;
+    arg2 = scm_to_int32(s_1);
   }
   if (arg1) (arg1)->n_seq_max = arg2;
   gswig_result = SCM_UNSPECIFIED;
@@ -8367,7 +8222,6 @@ _wrap_llama_kv_cache_view_token_count_set (SCM s_0, SCM s_1)
 #define FUNC_NAME "llama-kv-cache-view-token-count-set"
   struct llama_kv_cache_view *arg1 = (struct llama_kv_cache_view *) 0 ;
   int32_t arg2 ;
-  int32_t *argp2 ;
   SCM gswig_result;
   SWIGUNUSED int gswig_list_p = 0;
   
@@ -8375,11 +8229,7 @@ _wrap_llama_kv_cache_view_token_count_set (SCM s_0, SCM s_1)
     arg1 = (struct llama_kv_cache_view *)SWIG_MustGetPtr(s_0, SWIGTYPE_p_llama_kv_cache_view, 1, 0);
   }
   {
-    argp2 = (int32_t *)SWIG_MustGetPtr(s_1, SWIGTYPE_p_int32_t, 2, 0);
-    if (!argp2) {
-      scm_misc_error(FUNC_NAME, "invalid null reference for argument ""2" " of type '" "int32_t" "'", SCM_EOL); 
-    }
-    arg2 = *argp2;
+    arg2 = scm_to_int32(s_1);
   }
   if (arg1) (arg1)->token_count = arg2;
   gswig_result = SCM_UNSPECIFIED;
@@ -8419,7 +8269,6 @@ _wrap_llama_kv_cache_view_used_cells_set (SCM s_0, SCM s_1)
 #define FUNC_NAME "llama-kv-cache-view-used-cells-set"
   struct llama_kv_cache_view *arg1 = (struct llama_kv_cache_view *) 0 ;
   int32_t arg2 ;
-  int32_t *argp2 ;
   SCM gswig_result;
   SWIGUNUSED int gswig_list_p = 0;
   
@@ -8427,11 +8276,7 @@ _wrap_llama_kv_cache_view_used_cells_set (SCM s_0, SCM s_1)
     arg1 = (struct llama_kv_cache_view *)SWIG_MustGetPtr(s_0, SWIGTYPE_p_llama_kv_cache_view, 1, 0);
   }
   {
-    argp2 = (int32_t *)SWIG_MustGetPtr(s_1, SWIGTYPE_p_int32_t, 2, 0);
-    if (!argp2) {
-      scm_misc_error(FUNC_NAME, "invalid null reference for argument ""2" " of type '" "int32_t" "'", SCM_EOL); 
-    }
-    arg2 = *argp2;
+    arg2 = scm_to_int32(s_1);
   }
   if (arg1) (arg1)->used_cells = arg2;
   gswig_result = SCM_UNSPECIFIED;
@@ -8471,7 +8316,6 @@ _wrap_llama_kv_cache_view_max_contiguous_set (SCM s_0, SCM s_1)
 #define FUNC_NAME "llama-kv-cache-view-max-contiguous-set"
   struct llama_kv_cache_view *arg1 = (struct llama_kv_cache_view *) 0 ;
   int32_t arg2 ;
-  int32_t *argp2 ;
   SCM gswig_result;
   SWIGUNUSED int gswig_list_p = 0;
   
@@ -8479,11 +8323,7 @@ _wrap_llama_kv_cache_view_max_contiguous_set (SCM s_0, SCM s_1)
     arg1 = (struct llama_kv_cache_view *)SWIG_MustGetPtr(s_0, SWIGTYPE_p_llama_kv_cache_view, 1, 0);
   }
   {
-    argp2 = (int32_t *)SWIG_MustGetPtr(s_1, SWIGTYPE_p_int32_t, 2, 0);
-    if (!argp2) {
-      scm_misc_error(FUNC_NAME, "invalid null reference for argument ""2" " of type '" "int32_t" "'", SCM_EOL); 
-    }
-    arg2 = *argp2;
+    arg2 = scm_to_int32(s_1);
   }
   if (arg1) (arg1)->max_contiguous = arg2;
   gswig_result = SCM_UNSPECIFIED;
@@ -8523,7 +8363,6 @@ _wrap_llama_kv_cache_view_max_contiguous_idx_set (SCM s_0, SCM s_1)
 #define FUNC_NAME "llama-kv-cache-view-max-contiguous-idx-set"
   struct llama_kv_cache_view *arg1 = (struct llama_kv_cache_view *) 0 ;
   int32_t arg2 ;
-  int32_t *argp2 ;
   SCM gswig_result;
   SWIGUNUSED int gswig_list_p = 0;
   
@@ -8531,11 +8370,7 @@ _wrap_llama_kv_cache_view_max_contiguous_idx_set (SCM s_0, SCM s_1)
     arg1 = (struct llama_kv_cache_view *)SWIG_MustGetPtr(s_0, SWIGTYPE_p_llama_kv_cache_view, 1, 0);
   }
   {
-    argp2 = (int32_t *)SWIG_MustGetPtr(s_1, SWIGTYPE_p_int32_t, 2, 0);
-    if (!argp2) {
-      scm_misc_error(FUNC_NAME, "invalid null reference for argument ""2" " of type '" "int32_t" "'", SCM_EOL); 
-    }
-    arg2 = *argp2;
+    arg2 = scm_to_int32(s_1);
   }
   if (arg1) (arg1)->max_contiguous_idx = arg2;
   gswig_result = SCM_UNSPECIFIED;
@@ -8710,7 +8545,6 @@ _wrap_llama_kv_cache_view_init (SCM s_0, SCM s_1)
 #define FUNC_NAME "llama-kv-cache-view-init"
   struct llama_context *arg1 = (struct llama_context *) 0 ;
   int32_t arg2 ;
-  int32_t *argp2 ;
   SCM gswig_result;
   SWIGUNUSED int gswig_list_p = 0;
   struct llama_kv_cache_view result;
@@ -8719,11 +8553,7 @@ _wrap_llama_kv_cache_view_init (SCM s_0, SCM s_1)
     arg1 = (struct llama_context *)SWIG_MustGetPtr(s_0, SWIGTYPE_p_llama_context, 1, 0);
   }
   {
-    argp2 = (int32_t *)SWIG_MustGetPtr(s_1, SWIGTYPE_p_int32_t, 2, 0);
-    if (!argp2) {
-      scm_misc_error(FUNC_NAME, "invalid null reference for argument ""2" " of type '" "int32_t" "'", SCM_EOL); 
-    }
-    arg2 = *argp2;
+    arg2 = scm_to_int32(s_1);
   }
   result = llama_kv_cache_view_init((struct llama_context const *)arg1,arg2);
   {
@@ -8858,9 +8688,6 @@ _wrap_llama_kv_cache_seq_rm (SCM s_0, SCM s_1, SCM s_2, SCM s_3)
   llama_seq_id arg2 ;
   llama_pos arg3 ;
   llama_pos arg4 ;
-  llama_seq_id *argp2 ;
-  llama_pos *argp3 ;
-  llama_pos *argp4 ;
   SCM gswig_result;
   SWIGUNUSED int gswig_list_p = 0;
   bool result;
@@ -8869,25 +8696,13 @@ _wrap_llama_kv_cache_seq_rm (SCM s_0, SCM s_1, SCM s_2, SCM s_3)
     arg1 = (struct llama_context *)SWIG_MustGetPtr(s_0, SWIGTYPE_p_llama_context, 1, 0);
   }
   {
-    argp2 = (llama_seq_id *)SWIG_MustGetPtr(s_1, SWIGTYPE_p_int32_t, 2, 0);
-    if (!argp2) {
-      scm_misc_error(FUNC_NAME, "invalid null reference for argument ""2" " of type '" "llama_seq_id" "'", SCM_EOL); 
-    }
-    arg2 = *argp2;
+    arg2 = scm_to_int32(s_1);
   }
   {
-    argp3 = (llama_pos *)SWIG_MustGetPtr(s_2, SWIGTYPE_p_int32_t, 3, 0);
-    if (!argp3) {
-      scm_misc_error(FUNC_NAME, "invalid null reference for argument ""3" " of type '" "llama_pos" "'", SCM_EOL); 
-    }
-    arg3 = *argp3;
+    arg3 = scm_to_int32(s_2);
   }
   {
-    argp4 = (llama_pos *)SWIG_MustGetPtr(s_3, SWIGTYPE_p_int32_t, 4, 0);
-    if (!argp4) {
-      scm_misc_error(FUNC_NAME, "invalid null reference for argument ""4" " of type '" "llama_pos" "'", SCM_EOL); 
-    }
-    arg4 = *argp4;
+    arg4 = scm_to_int32(s_3);
   }
   result = (bool)llama_kv_cache_seq_rm(arg1,arg2,arg3,arg4);
   {
@@ -8909,10 +8724,6 @@ _wrap_llama_kv_cache_seq_cp (SCM s_0, SCM s_1, SCM s_2, SCM s_3, SCM s_4)
   llama_seq_id arg3 ;
   llama_pos arg4 ;
   llama_pos arg5 ;
-  llama_seq_id *argp2 ;
-  llama_seq_id *argp3 ;
-  llama_pos *argp4 ;
-  llama_pos *argp5 ;
   SCM gswig_result;
   SWIGUNUSED int gswig_list_p = 0;
   
@@ -8920,32 +8731,16 @@ _wrap_llama_kv_cache_seq_cp (SCM s_0, SCM s_1, SCM s_2, SCM s_3, SCM s_4)
     arg1 = (struct llama_context *)SWIG_MustGetPtr(s_0, SWIGTYPE_p_llama_context, 1, 0);
   }
   {
-    argp2 = (llama_seq_id *)SWIG_MustGetPtr(s_1, SWIGTYPE_p_int32_t, 2, 0);
-    if (!argp2) {
-      scm_misc_error(FUNC_NAME, "invalid null reference for argument ""2" " of type '" "llama_seq_id" "'", SCM_EOL); 
-    }
-    arg2 = *argp2;
+    arg2 = scm_to_int32(s_1);
   }
   {
-    argp3 = (llama_seq_id *)SWIG_MustGetPtr(s_2, SWIGTYPE_p_int32_t, 3, 0);
-    if (!argp3) {
-      scm_misc_error(FUNC_NAME, "invalid null reference for argument ""3" " of type '" "llama_seq_id" "'", SCM_EOL); 
-    }
-    arg3 = *argp3;
+    arg3 = scm_to_int32(s_2);
   }
   {
-    argp4 = (llama_pos *)SWIG_MustGetPtr(s_3, SWIGTYPE_p_int32_t, 4, 0);
-    if (!argp4) {
-      scm_misc_error(FUNC_NAME, "invalid null reference for argument ""4" " of type '" "llama_pos" "'", SCM_EOL); 
-    }
-    arg4 = *argp4;
+    arg4 = scm_to_int32(s_3);
   }
   {
-    argp5 = (llama_pos *)SWIG_MustGetPtr(s_4, SWIGTYPE_p_int32_t, 5, 0);
-    if (!argp5) {
-      scm_misc_error(FUNC_NAME, "invalid null reference for argument ""5" " of type '" "llama_pos" "'", SCM_EOL); 
-    }
-    arg5 = *argp5;
+    arg5 = scm_to_int32(s_4);
   }
   llama_kv_cache_seq_cp(arg1,arg2,arg3,arg4,arg5);
   gswig_result = SCM_UNSPECIFIED;
@@ -8962,7 +8757,6 @@ _wrap_llama_kv_cache_seq_keep (SCM s_0, SCM s_1)
 #define FUNC_NAME "llama-kv-cache-seq-keep"
   struct llama_context *arg1 = (struct llama_context *) 0 ;
   llama_seq_id arg2 ;
-  llama_seq_id *argp2 ;
   SCM gswig_result;
   SWIGUNUSED int gswig_list_p = 0;
   
@@ -8970,11 +8764,7 @@ _wrap_llama_kv_cache_seq_keep (SCM s_0, SCM s_1)
     arg1 = (struct llama_context *)SWIG_MustGetPtr(s_0, SWIGTYPE_p_llama_context, 1, 0);
   }
   {
-    argp2 = (llama_seq_id *)SWIG_MustGetPtr(s_1, SWIGTYPE_p_int32_t, 2, 0);
-    if (!argp2) {
-      scm_misc_error(FUNC_NAME, "invalid null reference for argument ""2" " of type '" "llama_seq_id" "'", SCM_EOL); 
-    }
-    arg2 = *argp2;
+    arg2 = scm_to_int32(s_1);
   }
   llama_kv_cache_seq_keep(arg1,arg2);
   gswig_result = SCM_UNSPECIFIED;
@@ -8994,10 +8784,6 @@ _wrap_llama_kv_cache_seq_add (SCM s_0, SCM s_1, SCM s_2, SCM s_3, SCM s_4)
   llama_pos arg3 ;
   llama_pos arg4 ;
   llama_pos arg5 ;
-  llama_seq_id *argp2 ;
-  llama_pos *argp3 ;
-  llama_pos *argp4 ;
-  llama_pos *argp5 ;
   SCM gswig_result;
   SWIGUNUSED int gswig_list_p = 0;
   
@@ -9005,32 +8791,16 @@ _wrap_llama_kv_cache_seq_add (SCM s_0, SCM s_1, SCM s_2, SCM s_3, SCM s_4)
     arg1 = (struct llama_context *)SWIG_MustGetPtr(s_0, SWIGTYPE_p_llama_context, 1, 0);
   }
   {
-    argp2 = (llama_seq_id *)SWIG_MustGetPtr(s_1, SWIGTYPE_p_int32_t, 2, 0);
-    if (!argp2) {
-      scm_misc_error(FUNC_NAME, "invalid null reference for argument ""2" " of type '" "llama_seq_id" "'", SCM_EOL); 
-    }
-    arg2 = *argp2;
+    arg2 = scm_to_int32(s_1);
   }
   {
-    argp3 = (llama_pos *)SWIG_MustGetPtr(s_2, SWIGTYPE_p_int32_t, 3, 0);
-    if (!argp3) {
-      scm_misc_error(FUNC_NAME, "invalid null reference for argument ""3" " of type '" "llama_pos" "'", SCM_EOL); 
-    }
-    arg3 = *argp3;
+    arg3 = scm_to_int32(s_2);
   }
   {
-    argp4 = (llama_pos *)SWIG_MustGetPtr(s_3, SWIGTYPE_p_int32_t, 4, 0);
-    if (!argp4) {
-      scm_misc_error(FUNC_NAME, "invalid null reference for argument ""4" " of type '" "llama_pos" "'", SCM_EOL); 
-    }
-    arg4 = *argp4;
+    arg4 = scm_to_int32(s_3);
   }
   {
-    argp5 = (llama_pos *)SWIG_MustGetPtr(s_4, SWIGTYPE_p_int32_t, 5, 0);
-    if (!argp5) {
-      scm_misc_error(FUNC_NAME, "invalid null reference for argument ""5" " of type '" "llama_pos" "'", SCM_EOL); 
-    }
-    arg5 = *argp5;
+    arg5 = scm_to_int32(s_4);
   }
   llama_kv_cache_seq_add(arg1,arg2,arg3,arg4,arg5);
   gswig_result = SCM_UNSPECIFIED;
@@ -9050,9 +8820,6 @@ _wrap_llama_kv_cache_seq_div (SCM s_0, SCM s_1, SCM s_2, SCM s_3, SCM s_4)
   llama_pos arg3 ;
   llama_pos arg4 ;
   int arg5 ;
-  llama_seq_id *argp2 ;
-  llama_pos *argp3 ;
-  llama_pos *argp4 ;
   SCM gswig_result;
   SWIGUNUSED int gswig_list_p = 0;
   
@@ -9060,28 +8827,16 @@ _wrap_llama_kv_cache_seq_div (SCM s_0, SCM s_1, SCM s_2, SCM s_3, SCM s_4)
     arg1 = (struct llama_context *)SWIG_MustGetPtr(s_0, SWIGTYPE_p_llama_context, 1, 0);
   }
   {
-    argp2 = (llama_seq_id *)SWIG_MustGetPtr(s_1, SWIGTYPE_p_int32_t, 2, 0);
-    if (!argp2) {
-      scm_misc_error(FUNC_NAME, "invalid null reference for argument ""2" " of type '" "llama_seq_id" "'", SCM_EOL); 
-    }
-    arg2 = *argp2;
+    arg2 = scm_to_int32(s_1);
   }
   {
-    argp3 = (llama_pos *)SWIG_MustGetPtr(s_2, SWIGTYPE_p_int32_t, 3, 0);
-    if (!argp3) {
-      scm_misc_error(FUNC_NAME, "invalid null reference for argument ""3" " of type '" "llama_pos" "'", SCM_EOL); 
-    }
-    arg3 = *argp3;
+    arg3 = scm_to_int32(s_2);
   }
   {
-    argp4 = (llama_pos *)SWIG_MustGetPtr(s_3, SWIGTYPE_p_int32_t, 4, 0);
-    if (!argp4) {
-      scm_misc_error(FUNC_NAME, "invalid null reference for argument ""4" " of type '" "llama_pos" "'", SCM_EOL); 
-    }
-    arg4 = *argp4;
+    arg4 = scm_to_int32(s_3);
   }
   {
-    arg5 = (int) scm_to_int(s_4);
+    arg5 = scm_to_int(s_4);
   }
   llama_kv_cache_seq_div(arg1,arg2,arg3,arg4,arg5);
   gswig_result = SCM_UNSPECIFIED;
@@ -9098,7 +8853,6 @@ _wrap_llama_kv_cache_seq_pos_max (SCM s_0, SCM s_1)
 #define FUNC_NAME "llama-kv-cache-seq-pos-max"
   struct llama_context *arg1 = (struct llama_context *) 0 ;
   llama_seq_id arg2 ;
-  llama_seq_id *argp2 ;
   SCM gswig_result;
   SWIGUNUSED int gswig_list_p = 0;
   llama_pos result;
@@ -9107,11 +8861,7 @@ _wrap_llama_kv_cache_seq_pos_max (SCM s_0, SCM s_1)
     arg1 = (struct llama_context *)SWIG_MustGetPtr(s_0, SWIGTYPE_p_llama_context, 1, 0);
   }
   {
-    argp2 = (llama_seq_id *)SWIG_MustGetPtr(s_1, SWIGTYPE_p_int32_t, 2, 0);
-    if (!argp2) {
-      scm_misc_error(FUNC_NAME, "invalid null reference for argument ""2" " of type '" "llama_seq_id" "'", SCM_EOL); 
-    }
-    arg2 = *argp2;
+    arg2 = scm_to_int32(s_1);
   }
   result = llama_kv_cache_seq_pos_max(arg1,arg2);
   {
@@ -9347,7 +9097,7 @@ _wrap_llama_state_load_file (SCM s_0, SCM s_1, SCM s_2, SCM s_3, SCM s_4)
     arg3 = (llama_token *)SWIG_MustGetPtr(s_2, SWIGTYPE_p_int32_t, 3, 0);
   }
   {
-    arg4 = (size_t) scm_to_ulong(s_3);
+    arg4 = scm_to_size_t(s_3);
   }
   {
     arg5 = (size_t *)SWIG_MustGetPtr(s_4, SWIGTYPE_p_size_t, 5, 0);
@@ -9391,7 +9141,7 @@ _wrap_llama_load_session_file (SCM s_0, SCM s_1, SCM s_2, SCM s_3, SCM s_4)
     arg3 = (llama_token *)SWIG_MustGetPtr(s_2, SWIGTYPE_p_int32_t, 3, 0);
   }
   {
-    arg4 = (size_t) scm_to_ulong(s_3);
+    arg4 = scm_to_size_t(s_3);
   }
   {
     arg5 = (size_t *)SWIG_MustGetPtr(s_4, SWIGTYPE_p_size_t, 5, 0);
@@ -9434,7 +9184,7 @@ _wrap_llama_state_save_file (SCM s_0, SCM s_1, SCM s_2, SCM s_3)
     arg3 = (llama_token *)SWIG_MustGetPtr(s_2, SWIGTYPE_p_int32_t, 3, 0);
   }
   {
-    arg4 = (size_t) scm_to_ulong(s_3);
+    arg4 = scm_to_size_t(s_3);
   }
   result = (bool)llama_state_save_file(arg1,(char const *)arg2,(int32_t const *)arg3,arg4);
   {
@@ -9473,7 +9223,7 @@ _wrap_llama_save_session_file (SCM s_0, SCM s_1, SCM s_2, SCM s_3)
     arg3 = (llama_token *)SWIG_MustGetPtr(s_2, SWIGTYPE_p_int32_t, 3, 0);
   }
   {
-    arg4 = (size_t) scm_to_ulong(s_3);
+    arg4 = scm_to_size_t(s_3);
   }
   result = (bool)llama_save_session_file(arg1,(char const *)arg2,(int32_t const *)arg3,arg4);
   {
@@ -9494,7 +9244,6 @@ _wrap_llama_state_seq_get_size (SCM s_0, SCM s_1)
 #define FUNC_NAME "llama-state-seq-get-size"
   struct llama_context *arg1 = (struct llama_context *) 0 ;
   llama_seq_id arg2 ;
-  llama_seq_id *argp2 ;
   SCM gswig_result;
   SWIGUNUSED int gswig_list_p = 0;
   size_t result;
@@ -9503,11 +9252,7 @@ _wrap_llama_state_seq_get_size (SCM s_0, SCM s_1)
     arg1 = (struct llama_context *)SWIG_MustGetPtr(s_0, SWIGTYPE_p_llama_context, 1, 0);
   }
   {
-    argp2 = (llama_seq_id *)SWIG_MustGetPtr(s_1, SWIGTYPE_p_int32_t, 2, 0);
-    if (!argp2) {
-      scm_misc_error(FUNC_NAME, "invalid null reference for argument ""2" " of type '" "llama_seq_id" "'", SCM_EOL); 
-    }
-    arg2 = *argp2;
+    arg2 = scm_to_int32(s_1);
   }
   result = llama_state_seq_get_size(arg1,arg2);
   {
@@ -9527,7 +9272,6 @@ _wrap_llama_state_seq_get_data (SCM s_0, SCM s_1, SCM s_2)
   struct llama_context *arg1 = (struct llama_context *) 0 ;
   uint8_t *arg2 = (uint8_t *) 0 ;
   llama_seq_id arg3 ;
-  llama_seq_id *argp3 ;
   SCM gswig_result;
   SWIGUNUSED int gswig_list_p = 0;
   size_t result;
@@ -9539,11 +9283,7 @@ _wrap_llama_state_seq_get_data (SCM s_0, SCM s_1, SCM s_2)
     arg2 = (uint8_t *)SWIG_MustGetPtr(s_1, SWIGTYPE_p_uint8_t, 2, 0);
   }
   {
-    argp3 = (llama_seq_id *)SWIG_MustGetPtr(s_2, SWIGTYPE_p_int32_t, 3, 0);
-    if (!argp3) {
-      scm_misc_error(FUNC_NAME, "invalid null reference for argument ""3" " of type '" "llama_seq_id" "'", SCM_EOL); 
-    }
-    arg3 = *argp3;
+    arg3 = scm_to_int32(s_2);
   }
   result = llama_state_seq_get_data(arg1,arg2,arg3);
   {
@@ -9564,7 +9304,6 @@ _wrap_llama_state_seq_set_data (SCM s_0, SCM s_1, SCM s_2)
   struct llama_context *arg1 = (struct llama_context *) 0 ;
   uint8_t *arg2 = (uint8_t *) 0 ;
   llama_seq_id arg3 ;
-  llama_seq_id *argp3 ;
   SCM gswig_result;
   SWIGUNUSED int gswig_list_p = 0;
   size_t result;
@@ -9576,11 +9315,7 @@ _wrap_llama_state_seq_set_data (SCM s_0, SCM s_1, SCM s_2)
     arg2 = (uint8_t *)SWIG_MustGetPtr(s_1, SWIGTYPE_p_uint8_t, 2, 0);
   }
   {
-    argp3 = (llama_seq_id *)SWIG_MustGetPtr(s_2, SWIGTYPE_p_int32_t, 3, 0);
-    if (!argp3) {
-      scm_misc_error(FUNC_NAME, "invalid null reference for argument ""3" " of type '" "llama_seq_id" "'", SCM_EOL); 
-    }
-    arg3 = *argp3;
+    arg3 = scm_to_int32(s_2);
   }
   result = llama_state_seq_set_data(arg1,(uint8_t const *)arg2,arg3);
   {
@@ -9604,7 +9339,6 @@ _wrap_llama_state_seq_save_file (SCM s_0, SCM s_1, SCM s_2, SCM s_3, SCM s_4)
   llama_token *arg4 = (llama_token *) 0 ;
   size_t arg5 ;
   int must_free2 = 0 ;
-  llama_seq_id *argp3 ;
   SCM gswig_result;
   SWIGUNUSED int gswig_list_p = 0;
   size_t result;
@@ -9617,17 +9351,13 @@ _wrap_llama_state_seq_save_file (SCM s_0, SCM s_1, SCM s_2, SCM s_3, SCM s_4)
     must_free2 = 1;
   }
   {
-    argp3 = (llama_seq_id *)SWIG_MustGetPtr(s_2, SWIGTYPE_p_int32_t, 3, 0);
-    if (!argp3) {
-      scm_misc_error(FUNC_NAME, "invalid null reference for argument ""3" " of type '" "llama_seq_id" "'", SCM_EOL); 
-    }
-    arg3 = *argp3;
+    arg3 = scm_to_int32(s_2);
   }
   {
     arg4 = (llama_token *)SWIG_MustGetPtr(s_3, SWIGTYPE_p_int32_t, 4, 0);
   }
   {
-    arg5 = (size_t) scm_to_ulong(s_4);
+    arg5 = scm_to_size_t(s_4);
   }
   result = llama_state_seq_save_file(arg1,(char const *)arg2,arg3,(int32_t const *)arg4,arg5);
   {
@@ -9653,7 +9383,6 @@ _wrap_llama_state_seq_load_file (SCM s_0, SCM s_1, SCM s_2, SCM s_3, SCM s_4, SC
   size_t arg5 ;
   size_t *arg6 = (size_t *) 0 ;
   int must_free2 = 0 ;
-  llama_seq_id *argp3 ;
   SCM gswig_result;
   SWIGUNUSED int gswig_list_p = 0;
   size_t result;
@@ -9666,17 +9395,13 @@ _wrap_llama_state_seq_load_file (SCM s_0, SCM s_1, SCM s_2, SCM s_3, SCM s_4, SC
     must_free2 = 1;
   }
   {
-    argp3 = (llama_seq_id *)SWIG_MustGetPtr(s_2, SWIGTYPE_p_int32_t, 3, 0);
-    if (!argp3) {
-      scm_misc_error(FUNC_NAME, "invalid null reference for argument ""3" " of type '" "llama_seq_id" "'", SCM_EOL); 
-    }
-    arg3 = *argp3;
+    arg3 = scm_to_int32(s_2);
   }
   {
     arg4 = (llama_token *)SWIG_MustGetPtr(s_3, SWIGTYPE_p_int32_t, 4, 0);
   }
   {
-    arg5 = (size_t) scm_to_ulong(s_4);
+    arg5 = scm_to_size_t(s_4);
   }
   {
     arg6 = (size_t *)SWIG_MustGetPtr(s_5, SWIGTYPE_p_size_t, 6, 0);
@@ -9703,9 +9428,6 @@ _wrap_llama_batch_get_one (SCM s_0, SCM s_1, SCM s_2, SCM s_3)
   int32_t arg2 ;
   llama_pos arg3 ;
   llama_seq_id arg4 ;
-  int32_t *argp2 ;
-  llama_pos *argp3 ;
-  llama_seq_id *argp4 ;
   SCM gswig_result;
   SWIGUNUSED int gswig_list_p = 0;
   struct llama_batch result;
@@ -9714,25 +9436,13 @@ _wrap_llama_batch_get_one (SCM s_0, SCM s_1, SCM s_2, SCM s_3)
     arg1 = (llama_token *)SWIG_MustGetPtr(s_0, SWIGTYPE_p_int32_t, 1, 0);
   }
   {
-    argp2 = (int32_t *)SWIG_MustGetPtr(s_1, SWIGTYPE_p_int32_t, 2, 0);
-    if (!argp2) {
-      scm_misc_error(FUNC_NAME, "invalid null reference for argument ""2" " of type '" "int32_t" "'", SCM_EOL); 
-    }
-    arg2 = *argp2;
+    arg2 = scm_to_int32(s_1);
   }
   {
-    argp3 = (llama_pos *)SWIG_MustGetPtr(s_2, SWIGTYPE_p_int32_t, 3, 0);
-    if (!argp3) {
-      scm_misc_error(FUNC_NAME, "invalid null reference for argument ""3" " of type '" "llama_pos" "'", SCM_EOL); 
-    }
-    arg3 = *argp3;
+    arg3 = scm_to_int32(s_2);
   }
   {
-    argp4 = (llama_seq_id *)SWIG_MustGetPtr(s_3, SWIGTYPE_p_int32_t, 4, 0);
-    if (!argp4) {
-      scm_misc_error(FUNC_NAME, "invalid null reference for argument ""4" " of type '" "llama_seq_id" "'", SCM_EOL); 
-    }
-    arg4 = *argp4;
+    arg4 = scm_to_int32(s_3);
   }
   result = llama_batch_get_one(arg1,arg2,arg3,arg4);
   {
@@ -9755,33 +9465,18 @@ _wrap_llama_batch_init (SCM s_0, SCM s_1, SCM s_2)
   int32_t arg1 ;
   int32_t arg2 ;
   int32_t arg3 ;
-  int32_t *argp1 ;
-  int32_t *argp2 ;
-  int32_t *argp3 ;
   SCM gswig_result;
   SWIGUNUSED int gswig_list_p = 0;
   struct llama_batch result;
   
   {
-    argp1 = (int32_t *)SWIG_MustGetPtr(s_0, SWIGTYPE_p_int32_t, 1, 0);
-    if (!argp1) {
-      scm_misc_error(FUNC_NAME, "invalid null reference for argument ""1" " of type '" "int32_t" "'", SCM_EOL); 
-    }
-    arg1 = *argp1;
+    arg1 = scm_to_int32(s_0);
   }
   {
-    argp2 = (int32_t *)SWIG_MustGetPtr(s_1, SWIGTYPE_p_int32_t, 2, 0);
-    if (!argp2) {
-      scm_misc_error(FUNC_NAME, "invalid null reference for argument ""2" " of type '" "int32_t" "'", SCM_EOL); 
-    }
-    arg2 = *argp2;
+    arg2 = scm_to_int32(s_1);
   }
   {
-    argp3 = (int32_t *)SWIG_MustGetPtr(s_2, SWIGTYPE_p_int32_t, 3, 0);
-    if (!argp3) {
-      scm_misc_error(FUNC_NAME, "invalid null reference for argument ""3" " of type '" "int32_t" "'", SCM_EOL); 
-    }
-    arg3 = *argp3;
+    arg3 = scm_to_int32(s_2);
   }
   result = llama_batch_init(arg1,arg2,arg3);
   {
@@ -9859,8 +9554,6 @@ _wrap_llama_set_n_threads (SCM s_0, SCM s_1, SCM s_2)
   struct llama_context *arg1 = (struct llama_context *) 0 ;
   uint32_t arg2 ;
   uint32_t arg3 ;
-  uint32_t *argp2 ;
-  uint32_t *argp3 ;
   SCM gswig_result;
   SWIGUNUSED int gswig_list_p = 0;
   
@@ -9868,18 +9561,10 @@ _wrap_llama_set_n_threads (SCM s_0, SCM s_1, SCM s_2)
     arg1 = (struct llama_context *)SWIG_MustGetPtr(s_0, SWIGTYPE_p_llama_context, 1, 0);
   }
   {
-    argp2 = (uint32_t *)SWIG_MustGetPtr(s_1, SWIGTYPE_p_uint32_t, 2, 0);
-    if (!argp2) {
-      scm_misc_error(FUNC_NAME, "invalid null reference for argument ""2" " of type '" "uint32_t" "'", SCM_EOL); 
-    }
-    arg2 = *argp2;
+    arg2 = scm_to_uint32(s_1);
   }
   {
-    argp3 = (uint32_t *)SWIG_MustGetPtr(s_2, SWIGTYPE_p_uint32_t, 3, 0);
-    if (!argp3) {
-      scm_misc_error(FUNC_NAME, "invalid null reference for argument ""3" " of type '" "uint32_t" "'", SCM_EOL); 
-    }
-    arg3 = *argp3;
+    arg3 = scm_to_uint32(s_2);
   }
   llama_set_n_threads(arg1,arg2,arg3);
   gswig_result = SCM_UNSPECIFIED;
@@ -9903,7 +9588,7 @@ _wrap_llama_set_causal_attn (SCM s_0, SCM s_1)
     arg1 = (struct llama_context *)SWIG_MustGetPtr(s_0, SWIGTYPE_p_llama_context, 1, 0);
   }
   {
-    arg2 = (bool) scm_is_true(s_1);
+    arg2 = scm_to_bool(s_1);
   }
   llama_set_causal_attn(arg1,arg2);
   gswig_result = SCM_UNSPECIFIED;
@@ -9997,7 +9682,6 @@ _wrap_llama_get_logits_ith (SCM s_0, SCM s_1)
 #define FUNC_NAME "llama-get-logits-ith"
   struct llama_context *arg1 = (struct llama_context *) 0 ;
   int32_t arg2 ;
-  int32_t *argp2 ;
   SCM gswig_result;
   SWIGUNUSED int gswig_list_p = 0;
   float *result = 0 ;
@@ -10006,11 +9690,7 @@ _wrap_llama_get_logits_ith (SCM s_0, SCM s_1)
     arg1 = (struct llama_context *)SWIG_MustGetPtr(s_0, SWIGTYPE_p_llama_context, 1, 0);
   }
   {
-    argp2 = (int32_t *)SWIG_MustGetPtr(s_1, SWIGTYPE_p_int32_t, 2, 0);
-    if (!argp2) {
-      scm_misc_error(FUNC_NAME, "invalid null reference for argument ""2" " of type '" "int32_t" "'", SCM_EOL); 
-    }
-    arg2 = *argp2;
+    arg2 = scm_to_int32(s_1);
   }
   result = (float *)llama_get_logits_ith(arg1,arg2);
   {
@@ -10052,7 +9732,6 @@ _wrap_llama_get_embeddings_ith (SCM s_0, SCM s_1)
 #define FUNC_NAME "llama-get-embeddings-ith"
   struct llama_context *arg1 = (struct llama_context *) 0 ;
   int32_t arg2 ;
-  int32_t *argp2 ;
   SCM gswig_result;
   SWIGUNUSED int gswig_list_p = 0;
   float *result = 0 ;
@@ -10061,11 +9740,7 @@ _wrap_llama_get_embeddings_ith (SCM s_0, SCM s_1)
     arg1 = (struct llama_context *)SWIG_MustGetPtr(s_0, SWIGTYPE_p_llama_context, 1, 0);
   }
   {
-    argp2 = (int32_t *)SWIG_MustGetPtr(s_1, SWIGTYPE_p_int32_t, 2, 0);
-    if (!argp2) {
-      scm_misc_error(FUNC_NAME, "invalid null reference for argument ""2" " of type '" "int32_t" "'", SCM_EOL); 
-    }
-    arg2 = *argp2;
+    arg2 = scm_to_int32(s_1);
   }
   result = (float *)llama_get_embeddings_ith(arg1,arg2);
   {
@@ -10084,7 +9759,6 @@ _wrap_llama_get_embeddings_seq (SCM s_0, SCM s_1)
 #define FUNC_NAME "llama-get-embeddings-seq"
   struct llama_context *arg1 = (struct llama_context *) 0 ;
   llama_seq_id arg2 ;
-  llama_seq_id *argp2 ;
   SCM gswig_result;
   SWIGUNUSED int gswig_list_p = 0;
   float *result = 0 ;
@@ -10093,11 +9767,7 @@ _wrap_llama_get_embeddings_seq (SCM s_0, SCM s_1)
     arg1 = (struct llama_context *)SWIG_MustGetPtr(s_0, SWIGTYPE_p_llama_context, 1, 0);
   }
   {
-    argp2 = (llama_seq_id *)SWIG_MustGetPtr(s_1, SWIGTYPE_p_int32_t, 2, 0);
-    if (!argp2) {
-      scm_misc_error(FUNC_NAME, "invalid null reference for argument ""2" " of type '" "llama_seq_id" "'", SCM_EOL); 
-    }
-    arg2 = *argp2;
+    arg2 = scm_to_int32(s_1);
   }
   result = (float *)llama_get_embeddings_seq(arg1,arg2);
   {
@@ -10116,7 +9786,6 @@ _wrap_llama_token_get_text (SCM s_0, SCM s_1)
 #define FUNC_NAME "llama-token-get-text"
   struct llama_model *arg1 = (struct llama_model *) 0 ;
   llama_token arg2 ;
-  llama_token *argp2 ;
   SCM gswig_result;
   SWIGUNUSED int gswig_list_p = 0;
   char *result = 0 ;
@@ -10125,11 +9794,7 @@ _wrap_llama_token_get_text (SCM s_0, SCM s_1)
     arg1 = (struct llama_model *)SWIG_MustGetPtr(s_0, SWIGTYPE_p_llama_model, 1, 0);
   }
   {
-    argp2 = (llama_token *)SWIG_MustGetPtr(s_1, SWIGTYPE_p_int32_t, 2, 0);
-    if (!argp2) {
-      scm_misc_error(FUNC_NAME, "invalid null reference for argument ""2" " of type '" "llama_token" "'", SCM_EOL); 
-    }
-    arg2 = *argp2;
+    arg2 = scm_to_int32(s_1);
   }
   result = (char *)llama_token_get_text((struct llama_model const *)arg1,arg2);
   {
@@ -10148,7 +9813,6 @@ _wrap_llama_token_get_score (SCM s_0, SCM s_1)
 #define FUNC_NAME "llama-token-get-score"
   struct llama_model *arg1 = (struct llama_model *) 0 ;
   llama_token arg2 ;
-  llama_token *argp2 ;
   SCM gswig_result;
   SWIGUNUSED int gswig_list_p = 0;
   float result;
@@ -10157,11 +9821,7 @@ _wrap_llama_token_get_score (SCM s_0, SCM s_1)
     arg1 = (struct llama_model *)SWIG_MustGetPtr(s_0, SWIGTYPE_p_llama_model, 1, 0);
   }
   {
-    argp2 = (llama_token *)SWIG_MustGetPtr(s_1, SWIGTYPE_p_int32_t, 2, 0);
-    if (!argp2) {
-      scm_misc_error(FUNC_NAME, "invalid null reference for argument ""2" " of type '" "llama_token" "'", SCM_EOL); 
-    }
-    arg2 = *argp2;
+    arg2 = scm_to_int32(s_1);
   }
   result = (float)llama_token_get_score((struct llama_model const *)arg1,arg2);
   {
@@ -10180,7 +9840,6 @@ _wrap_llama_token_get_type (SCM s_0, SCM s_1)
 #define FUNC_NAME "llama-token-get-type"
   struct llama_model *arg1 = (struct llama_model *) 0 ;
   llama_token arg2 ;
-  llama_token *argp2 ;
   SCM gswig_result;
   SWIGUNUSED int gswig_list_p = 0;
   enum llama_token_type result;
@@ -10189,11 +9848,7 @@ _wrap_llama_token_get_type (SCM s_0, SCM s_1)
     arg1 = (struct llama_model *)SWIG_MustGetPtr(s_0, SWIGTYPE_p_llama_model, 1, 0);
   }
   {
-    argp2 = (llama_token *)SWIG_MustGetPtr(s_1, SWIGTYPE_p_int32_t, 2, 0);
-    if (!argp2) {
-      scm_misc_error(FUNC_NAME, "invalid null reference for argument ""2" " of type '" "llama_token" "'", SCM_EOL); 
-    }
-    arg2 = *argp2;
+    arg2 = scm_to_int32(s_1);
   }
   result = (enum llama_token_type)llama_token_get_type((struct llama_model const *)arg1,arg2);
   {
@@ -10212,7 +9867,6 @@ _wrap_llama_token_is_eog (SCM s_0, SCM s_1)
 #define FUNC_NAME "llama-token-is-eog"
   struct llama_model *arg1 = (struct llama_model *) 0 ;
   llama_token arg2 ;
-  llama_token *argp2 ;
   SCM gswig_result;
   SWIGUNUSED int gswig_list_p = 0;
   bool result;
@@ -10221,11 +9875,7 @@ _wrap_llama_token_is_eog (SCM s_0, SCM s_1)
     arg1 = (struct llama_model *)SWIG_MustGetPtr(s_0, SWIGTYPE_p_llama_model, 1, 0);
   }
   {
-    argp2 = (llama_token *)SWIG_MustGetPtr(s_1, SWIGTYPE_p_int32_t, 2, 0);
-    if (!argp2) {
-      scm_misc_error(FUNC_NAME, "invalid null reference for argument ""2" " of type '" "llama_token" "'", SCM_EOL); 
-    }
-    arg2 = *argp2;
+    arg2 = scm_to_int32(s_1);
   }
   result = (bool)llama_token_is_eog((struct llama_model const *)arg1,arg2);
   {
@@ -10502,7 +10152,6 @@ _wrap_llama_tokenize (SCM s_0, SCM s_1, SCM s_2, SCM s_3, SCM s_4, SCM s_5)
   int32_t arg5 ;
   bool arg6 ;
   bool arg7 ;
-  int32_t *argp5 ;
   SCM gswig_result;
   SWIGUNUSED int gswig_list_p = 0;
   int32_t result;
@@ -10519,17 +10168,13 @@ _wrap_llama_tokenize (SCM s_0, SCM s_1, SCM s_2, SCM s_3, SCM s_4, SCM s_5)
     arg4 = (llama_token *)SWIG_MustGetPtr(s_2, SWIGTYPE_p_int32_t, 4, 0);
   }
   {
-    argp5 = (int32_t *)SWIG_MustGetPtr(s_3, SWIGTYPE_p_int32_t, 5, 0);
-    if (!argp5) {
-      scm_misc_error(FUNC_NAME, "invalid null reference for argument ""5" " of type '" "int32_t" "'", SCM_EOL); 
-    }
-    arg5 = *argp5;
+    arg5 = scm_to_int32(s_3);
   }
   {
-    arg6 = (bool) scm_is_true(s_4);
+    arg6 = scm_to_bool(s_4);
   }
   {
-    arg7 = (bool) scm_is_true(s_5);
+    arg7 = scm_to_bool(s_5);
   }
   result = llama_tokenize((struct llama_model const *)arg1,(char const *)arg2,arg3,arg4,arg5,arg6,arg7);
   {
@@ -10552,9 +10197,7 @@ _wrap_llama_token_to_piece (SCM s_0, SCM s_1, SCM s_2, SCM s_3, SCM s_4)
   char *arg3 = (char *) 0 ;
   int32_t arg4 ;
   bool arg5 ;
-  llama_token *argp2 ;
   int must_free3 = 0 ;
-  int32_t *argp4 ;
   SCM gswig_result;
   SWIGUNUSED int gswig_list_p = 0;
   int32_t result;
@@ -10563,25 +10206,17 @@ _wrap_llama_token_to_piece (SCM s_0, SCM s_1, SCM s_2, SCM s_3, SCM s_4)
     arg1 = (struct llama_model *)SWIG_MustGetPtr(s_0, SWIGTYPE_p_llama_model, 1, 0);
   }
   {
-    argp2 = (llama_token *)SWIG_MustGetPtr(s_1, SWIGTYPE_p_int32_t, 2, 0);
-    if (!argp2) {
-      scm_misc_error(FUNC_NAME, "invalid null reference for argument ""2" " of type '" "llama_token" "'", SCM_EOL); 
-    }
-    arg2 = *argp2;
+    arg2 = scm_to_int32(s_1);
   }
   {
     arg3 = (char *)SWIG_scm2str(s_2);
     must_free3 = 1;
   }
   {
-    argp4 = (int32_t *)SWIG_MustGetPtr(s_3, SWIGTYPE_p_int32_t, 4, 0);
-    if (!argp4) {
-      scm_misc_error(FUNC_NAME, "invalid null reference for argument ""4" " of type '" "int32_t" "'", SCM_EOL); 
-    }
-    arg4 = *argp4;
+    arg4 = scm_to_int32(s_3);
   }
   {
-    arg5 = (bool) scm_is_true(s_4);
+    arg5 = scm_to_bool(s_4);
   }
   result = llama_token_to_piece((struct llama_model const *)arg1,arg2,arg3,arg4,arg5);
   {
@@ -10608,7 +10243,6 @@ _wrap_llama_chat_apply_template (SCM s_0, SCM s_1, SCM s_2, SCM s_3, SCM s_4, SC
   int32_t arg7 ;
   int must_free2 = 0 ;
   int must_free6 = 0 ;
-  int32_t *argp7 ;
   SCM gswig_result;
   SWIGUNUSED int gswig_list_p = 0;
   int32_t result;
@@ -10624,21 +10258,17 @@ _wrap_llama_chat_apply_template (SCM s_0, SCM s_1, SCM s_2, SCM s_3, SCM s_4, SC
     arg3 = (struct llama_chat_message *)SWIG_MustGetPtr(s_2, SWIGTYPE_p_llama_chat_message, 3, 0);
   }
   {
-    arg4 = (size_t) scm_to_ulong(s_3);
+    arg4 = scm_to_size_t(s_3);
   }
   {
-    arg5 = (bool) scm_is_true(s_4);
+    arg5 = scm_to_bool(s_4);
   }
   {
     arg6 = (char *)SWIG_scm2str(s_5);
     must_free6 = 1;
   }
   {
-    argp7 = (int32_t *)SWIG_MustGetPtr(s_6, SWIGTYPE_p_int32_t, 7, 0);
-    if (!argp7) {
-      scm_misc_error(FUNC_NAME, "invalid null reference for argument ""7" " of type '" "int32_t" "'", SCM_EOL); 
-    }
-    arg7 = *argp7;
+    arg7 = scm_to_int32(s_6);
   }
   result = llama_chat_apply_template((struct llama_model const *)arg1,(char const *)arg2,(struct llama_chat_message const *)arg3,arg4,arg5,arg6,arg7);
   {
@@ -10669,10 +10299,10 @@ _wrap_llama_grammar_init (SCM s_0, SCM s_1, SCM s_2)
     arg1 = (llama_grammar_element **)SWIG_MustGetPtr(s_0, SWIGTYPE_p_p_llama_grammar_element, 1, 0);
   }
   {
-    arg2 = (size_t) scm_to_ulong(s_1);
+    arg2 = scm_to_size_t(s_1);
   }
   {
-    arg3 = (size_t) scm_to_ulong(s_2);
+    arg3 = scm_to_size_t(s_2);
   }
   result = (struct llama_grammar *)llama_grammar_init((struct llama_grammar_element const **)arg1,arg2,arg3);
   {
@@ -10734,7 +10364,6 @@ _wrap_llama_set_rng_seed (SCM s_0, SCM s_1)
 #define FUNC_NAME "llama-set-rng-seed"
   struct llama_context *arg1 = (struct llama_context *) 0 ;
   uint32_t arg2 ;
-  uint32_t *argp2 ;
   SCM gswig_result;
   SWIGUNUSED int gswig_list_p = 0;
   
@@ -10742,11 +10371,7 @@ _wrap_llama_set_rng_seed (SCM s_0, SCM s_1)
     arg1 = (struct llama_context *)SWIG_MustGetPtr(s_0, SWIGTYPE_p_llama_context, 1, 0);
   }
   {
-    argp2 = (uint32_t *)SWIG_MustGetPtr(s_1, SWIGTYPE_p_uint32_t, 2, 0);
-    if (!argp2) {
-      scm_misc_error(FUNC_NAME, "invalid null reference for argument ""2" " of type '" "uint32_t" "'", SCM_EOL); 
-    }
-    arg2 = *argp2;
+    arg2 = scm_to_uint32(s_1);
   }
   llama_set_rng_seed(arg1,arg2);
   gswig_result = SCM_UNSPECIFIED;
@@ -10781,16 +10406,16 @@ _wrap_llama_sample_repetition_penalties (SCM s_0, SCM s_1, SCM s_2, SCM s_3, SCM
     arg3 = (llama_token *)SWIG_MustGetPtr(s_2, SWIGTYPE_p_int32_t, 3, 0);
   }
   {
-    arg4 = (size_t) scm_to_ulong(s_3);
+    arg4 = scm_to_size_t(s_3);
   }
   {
-    arg5 = (float) scm_to_double(s_4);
+    arg5 = scm_to_float(s_4);
   }
   {
-    arg6 = (float) scm_to_double(s_5);
+    arg6 = scm_to_float(s_5);
   }
   {
-    arg7 = (float) scm_to_double(s_6);
+    arg7 = scm_to_float(s_6);
   }
   llama_sample_repetition_penalties(arg1,arg2,(int32_t const *)arg3,arg4,arg5,arg6,arg7);
   gswig_result = SCM_UNSPECIFIED;
@@ -10824,7 +10449,7 @@ _wrap_llama_sample_apply_guidance (SCM s_0, SCM s_1, SCM s_2, SCM s_3)
     arg3 = (float *)SWIG_MustGetPtr(s_2, SWIGTYPE_p_float, 3, 0);
   }
   {
-    arg4 = (float) scm_to_double(s_3);
+    arg4 = scm_to_float(s_3);
   }
   llama_sample_apply_guidance(arg1,arg2,arg3,arg4);
   gswig_result = SCM_UNSPECIFIED;
@@ -10870,7 +10495,6 @@ _wrap_llama_sample_top_k (SCM s_0, SCM s_1, SCM s_2, SCM s_3)
   llama_token_data_array *arg2 = (llama_token_data_array *) 0 ;
   int32_t arg3 ;
   size_t arg4 ;
-  int32_t *argp3 ;
   SCM gswig_result;
   SWIGUNUSED int gswig_list_p = 0;
   
@@ -10881,14 +10505,10 @@ _wrap_llama_sample_top_k (SCM s_0, SCM s_1, SCM s_2, SCM s_3)
     arg2 = (llama_token_data_array *)SWIG_MustGetPtr(s_1, SWIGTYPE_p_llama_token_data_array, 2, 0);
   }
   {
-    argp3 = (int32_t *)SWIG_MustGetPtr(s_2, SWIGTYPE_p_int32_t, 3, 0);
-    if (!argp3) {
-      scm_misc_error(FUNC_NAME, "invalid null reference for argument ""3" " of type '" "int32_t" "'", SCM_EOL); 
-    }
-    arg3 = *argp3;
+    arg3 = scm_to_int32(s_2);
   }
   {
-    arg4 = (size_t) scm_to_ulong(s_3);
+    arg4 = scm_to_size_t(s_3);
   }
   llama_sample_top_k(arg1,arg2,arg3,arg4);
   gswig_result = SCM_UNSPECIFIED;
@@ -10918,10 +10538,10 @@ _wrap_llama_sample_top_p (SCM s_0, SCM s_1, SCM s_2, SCM s_3)
     arg2 = (llama_token_data_array *)SWIG_MustGetPtr(s_1, SWIGTYPE_p_llama_token_data_array, 2, 0);
   }
   {
-    arg3 = (float) scm_to_double(s_2);
+    arg3 = scm_to_float(s_2);
   }
   {
-    arg4 = (size_t) scm_to_ulong(s_3);
+    arg4 = scm_to_size_t(s_3);
   }
   llama_sample_top_p(arg1,arg2,arg3,arg4);
   gswig_result = SCM_UNSPECIFIED;
@@ -10951,10 +10571,10 @@ _wrap_llama_sample_min_p (SCM s_0, SCM s_1, SCM s_2, SCM s_3)
     arg2 = (llama_token_data_array *)SWIG_MustGetPtr(s_1, SWIGTYPE_p_llama_token_data_array, 2, 0);
   }
   {
-    arg3 = (float) scm_to_double(s_2);
+    arg3 = scm_to_float(s_2);
   }
   {
-    arg4 = (size_t) scm_to_ulong(s_3);
+    arg4 = scm_to_size_t(s_3);
   }
   llama_sample_min_p(arg1,arg2,arg3,arg4);
   gswig_result = SCM_UNSPECIFIED;
@@ -10984,10 +10604,10 @@ _wrap_llama_sample_tail_free (SCM s_0, SCM s_1, SCM s_2, SCM s_3)
     arg2 = (llama_token_data_array *)SWIG_MustGetPtr(s_1, SWIGTYPE_p_llama_token_data_array, 2, 0);
   }
   {
-    arg3 = (float) scm_to_double(s_2);
+    arg3 = scm_to_float(s_2);
   }
   {
-    arg4 = (size_t) scm_to_ulong(s_3);
+    arg4 = scm_to_size_t(s_3);
   }
   llama_sample_tail_free(arg1,arg2,arg3,arg4);
   gswig_result = SCM_UNSPECIFIED;
@@ -11017,10 +10637,10 @@ _wrap_llama_sample_typical (SCM s_0, SCM s_1, SCM s_2, SCM s_3)
     arg2 = (llama_token_data_array *)SWIG_MustGetPtr(s_1, SWIGTYPE_p_llama_token_data_array, 2, 0);
   }
   {
-    arg3 = (float) scm_to_double(s_2);
+    arg3 = scm_to_float(s_2);
   }
   {
-    arg4 = (size_t) scm_to_ulong(s_3);
+    arg4 = scm_to_size_t(s_3);
   }
   llama_sample_typical(arg1,arg2,arg3,arg4);
   gswig_result = SCM_UNSPECIFIED;
@@ -11051,13 +10671,13 @@ _wrap_llama_sample_entropy (SCM s_0, SCM s_1, SCM s_2, SCM s_3, SCM s_4)
     arg2 = (llama_token_data_array *)SWIG_MustGetPtr(s_1, SWIGTYPE_p_llama_token_data_array, 2, 0);
   }
   {
-    arg3 = (float) scm_to_double(s_2);
+    arg3 = scm_to_float(s_2);
   }
   {
-    arg4 = (float) scm_to_double(s_3);
+    arg4 = scm_to_float(s_3);
   }
   {
-    arg5 = (float) scm_to_double(s_4);
+    arg5 = scm_to_float(s_4);
   }
   llama_sample_entropy(arg1,arg2,arg3,arg4,arg5);
   gswig_result = SCM_UNSPECIFIED;
@@ -11086,7 +10706,7 @@ _wrap_llama_sample_temp (SCM s_0, SCM s_1, SCM s_2)
     arg2 = (llama_token_data_array *)SWIG_MustGetPtr(s_1, SWIGTYPE_p_llama_token_data_array, 2, 0);
   }
   {
-    arg3 = (float) scm_to_double(s_2);
+    arg3 = scm_to_float(s_2);
   }
   llama_sample_temp(arg1,arg2,arg3);
   gswig_result = SCM_UNSPECIFIED;
@@ -11138,7 +10758,6 @@ _wrap_llama_sample_token_mirostat (SCM s_0, SCM s_1, SCM s_2, SCM s_3, SCM s_4, 
   float arg4 ;
   int32_t arg5 ;
   float *arg6 = (float *) 0 ;
-  int32_t *argp5 ;
   SCM gswig_result;
   SWIGUNUSED int gswig_list_p = 0;
   llama_token result;
@@ -11150,17 +10769,13 @@ _wrap_llama_sample_token_mirostat (SCM s_0, SCM s_1, SCM s_2, SCM s_3, SCM s_4, 
     arg2 = (llama_token_data_array *)SWIG_MustGetPtr(s_1, SWIGTYPE_p_llama_token_data_array, 2, 0);
   }
   {
-    arg3 = (float) scm_to_double(s_2);
+    arg3 = scm_to_float(s_2);
   }
   {
-    arg4 = (float) scm_to_double(s_3);
+    arg4 = scm_to_float(s_3);
   }
   {
-    argp5 = (int32_t *)SWIG_MustGetPtr(s_4, SWIGTYPE_p_int32_t, 5, 0);
-    if (!argp5) {
-      scm_misc_error(FUNC_NAME, "invalid null reference for argument ""5" " of type '" "int32_t" "'", SCM_EOL); 
-    }
-    arg5 = *argp5;
+    arg5 = scm_to_int32(s_4);
   }
   {
     arg6 = (float *)SWIG_MustGetPtr(s_5, SWIGTYPE_p_float, 6, 0);
@@ -11198,10 +10813,10 @@ _wrap_llama_sample_token_mirostat_v2 (SCM s_0, SCM s_1, SCM s_2, SCM s_3, SCM s_
     arg2 = (llama_token_data_array *)SWIG_MustGetPtr(s_1, SWIGTYPE_p_llama_token_data_array, 2, 0);
   }
   {
-    arg3 = (float) scm_to_double(s_2);
+    arg3 = scm_to_float(s_2);
   }
   {
-    arg4 = (float) scm_to_double(s_3);
+    arg4 = scm_to_float(s_3);
   }
   {
     arg5 = (float *)SWIG_MustGetPtr(s_4, SWIGTYPE_p_float, 5, 0);
@@ -11282,7 +10897,6 @@ _wrap_llama_grammar_accept_token (SCM s_0, SCM s_1, SCM s_2)
   struct llama_context *arg1 = (struct llama_context *) 0 ;
   struct llama_grammar *arg2 = (struct llama_grammar *) 0 ;
   llama_token arg3 ;
-  llama_token *argp3 ;
   SCM gswig_result;
   SWIGUNUSED int gswig_list_p = 0;
   
@@ -11293,11 +10907,7 @@ _wrap_llama_grammar_accept_token (SCM s_0, SCM s_1, SCM s_2)
     arg2 = (struct llama_grammar *)SWIG_MustGetPtr(s_1, SWIGTYPE_p_llama_grammar, 2, 0);
   }
   {
-    argp3 = (llama_token *)SWIG_MustGetPtr(s_2, SWIGTYPE_p_int32_t, 3, 0);
-    if (!argp3) {
-      scm_misc_error(FUNC_NAME, "invalid null reference for argument ""3" " of type '" "llama_token" "'", SCM_EOL); 
-    }
-    arg3 = *argp3;
+    arg3 = scm_to_int32(s_2);
   }
   llama_grammar_accept_token(arg1,arg2,arg3);
   gswig_result = SCM_UNSPECIFIED;
@@ -11370,7 +10980,7 @@ _wrap_llama_beam_view_n_tokens_set (SCM s_0, SCM s_1)
     arg1 = (struct llama_beam_view *)SWIG_MustGetPtr(s_0, SWIGTYPE_p_llama_beam_view, 1, 0);
   }
   {
-    arg2 = (size_t) scm_to_ulong(s_1);
+    arg2 = scm_to_size_t(s_1);
   }
   if (arg1) (arg1)->n_tokens = arg2;
   gswig_result = SCM_UNSPECIFIED;
@@ -11417,7 +11027,7 @@ _wrap_llama_beam_view_p_set (SCM s_0, SCM s_1)
     arg1 = (struct llama_beam_view *)SWIG_MustGetPtr(s_0, SWIGTYPE_p_llama_beam_view, 1, 0);
   }
   {
-    arg2 = (float) scm_to_double(s_1);
+    arg2 = scm_to_float(s_1);
   }
   if (arg1) (arg1)->p = arg2;
   gswig_result = SCM_UNSPECIFIED;
@@ -11464,7 +11074,7 @@ _wrap_llama_beam_view_eob_set (SCM s_0, SCM s_1)
     arg1 = (struct llama_beam_view *)SWIG_MustGetPtr(s_0, SWIGTYPE_p_llama_beam_view, 1, 0);
   }
   {
-    arg2 = (bool) scm_is_true(s_1);
+    arg2 = scm_to_bool(s_1);
   }
   if (arg1) (arg1)->eob = arg2;
   gswig_result = SCM_UNSPECIFIED;
@@ -11598,7 +11208,7 @@ _wrap_llama_beams_state_n_beams_set (SCM s_0, SCM s_1)
     arg1 = (struct llama_beams_state *)SWIG_MustGetPtr(s_0, SWIGTYPE_p_llama_beams_state, 1, 0);
   }
   {
-    arg2 = (size_t) scm_to_ulong(s_1);
+    arg2 = scm_to_size_t(s_1);
   }
   if (arg1) (arg1)->n_beams = arg2;
   gswig_result = SCM_UNSPECIFIED;
@@ -11645,7 +11255,7 @@ _wrap_llama_beams_state_common_prefix_length_set (SCM s_0, SCM s_1)
     arg1 = (struct llama_beams_state *)SWIG_MustGetPtr(s_0, SWIGTYPE_p_llama_beams_state, 1, 0);
   }
   {
-    arg2 = (size_t) scm_to_ulong(s_1);
+    arg2 = scm_to_size_t(s_1);
   }
   if (arg1) (arg1)->common_prefix_length = arg2;
   gswig_result = SCM_UNSPECIFIED;
@@ -11692,7 +11302,7 @@ _wrap_llama_beams_state_last_call_set (SCM s_0, SCM s_1)
     arg1 = (struct llama_beams_state *)SWIG_MustGetPtr(s_0, SWIGTYPE_p_llama_beams_state, 1, 0);
   }
   {
-    arg2 = (bool) scm_is_true(s_1);
+    arg2 = scm_to_bool(s_1);
   }
   if (arg1) (arg1)->last_call = arg2;
   gswig_result = SCM_UNSPECIFIED;
@@ -11775,8 +11385,6 @@ _wrap_llama_beam_search (SCM s_0, SCM s_1, SCM s_2, SCM s_3, SCM s_4, SCM s_5)
   size_t arg4 ;
   int32_t arg5 ;
   int32_t arg6 ;
-  int32_t *argp5 ;
-  int32_t *argp6 ;
   SCM gswig_result;
   SWIGUNUSED int gswig_list_p = 0;
   
@@ -11790,21 +11398,13 @@ _wrap_llama_beam_search (SCM s_0, SCM s_1, SCM s_2, SCM s_3, SCM s_4, SCM s_5)
     arg3 = (void *)SWIG_MustGetPtr(s_2, NULL, 3, 0);
   }
   {
-    arg4 = (size_t) scm_to_ulong(s_3);
+    arg4 = scm_to_size_t(s_3);
   }
   {
-    argp5 = (int32_t *)SWIG_MustGetPtr(s_4, SWIGTYPE_p_int32_t, 5, 0);
-    if (!argp5) {
-      scm_misc_error(FUNC_NAME, "invalid null reference for argument ""5" " of type '" "int32_t" "'", SCM_EOL); 
-    }
-    arg5 = *argp5;
+    arg5 = scm_to_int32(s_4);
   }
   {
-    argp6 = (int32_t *)SWIG_MustGetPtr(s_5, SWIGTYPE_p_int32_t, 6, 0);
-    if (!argp6) {
-      scm_misc_error(FUNC_NAME, "invalid null reference for argument ""6" " of type '" "int32_t" "'", SCM_EOL); 
-    }
-    arg6 = *argp6;
+    arg6 = scm_to_int32(s_5);
   }
   llama_beam_search(arg1,arg2,arg3,arg4,arg5,arg6);
   gswig_result = SCM_UNSPECIFIED;
@@ -11837,17 +11437,17 @@ _wrap_llama_split_path (SCM s_0, SCM s_1, SCM s_2, SCM s_3, SCM s_4)
     must_free1 = 1;
   }
   {
-    arg2 = (size_t) scm_to_ulong(s_1);
+    arg2 = scm_to_size_t(s_1);
   }
   {
     arg3 = (char *)SWIG_scm2str(s_2);
     must_free3 = 1;
   }
   {
-    arg4 = (int) scm_to_int(s_3);
+    arg4 = scm_to_int(s_3);
   }
   {
-    arg5 = (int) scm_to_int(s_4);
+    arg5 = scm_to_int(s_4);
   }
   result = (int)llama_split_path(arg1,arg2,(char const *)arg3,arg4,arg5);
   {
@@ -11881,17 +11481,17 @@ _wrap_llama_split_prefix (SCM s_0, SCM s_1, SCM s_2, SCM s_3, SCM s_4)
     must_free1 = 1;
   }
   {
-    arg2 = (size_t) scm_to_ulong(s_1);
+    arg2 = scm_to_size_t(s_1);
   }
   {
     arg3 = (char *)SWIG_scm2str(s_2);
     must_free3 = 1;
   }
   {
-    arg4 = (int) scm_to_int(s_3);
+    arg4 = scm_to_int(s_3);
   }
   {
-    arg5 = (int) scm_to_int(s_4);
+    arg5 = scm_to_int(s_4);
   }
   result = (int)llama_split_prefix(arg1,arg2,(char const *)arg3,arg4,arg5);
   {
@@ -12037,6 +11637,28 @@ _wrap_llama_dump_timing_info_yaml (SCM s_0, SCM s_1)
   gswig_result = SCM_UNSPECIFIED;
   
   
+  
+  return gswig_result;
+#undef FUNC_NAME
+}
+
+
+static SCM
+_wrap_llama_token_array_create (SCM s_0)
+{
+#define FUNC_NAME "llama-token-array-create"
+  size_t arg1 ;
+  SCM gswig_result;
+  SWIGUNUSED int gswig_list_p = 0;
+  llama_token *result = 0 ;
+  
+  {
+    arg1 = scm_to_size_t(s_0);
+  }
+  result = (llama_token *)llama_token_array_create(arg1);
+  {
+    gswig_result = SWIG_NewPointerObj (result, SWIGTYPE_p_int32_t, 0);
+  }
   
   return gswig_result;
 #undef FUNC_NAME
@@ -12911,6 +12533,7 @@ SWIG_init(void)
   scm_c_define_gsubr("llama-print-system-info", 0, 0, 0, (swig_guile_proc) _wrap_llama_print_system_info);
   scm_c_define_gsubr("llama-log-set", 2, 0, 0, (swig_guile_proc) _wrap_llama_log_set);
   scm_c_define_gsubr("llama-dump-timing-info-yaml", 2, 0, 0, (swig_guile_proc) _wrap_llama_dump_timing_info_yaml);
+  scm_c_define_gsubr("llama-token-array-create", 1, 0, 0, (swig_guile_proc) _wrap_llama_token_array_create);
 }
 
 #ifdef __cplusplus
@@ -12921,7 +12544,7 @@ SWIG_init(void)
 static void SWIG_init_helper(void *data)
 {
 SWIG_init();
-scm_c_export("LLAMA-VOCAB-TYPE-NONE", "LLAMA-VOCAB-TYPE-SPM", "LLAMA-VOCAB-TYPE-BPE", "LLAMA-VOCAB-TYPE-WPM", "LLAMA-VOCAB-PRE-TYPE-DEFAULT", "LLAMA-VOCAB-PRE-TYPE-LLAMA3", "LLAMA-VOCAB-PRE-TYPE-DEEPSEEK-LLM", "LLAMA-VOCAB-PRE-TYPE-DEEPSEEK-CODER", "LLAMA-VOCAB-PRE-TYPE-FALCON", "LLAMA-VOCAB-PRE-TYPE-MPT", "LLAMA-VOCAB-PRE-TYPE-STARCODER", "LLAMA-VOCAB-PRE-TYPE-GPT2", "LLAMA-VOCAB-PRE-TYPE-REFACT", "LLAMA-VOCAB-PRE-TYPE-COMMAND-R", "LLAMA-VOCAB-PRE-TYPE-QWEN2", "LLAMA-VOCAB-PRE-TYPE-OLMO", "LLAMA-VOCAB-PRE-TYPE-DBRX", "LLAMA-ROPE-TYPE-NONE", "LLAMA-ROPE-TYPE-NORM", "LLAMA-ROPE-TYPE-NEOX", "LLAMA-ROPE-TYPE-GLM", "LLAMA-TOKEN-TYPE-UNDEFINED", "LLAMA-TOKEN-TYPE-NORMAL", "LLAMA-TOKEN-TYPE-UNKNOWN", "LLAMA-TOKEN-TYPE-CONTROL", "LLAMA-TOKEN-TYPE-USER-DEFINED", "LLAMA-TOKEN-TYPE-UNUSED", "LLAMA-TOKEN-TYPE-BYTE", "LLAMA-FTYPE-ALL-F32", "LLAMA-FTYPE-MOSTLY-F16", "LLAMA-FTYPE-MOSTLY-Q4-0", "LLAMA-FTYPE-MOSTLY-Q4-1", "LLAMA-FTYPE-MOSTLY-Q4-1-SOME-F16", "LLAMA-FTYPE-MOSTLY-Q8-0", "LLAMA-FTYPE-MOSTLY-Q5-0", "LLAMA-FTYPE-MOSTLY-Q5-1", "LLAMA-FTYPE-MOSTLY-Q2-K", "LLAMA-FTYPE-MOSTLY-Q3-K-S", "LLAMA-FTYPE-MOSTLY-Q3-K-M", "LLAMA-FTYPE-MOSTLY-Q3-K-L", "LLAMA-FTYPE-MOSTLY-Q4-K-S", "LLAMA-FTYPE-MOSTLY-Q4-K-M", "LLAMA-FTYPE-MOSTLY-Q5-K-S", "LLAMA-FTYPE-MOSTLY-Q5-K-M", "LLAMA-FTYPE-MOSTLY-Q6-K", "LLAMA-FTYPE-MOSTLY-IQ2-XXS", "LLAMA-FTYPE-MOSTLY-IQ2-XS", "LLAMA-FTYPE-MOSTLY-Q2-K-S", "LLAMA-FTYPE-MOSTLY-IQ3-XS", "LLAMA-FTYPE-MOSTLY-IQ3-XXS", "LLAMA-FTYPE-MOSTLY-IQ1-S", "LLAMA-FTYPE-MOSTLY-IQ4-NL", "LLAMA-FTYPE-MOSTLY-IQ3-S", "LLAMA-FTYPE-MOSTLY-IQ3-M", "LLAMA-FTYPE-MOSTLY-IQ2-S", "LLAMA-FTYPE-MOSTLY-IQ2-M", "LLAMA-FTYPE-MOSTLY-IQ4-XS", "LLAMA-FTYPE-MOSTLY-IQ1-M", "LLAMA-FTYPE-MOSTLY-BF16", "LLAMA-FTYPE-GUESSED", "LLAMA-ROPE-SCALING-TYPE-UNSPECIFIED", "LLAMA-ROPE-SCALING-TYPE-NONE", "LLAMA-ROPE-SCALING-TYPE-LINEAR", "LLAMA-ROPE-SCALING-TYPE-YARN", "LLAMA-ROPE-SCALING-TYPE-MAX-VALUE", "LLAMA-POOLING-TYPE-UNSPECIFIED", "LLAMA-POOLING-TYPE-NONE", "LLAMA-POOLING-TYPE-MEAN", "LLAMA-POOLING-TYPE-CLS", "LLAMA-SPLIT-MODE-NONE", "LLAMA-SPLIT-MODE-LAYER", "LLAMA-SPLIT-MODE-ROW", "llama-token-data-id-set", "llama-token-data-id-get", "llama-token-data-logit-set", "llama-token-data-logit-get", "llama-token-data-p-set", "llama-token-data-p-get", "new-llama-token-data", "delete-llama-token-data", "llama-token-data-array-data-set", "llama-token-data-array-data-get", "llama-token-data-array-size-set", "llama-token-data-array-size-get", "llama-token-data-array-sorted-set", "llama-token-data-array-sorted-get", "new-llama-token-data-array", "delete-llama-token-data-array", "llama-batch-n-tokens-set", "llama-batch-n-tokens-get", "llama-batch-token-set", "llama-batch-token-get", "llama-batch-embd-set", "llama-batch-embd-get", "llama-batch-pos-set", "llama-batch-pos-get", "llama-batch-n-seq-id-set", "llama-batch-n-seq-id-get", "llama-batch-seq-id-set", "llama-batch-seq-id-get", "llama-batch-logits-set", "llama-batch-logits-get", "llama-batch-all-pos-0-set", "llama-batch-all-pos-0-get", "llama-batch-all-pos-1-set", "llama-batch-all-pos-1-get", "llama-batch-all-seq-id-set", "llama-batch-all-seq-id-get", "new-llama-batch", "delete-llama-batch", "LLAMA-KV-OVERRIDE-TYPE-INT", "LLAMA-KV-OVERRIDE-TYPE-FLOAT", "LLAMA-KV-OVERRIDE-TYPE-BOOL", "LLAMA-KV-OVERRIDE-TYPE-STR", "llama-model-kv-override-tag-set", "llama-model-kv-override-tag-get", "llama-model-kv-override-key-set", "llama-model-kv-override-key-get", "llama-model-kv-override-val-i64-set", "llama-model-kv-override-val-i64-get", "llama-model-kv-override-val-f64-set", "llama-model-kv-override-val-f64-get", "llama-model-kv-override-val-bool-set", "llama-model-kv-override-val-bool-get", "llama-model-kv-override-val-str-set", "llama-model-kv-override-val-str-get", "new-llama-model-kv-override", "delete-llama-model-kv-override", "llama-model-params-n-gpu-layers-set", "llama-model-params-n-gpu-layers-get", "llama-model-params-split-mode-set", "llama-model-params-split-mode-get", "llama-model-params-main-gpu-set", "llama-model-params-main-gpu-get", "llama-model-params-tensor-split-set", "llama-model-params-tensor-split-get", "llama-model-params-progress-callback-set", "llama-model-params-progress-callback-get", "llama-model-params-progress-callback-user-data-set", "llama-model-params-progress-callback-user-data-get", "llama-model-params-kv-overrides-set", "llama-model-params-kv-overrides-get", "llama-model-params-vocab-only-set", "llama-model-params-vocab-only-get", "llama-model-params-use-mmap-set", "llama-model-params-use-mmap-get", "llama-model-params-use-mlock-set", "llama-model-params-use-mlock-get", "llama-model-params-check-tensors-set", "llama-model-params-check-tensors-get", "new-llama-model-params", "delete-llama-model-params", "llama-context-params-seed-set", "llama-context-params-seed-get", "llama-context-params-n-ctx-set", "llama-context-params-n-ctx-get", "llama-context-params-n-batch-set", "llama-context-params-n-batch-get", "llama-context-params-n-ubatch-set", "llama-context-params-n-ubatch-get", "llama-context-params-n-seq-max-set", "llama-context-params-n-seq-max-get", "llama-context-params-n-threads-set", "llama-context-params-n-threads-get", "llama-context-params-n-threads-batch-set", "llama-context-params-n-threads-batch-get", "llama-context-params-rope-scaling-type-set", "llama-context-params-rope-scaling-type-get", "llama-context-params-pooling-type-set", "llama-context-params-pooling-type-get", "llama-context-params-rope-freq-base-set", "llama-context-params-rope-freq-base-get", "llama-context-params-rope-freq-scale-set", "llama-context-params-rope-freq-scale-get", "llama-context-params-yarn-ext-factor-set", "llama-context-params-yarn-ext-factor-get", "llama-context-params-yarn-attn-factor-set", "llama-context-params-yarn-attn-factor-get", "llama-context-params-yarn-beta-fast-set", "llama-context-params-yarn-beta-fast-get", "llama-context-params-yarn-beta-slow-set", "llama-context-params-yarn-beta-slow-get", "llama-context-params-yarn-orig-ctx-set", "llama-context-params-yarn-orig-ctx-get", "llama-context-params-defrag-thold-set", "llama-context-params-defrag-thold-get", "llama-context-params-cb-eval-set", "llama-context-params-cb-eval-get", "llama-context-params-cb-eval-user-data-set", "llama-context-params-cb-eval-user-data-get", "llama-context-params-type-k-set", "llama-context-params-type-k-get", "llama-context-params-type-v-set", "llama-context-params-type-v-get", "llama-context-params-logits-all-set", "llama-context-params-logits-all-get", "llama-context-params-embeddings-set", "llama-context-params-embeddings-get", "llama-context-params-offload-kqv-set", "llama-context-params-offload-kqv-get", "llama-context-params-flash-attn-set", "llama-context-params-flash-attn-get", "llama-context-params-abort-callback-set", "llama-context-params-abort-callback-get", "llama-context-params-abort-callback-data-set", "llama-context-params-abort-callback-data-get", "new-llama-context-params", "delete-llama-context-params", "llama-model-quantize-params-nthread-set", "llama-model-quantize-params-nthread-get", "llama-model-quantize-params-ftype-set", "llama-model-quantize-params-ftype-get", "llama-model-quantize-params-output-tensor-type-set", "llama-model-quantize-params-output-tensor-type-get", "llama-model-quantize-params-token-embedding-type-set", "llama-model-quantize-params-token-embedding-type-get", "llama-model-quantize-params-allow-requantize-set", "llama-model-quantize-params-allow-requantize-get", "llama-model-quantize-params-quantize-output-tensor-set", "llama-model-quantize-params-quantize-output-tensor-get", "llama-model-quantize-params-only-copy-set", "llama-model-quantize-params-only-copy-get", "llama-model-quantize-params-pure-set", "llama-model-quantize-params-pure-get", "llama-model-quantize-params-keep-split-set", "llama-model-quantize-params-keep-split-get", "llama-model-quantize-params-imatrix-set", "llama-model-quantize-params-imatrix-get", "llama-model-quantize-params-kv-overrides-set", "llama-model-quantize-params-kv-overrides-get", "new-llama-model-quantize-params", "delete-llama-model-quantize-params", "LLAMA-GRETYPE-END", "LLAMA-GRETYPE-ALT", "LLAMA-GRETYPE-RULE-REF", "LLAMA-GRETYPE-CHAR", "LLAMA-GRETYPE-CHAR-NOT", "LLAMA-GRETYPE-CHAR-RNG-UPPER", "LLAMA-GRETYPE-CHAR-ALT", "llama-grammar-element-type-set", "llama-grammar-element-type-get", "llama-grammar-element-value-set", "llama-grammar-element-value-get", "new-llama-grammar-element", "delete-llama-grammar-element", "llama-timings-t-start-ms-set", "llama-timings-t-start-ms-get", "llama-timings-t-end-ms-set", "llama-timings-t-end-ms-get", "llama-timings-t-load-ms-set", "llama-timings-t-load-ms-get", "llama-timings-t-sample-ms-set", "llama-timings-t-sample-ms-get", "llama-timings-t-p-eval-ms-set", "llama-timings-t-p-eval-ms-get", "llama-timings-t-eval-ms-set", "llama-timings-t-eval-ms-get", "llama-timings-n-sample-set", "llama-timings-n-sample-get", "llama-timings-n-p-eval-set", "llama-timings-n-p-eval-get", "llama-timings-n-eval-set", "llama-timings-n-eval-get", "new-llama-timings", "delete-llama-timings", "llama-chat-message-role-set", "llama-chat-message-role-get", "llama-chat-message-content-set", "llama-chat-message-content-get", "new-llama-chat-message", "delete-llama-chat-message", "llama-model-default-params", "llama-context-default-params", "llama-model-quantize-default-params", "llama-backend-init", "llama-numa-init", "llama-backend-free", "llama-load-model-from-file", "llama-free-model", "llama-new-context-with-model", "llama-free", "llama-time-us", "llama-max-devices", "llama-supports-mmap", "llama-supports-mlock", "llama-supports-gpu-offload", "llama-get-model", "llama-n-ctx", "llama-n-batch", "llama-n-ubatch", "llama-n-seq-max", "llama-n-vocab", "llama-n-ctx-train", "llama-n-embd", "llama-n-layer", "llama-rope-freq-scale-train", "llama-model-meta-val-str", "llama-model-meta-count", "llama-model-meta-key-by-index", "llama-model-meta-val-str-by-index", "llama-model-desc", "llama-model-size", "llama-model-n-params", "llama-get-model-tensor", "llama-model-quantize", "llama-model-apply-lora-from-file", "llama-control-vector-apply", "llama-kv-cache-view-cell-pos-set", "llama-kv-cache-view-cell-pos-get", "new-llama-kv-cache-view-cell", "delete-llama-kv-cache-view-cell", "llama-kv-cache-view-n-cells-set", "llama-kv-cache-view-n-cells-get", "llama-kv-cache-view-n-seq-max-set", "llama-kv-cache-view-n-seq-max-get", "llama-kv-cache-view-token-count-set", "llama-kv-cache-view-token-count-get", "llama-kv-cache-view-used-cells-set", "llama-kv-cache-view-used-cells-get", "llama-kv-cache-view-max-contiguous-set", "llama-kv-cache-view-max-contiguous-get", "llama-kv-cache-view-max-contiguous-idx-set", "llama-kv-cache-view-max-contiguous-idx-get", "llama-kv-cache-view-cells-set", "llama-kv-cache-view-cells-get", "llama-kv-cache-view-cells-sequences-set", "llama-kv-cache-view-cells-sequences-get", "new-llama-kv-cache-view", "delete-llama-kv-cache-view", "llama-kv-cache-view-init", "llama-kv-cache-view-free", "llama-kv-cache-view-update", "llama-get-kv-cache-token-count", "llama-get-kv-cache-used-cells", "llama-kv-cache-clear", "llama-kv-cache-seq-rm", "llama-kv-cache-seq-cp", "llama-kv-cache-seq-keep", "llama-kv-cache-seq-add", "llama-kv-cache-seq-div", "llama-kv-cache-seq-pos-max", "llama-kv-cache-defrag", "llama-kv-cache-update", "llama-state-get-size", "llama-get-state-size", "llama-state-get-data", "llama-copy-state-data", "llama-state-set-data", "llama-set-state-data", "llama-state-load-file", "llama-load-session-file", "llama-state-save-file", "llama-save-session-file", "llama-state-seq-get-size", "llama-state-seq-get-data", "llama-state-seq-set-data", "llama-state-seq-save-file", "llama-state-seq-load-file", "llama-batch-get-one", "llama-batch-init", "llama-batch-free", "llama-decode", "llama-set-n-threads", "llama-set-causal-attn", "llama-set-abort-callback", "llama-synchronize", "llama-get-logits", "llama-get-logits-ith", "llama-get-embeddings", "llama-get-embeddings-ith", "llama-get-embeddings-seq", "llama-token-get-text", "llama-token-get-score", "llama-token-get-type", "llama-token-is-eog", "llama-token-bos", "llama-token-eos", "llama-token-cls", "llama-token-sep", "llama-token-nl", "llama-add-bos-token", "llama-add-eos-token", "llama-token-prefix", "llama-token-middle", "llama-token-suffix", "llama-token-eot", "llama-tokenize", "llama-token-to-piece", "llama-chat-apply-template", "llama-grammar-init", "llama-grammar-free", "llama-grammar-copy", "llama-set-rng-seed", "llama-sample-repetition-penalties", "llama-sample-apply-guidance", "llama-sample-softmax", "llama-sample-top-k", "llama-sample-top-p", "llama-sample-min-p", "llama-sample-tail-free", "llama-sample-typical", "llama-sample-entropy", "llama-sample-temp", "llama-sample-grammar", "llama-sample-token-mirostat", "llama-sample-token-mirostat-v2", "llama-sample-token-greedy", "llama-sample-token", "llama-grammar-accept-token", "llama-beam-view-tokens-set", "llama-beam-view-tokens-get", "llama-beam-view-n-tokens-set", "llama-beam-view-n-tokens-get", "llama-beam-view-p-set", "llama-beam-view-p-get", "llama-beam-view-eob-set", "llama-beam-view-eob-get", "new-llama-beam-view", "delete-llama-beam-view", "llama-beams-state-beam-views-set", "llama-beams-state-beam-views-get", "llama-beams-state-n-beams-set", "llama-beams-state-n-beams-get", "llama-beams-state-common-prefix-length-set", "llama-beams-state-common-prefix-length-get", "llama-beams-state-last-call-set", "llama-beams-state-last-call-get", "new-llama-beams-state", "delete-llama-beams-state", "llama-beam-search", "llama-split-path", "llama-split-prefix", "llama-get-timings", "llama-print-timings", "llama-reset-timings", "llama-print-system-info", "llama-log-set", "llama-dump-timing-info-yaml", NULL);
+scm_c_export("LLAMA-VOCAB-TYPE-NONE", "LLAMA-VOCAB-TYPE-SPM", "LLAMA-VOCAB-TYPE-BPE", "LLAMA-VOCAB-TYPE-WPM", "LLAMA-VOCAB-PRE-TYPE-DEFAULT", "LLAMA-VOCAB-PRE-TYPE-LLAMA3", "LLAMA-VOCAB-PRE-TYPE-DEEPSEEK-LLM", "LLAMA-VOCAB-PRE-TYPE-DEEPSEEK-CODER", "LLAMA-VOCAB-PRE-TYPE-FALCON", "LLAMA-VOCAB-PRE-TYPE-MPT", "LLAMA-VOCAB-PRE-TYPE-STARCODER", "LLAMA-VOCAB-PRE-TYPE-GPT2", "LLAMA-VOCAB-PRE-TYPE-REFACT", "LLAMA-VOCAB-PRE-TYPE-COMMAND-R", "LLAMA-VOCAB-PRE-TYPE-QWEN2", "LLAMA-VOCAB-PRE-TYPE-OLMO", "LLAMA-VOCAB-PRE-TYPE-DBRX", "LLAMA-ROPE-TYPE-NONE", "LLAMA-ROPE-TYPE-NORM", "LLAMA-ROPE-TYPE-NEOX", "LLAMA-ROPE-TYPE-GLM", "LLAMA-TOKEN-TYPE-UNDEFINED", "LLAMA-TOKEN-TYPE-NORMAL", "LLAMA-TOKEN-TYPE-UNKNOWN", "LLAMA-TOKEN-TYPE-CONTROL", "LLAMA-TOKEN-TYPE-USER-DEFINED", "LLAMA-TOKEN-TYPE-UNUSED", "LLAMA-TOKEN-TYPE-BYTE", "LLAMA-FTYPE-ALL-F32", "LLAMA-FTYPE-MOSTLY-F16", "LLAMA-FTYPE-MOSTLY-Q4-0", "LLAMA-FTYPE-MOSTLY-Q4-1", "LLAMA-FTYPE-MOSTLY-Q4-1-SOME-F16", "LLAMA-FTYPE-MOSTLY-Q8-0", "LLAMA-FTYPE-MOSTLY-Q5-0", "LLAMA-FTYPE-MOSTLY-Q5-1", "LLAMA-FTYPE-MOSTLY-Q2-K", "LLAMA-FTYPE-MOSTLY-Q3-K-S", "LLAMA-FTYPE-MOSTLY-Q3-K-M", "LLAMA-FTYPE-MOSTLY-Q3-K-L", "LLAMA-FTYPE-MOSTLY-Q4-K-S", "LLAMA-FTYPE-MOSTLY-Q4-K-M", "LLAMA-FTYPE-MOSTLY-Q5-K-S", "LLAMA-FTYPE-MOSTLY-Q5-K-M", "LLAMA-FTYPE-MOSTLY-Q6-K", "LLAMA-FTYPE-MOSTLY-IQ2-XXS", "LLAMA-FTYPE-MOSTLY-IQ2-XS", "LLAMA-FTYPE-MOSTLY-Q2-K-S", "LLAMA-FTYPE-MOSTLY-IQ3-XS", "LLAMA-FTYPE-MOSTLY-IQ3-XXS", "LLAMA-FTYPE-MOSTLY-IQ1-S", "LLAMA-FTYPE-MOSTLY-IQ4-NL", "LLAMA-FTYPE-MOSTLY-IQ3-S", "LLAMA-FTYPE-MOSTLY-IQ3-M", "LLAMA-FTYPE-MOSTLY-IQ2-S", "LLAMA-FTYPE-MOSTLY-IQ2-M", "LLAMA-FTYPE-MOSTLY-IQ4-XS", "LLAMA-FTYPE-MOSTLY-IQ1-M", "LLAMA-FTYPE-MOSTLY-BF16", "LLAMA-FTYPE-GUESSED", "LLAMA-ROPE-SCALING-TYPE-UNSPECIFIED", "LLAMA-ROPE-SCALING-TYPE-NONE", "LLAMA-ROPE-SCALING-TYPE-LINEAR", "LLAMA-ROPE-SCALING-TYPE-YARN", "LLAMA-ROPE-SCALING-TYPE-MAX-VALUE", "LLAMA-POOLING-TYPE-UNSPECIFIED", "LLAMA-POOLING-TYPE-NONE", "LLAMA-POOLING-TYPE-MEAN", "LLAMA-POOLING-TYPE-CLS", "LLAMA-SPLIT-MODE-NONE", "LLAMA-SPLIT-MODE-LAYER", "LLAMA-SPLIT-MODE-ROW", "llama-token-data-id-set", "llama-token-data-id-get", "llama-token-data-logit-set", "llama-token-data-logit-get", "llama-token-data-p-set", "llama-token-data-p-get", "new-llama-token-data", "delete-llama-token-data", "llama-token-data-array-data-set", "llama-token-data-array-data-get", "llama-token-data-array-size-set", "llama-token-data-array-size-get", "llama-token-data-array-sorted-set", "llama-token-data-array-sorted-get", "new-llama-token-data-array", "delete-llama-token-data-array", "llama-batch-n-tokens-set", "llama-batch-n-tokens-get", "llama-batch-token-set", "llama-batch-token-get", "llama-batch-embd-set", "llama-batch-embd-get", "llama-batch-pos-set", "llama-batch-pos-get", "llama-batch-n-seq-id-set", "llama-batch-n-seq-id-get", "llama-batch-seq-id-set", "llama-batch-seq-id-get", "llama-batch-logits-set", "llama-batch-logits-get", "llama-batch-all-pos-0-set", "llama-batch-all-pos-0-get", "llama-batch-all-pos-1-set", "llama-batch-all-pos-1-get", "llama-batch-all-seq-id-set", "llama-batch-all-seq-id-get", "new-llama-batch", "delete-llama-batch", "LLAMA-KV-OVERRIDE-TYPE-INT", "LLAMA-KV-OVERRIDE-TYPE-FLOAT", "LLAMA-KV-OVERRIDE-TYPE-BOOL", "LLAMA-KV-OVERRIDE-TYPE-STR", "llama-model-kv-override-tag-set", "llama-model-kv-override-tag-get", "llama-model-kv-override-key-set", "llama-model-kv-override-key-get", "llama-model-kv-override-val-i64-set", "llama-model-kv-override-val-i64-get", "llama-model-kv-override-val-f64-set", "llama-model-kv-override-val-f64-get", "llama-model-kv-override-val-bool-set", "llama-model-kv-override-val-bool-get", "llama-model-kv-override-val-str-set", "llama-model-kv-override-val-str-get", "new-llama-model-kv-override", "delete-llama-model-kv-override", "llama-model-params-n-gpu-layers-set", "llama-model-params-n-gpu-layers-get", "llama-model-params-split-mode-set", "llama-model-params-split-mode-get", "llama-model-params-main-gpu-set", "llama-model-params-main-gpu-get", "llama-model-params-tensor-split-set", "llama-model-params-tensor-split-get", "llama-model-params-progress-callback-set", "llama-model-params-progress-callback-get", "llama-model-params-progress-callback-user-data-set", "llama-model-params-progress-callback-user-data-get", "llama-model-params-kv-overrides-set", "llama-model-params-kv-overrides-get", "llama-model-params-vocab-only-set", "llama-model-params-vocab-only-get", "llama-model-params-use-mmap-set", "llama-model-params-use-mmap-get", "llama-model-params-use-mlock-set", "llama-model-params-use-mlock-get", "llama-model-params-check-tensors-set", "llama-model-params-check-tensors-get", "new-llama-model-params", "delete-llama-model-params", "llama-context-params-seed-set", "llama-context-params-seed-get", "llama-context-params-n-ctx-set", "llama-context-params-n-ctx-get", "llama-context-params-n-batch-set", "llama-context-params-n-batch-get", "llama-context-params-n-ubatch-set", "llama-context-params-n-ubatch-get", "llama-context-params-n-seq-max-set", "llama-context-params-n-seq-max-get", "llama-context-params-n-threads-set", "llama-context-params-n-threads-get", "llama-context-params-n-threads-batch-set", "llama-context-params-n-threads-batch-get", "llama-context-params-rope-scaling-type-set", "llama-context-params-rope-scaling-type-get", "llama-context-params-pooling-type-set", "llama-context-params-pooling-type-get", "llama-context-params-rope-freq-base-set", "llama-context-params-rope-freq-base-get", "llama-context-params-rope-freq-scale-set", "llama-context-params-rope-freq-scale-get", "llama-context-params-yarn-ext-factor-set", "llama-context-params-yarn-ext-factor-get", "llama-context-params-yarn-attn-factor-set", "llama-context-params-yarn-attn-factor-get", "llama-context-params-yarn-beta-fast-set", "llama-context-params-yarn-beta-fast-get", "llama-context-params-yarn-beta-slow-set", "llama-context-params-yarn-beta-slow-get", "llama-context-params-yarn-orig-ctx-set", "llama-context-params-yarn-orig-ctx-get", "llama-context-params-defrag-thold-set", "llama-context-params-defrag-thold-get", "llama-context-params-cb-eval-set", "llama-context-params-cb-eval-get", "llama-context-params-cb-eval-user-data-set", "llama-context-params-cb-eval-user-data-get", "llama-context-params-type-k-set", "llama-context-params-type-k-get", "llama-context-params-type-v-set", "llama-context-params-type-v-get", "llama-context-params-logits-all-set", "llama-context-params-logits-all-get", "llama-context-params-embeddings-set", "llama-context-params-embeddings-get", "llama-context-params-offload-kqv-set", "llama-context-params-offload-kqv-get", "llama-context-params-flash-attn-set", "llama-context-params-flash-attn-get", "llama-context-params-abort-callback-set", "llama-context-params-abort-callback-get", "llama-context-params-abort-callback-data-set", "llama-context-params-abort-callback-data-get", "new-llama-context-params", "delete-llama-context-params", "llama-model-quantize-params-nthread-set", "llama-model-quantize-params-nthread-get", "llama-model-quantize-params-ftype-set", "llama-model-quantize-params-ftype-get", "llama-model-quantize-params-output-tensor-type-set", "llama-model-quantize-params-output-tensor-type-get", "llama-model-quantize-params-token-embedding-type-set", "llama-model-quantize-params-token-embedding-type-get", "llama-model-quantize-params-allow-requantize-set", "llama-model-quantize-params-allow-requantize-get", "llama-model-quantize-params-quantize-output-tensor-set", "llama-model-quantize-params-quantize-output-tensor-get", "llama-model-quantize-params-only-copy-set", "llama-model-quantize-params-only-copy-get", "llama-model-quantize-params-pure-set", "llama-model-quantize-params-pure-get", "llama-model-quantize-params-keep-split-set", "llama-model-quantize-params-keep-split-get", "llama-model-quantize-params-imatrix-set", "llama-model-quantize-params-imatrix-get", "llama-model-quantize-params-kv-overrides-set", "llama-model-quantize-params-kv-overrides-get", "new-llama-model-quantize-params", "delete-llama-model-quantize-params", "LLAMA-GRETYPE-END", "LLAMA-GRETYPE-ALT", "LLAMA-GRETYPE-RULE-REF", "LLAMA-GRETYPE-CHAR", "LLAMA-GRETYPE-CHAR-NOT", "LLAMA-GRETYPE-CHAR-RNG-UPPER", "LLAMA-GRETYPE-CHAR-ALT", "llama-grammar-element-type-set", "llama-grammar-element-type-get", "llama-grammar-element-value-set", "llama-grammar-element-value-get", "new-llama-grammar-element", "delete-llama-grammar-element", "llama-timings-t-start-ms-set", "llama-timings-t-start-ms-get", "llama-timings-t-end-ms-set", "llama-timings-t-end-ms-get", "llama-timings-t-load-ms-set", "llama-timings-t-load-ms-get", "llama-timings-t-sample-ms-set", "llama-timings-t-sample-ms-get", "llama-timings-t-p-eval-ms-set", "llama-timings-t-p-eval-ms-get", "llama-timings-t-eval-ms-set", "llama-timings-t-eval-ms-get", "llama-timings-n-sample-set", "llama-timings-n-sample-get", "llama-timings-n-p-eval-set", "llama-timings-n-p-eval-get", "llama-timings-n-eval-set", "llama-timings-n-eval-get", "new-llama-timings", "delete-llama-timings", "llama-chat-message-role-set", "llama-chat-message-role-get", "llama-chat-message-content-set", "llama-chat-message-content-get", "new-llama-chat-message", "delete-llama-chat-message", "llama-model-default-params", "llama-context-default-params", "llama-model-quantize-default-params", "llama-backend-init", "llama-numa-init", "llama-backend-free", "llama-load-model-from-file", "llama-free-model", "llama-new-context-with-model", "llama-free", "llama-time-us", "llama-max-devices", "llama-supports-mmap", "llama-supports-mlock", "llama-supports-gpu-offload", "llama-get-model", "llama-n-ctx", "llama-n-batch", "llama-n-ubatch", "llama-n-seq-max", "llama-n-vocab", "llama-n-ctx-train", "llama-n-embd", "llama-n-layer", "llama-rope-freq-scale-train", "llama-model-meta-val-str", "llama-model-meta-count", "llama-model-meta-key-by-index", "llama-model-meta-val-str-by-index", "llama-model-desc", "llama-model-size", "llama-model-n-params", "llama-get-model-tensor", "llama-model-quantize", "llama-model-apply-lora-from-file", "llama-control-vector-apply", "llama-kv-cache-view-cell-pos-set", "llama-kv-cache-view-cell-pos-get", "new-llama-kv-cache-view-cell", "delete-llama-kv-cache-view-cell", "llama-kv-cache-view-n-cells-set", "llama-kv-cache-view-n-cells-get", "llama-kv-cache-view-n-seq-max-set", "llama-kv-cache-view-n-seq-max-get", "llama-kv-cache-view-token-count-set", "llama-kv-cache-view-token-count-get", "llama-kv-cache-view-used-cells-set", "llama-kv-cache-view-used-cells-get", "llama-kv-cache-view-max-contiguous-set", "llama-kv-cache-view-max-contiguous-get", "llama-kv-cache-view-max-contiguous-idx-set", "llama-kv-cache-view-max-contiguous-idx-get", "llama-kv-cache-view-cells-set", "llama-kv-cache-view-cells-get", "llama-kv-cache-view-cells-sequences-set", "llama-kv-cache-view-cells-sequences-get", "new-llama-kv-cache-view", "delete-llama-kv-cache-view", "llama-kv-cache-view-init", "llama-kv-cache-view-free", "llama-kv-cache-view-update", "llama-get-kv-cache-token-count", "llama-get-kv-cache-used-cells", "llama-kv-cache-clear", "llama-kv-cache-seq-rm", "llama-kv-cache-seq-cp", "llama-kv-cache-seq-keep", "llama-kv-cache-seq-add", "llama-kv-cache-seq-div", "llama-kv-cache-seq-pos-max", "llama-kv-cache-defrag", "llama-kv-cache-update", "llama-state-get-size", "llama-get-state-size", "llama-state-get-data", "llama-copy-state-data", "llama-state-set-data", "llama-set-state-data", "llama-state-load-file", "llama-load-session-file", "llama-state-save-file", "llama-save-session-file", "llama-state-seq-get-size", "llama-state-seq-get-data", "llama-state-seq-set-data", "llama-state-seq-save-file", "llama-state-seq-load-file", "llama-batch-get-one", "llama-batch-init", "llama-batch-free", "llama-decode", "llama-set-n-threads", "llama-set-causal-attn", "llama-set-abort-callback", "llama-synchronize", "llama-get-logits", "llama-get-logits-ith", "llama-get-embeddings", "llama-get-embeddings-ith", "llama-get-embeddings-seq", "llama-token-get-text", "llama-token-get-score", "llama-token-get-type", "llama-token-is-eog", "llama-token-bos", "llama-token-eos", "llama-token-cls", "llama-token-sep", "llama-token-nl", "llama-add-bos-token", "llama-add-eos-token", "llama-token-prefix", "llama-token-middle", "llama-token-suffix", "llama-token-eot", "llama-tokenize", "llama-token-to-piece", "llama-chat-apply-template", "llama-grammar-init", "llama-grammar-free", "llama-grammar-copy", "llama-set-rng-seed", "llama-sample-repetition-penalties", "llama-sample-apply-guidance", "llama-sample-softmax", "llama-sample-top-k", "llama-sample-top-p", "llama-sample-min-p", "llama-sample-tail-free", "llama-sample-typical", "llama-sample-entropy", "llama-sample-temp", "llama-sample-grammar", "llama-sample-token-mirostat", "llama-sample-token-mirostat-v2", "llama-sample-token-greedy", "llama-sample-token", "llama-grammar-accept-token", "llama-beam-view-tokens-set", "llama-beam-view-tokens-get", "llama-beam-view-n-tokens-set", "llama-beam-view-n-tokens-get", "llama-beam-view-p-set", "llama-beam-view-p-get", "llama-beam-view-eob-set", "llama-beam-view-eob-get", "new-llama-beam-view", "delete-llama-beam-view", "llama-beams-state-beam-views-set", "llama-beams-state-beam-views-get", "llama-beams-state-n-beams-set", "llama-beams-state-n-beams-get", "llama-beams-state-common-prefix-length-set", "llama-beams-state-common-prefix-length-get", "llama-beams-state-last-call-set", "llama-beams-state-last-call-get", "new-llama-beams-state", "delete-llama-beams-state", "llama-beam-search", "llama-split-path", "llama-split-prefix", "llama-get-timings", "llama-print-timings", "llama-reset-timings", "llama-print-system-info", "llama-log-set", "llama-dump-timing-info-yaml", "llama-token-array-create", NULL);
 }
 
 SCM

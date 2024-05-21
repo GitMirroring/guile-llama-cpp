@@ -17,12 +17,49 @@
 
 %include typemaps.i
 
-%typemap(in) (const char * text, size_t text_len) {
-  size_t temp;
-  $1 = SWIG_Guile_scm2newstr($input,&temp);
-  $2 = temp;
+// in arguments
+
+%typemap(in) int64_t {
+    $1 = scm_to_int64($input);
 }
-%apply (const char * text, size_t text_len) { (const char * text, int32_t text_len) };
+
+%typemap(in) uint64_t {
+    $1 = scm_to_uint64($input);
+}
+
+%typemap(in) int32_t {
+    $1 = scm_to_int32($input);
+}
+
+%typemap(in) uint32_t {
+    $1 = scm_to_uint32($input);
+}
+
+%typemap(in) int {
+    $1 = scm_to_int($input);
+}
+
+%typemap(in) uint {
+    $1 = scm_to_uint($input);
+}
+
+%typemap(in) size_t {
+    $1 = scm_to_size_t($input);
+}
+
+%typemap(in) bool {
+    $1 = scm_to_bool($input);
+}
+
+%typemap(in) float {
+    $1 = scm_to_float($input);
+}
+
+%typemap(in) double {
+    $1 = scm_to_double($input);
+}
+
+// out arguments
 
 %typemap(out) int64_t {
     $result = scm_from_int64($1);
