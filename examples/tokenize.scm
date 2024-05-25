@@ -22,18 +22,9 @@ exec guile -e main -s "$0" "$@"
 (use-modules (rnrs)            ; for bytevectors
              (system foreign)) ; for FFI
 
-(use-modules (ice-9 format)
-             ((rnrs) :version (6) #:prefix r6rs:)
-             (system vm trace)
-             )
-  (let ((prog_name "guile_llama_cpp")
-        (version_string "0.1"))
-    (format #t "~:a ~:a Copyright 2024 Li-Cheng (Andy) Tai ~%" prog_name  version_string)
-    (format #t "License: GNU LGPL3+ ~%"))
+;(add-to-load-path (dirname (current-filename)))
 
-(load-extension "./libguile_llama_cpp.so" "scm_init_guile_llama_cpp_module")
-(format #t "libguile_llama_cpp.so loaded ~%")
-
+(include "init_common.scm")
 (use-modules (guile-llama-cpp))
 
 (define (tokenize prompt-text model-path) ;model-path is a gguf file path

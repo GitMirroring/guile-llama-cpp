@@ -35,6 +35,22 @@
     $1 = scm_to_uint32($input);
 }
 
+%typemap(in) int16_t {
+    $1 = scm_to_int16($input);
+}
+
+%typemap(in) uint16_t {
+    $1 = scm_to_uint16($input);
+}
+
+%typemap(in) char {
+    $1 = scm_to_int8($input);
+}
+
+%typemap(in) unsigned char {
+    $1 = scm_to_uint8($input);
+}
+
 %typemap(in) int {
     $1 = scm_to_int($input);
 }
@@ -75,6 +91,22 @@
 
 %typemap(out) uint32_t {
     $result = scm_from_uint32($1);
+}
+
+%typemap(out) int16_t {
+    $result = scm_from_int16($1);
+}
+
+%typemap(out) uint16_t {
+    $result = scm_from_uint16($1);
+}
+
+%typemap(out) char {
+    $result = scm_from_int8($1);
+}
+
+%typemap(out) unsigned char {
+    $result = scm_from_uint8($1);
 }
 
 %typemap(out) int {
