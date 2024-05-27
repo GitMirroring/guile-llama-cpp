@@ -1318,6 +1318,8 @@ SWIG_Guile_GetArgs (SCM *dest, SCM rest,
     }
 
 
+static swig_guile_clientdata _swig_guile_clientdatallama_token_array = { NULL, SCM_EOL };
+static swig_guile_clientdata _swig_guile_clientdatallama_token_data_carray = { NULL, SCM_EOL };
 static swig_guile_clientdata _swig_guile_clientdatallama_token_data = { NULL, SCM_EOL };
 static swig_guile_clientdata _swig_guile_clientdatallama_token_data_array = { NULL, SCM_EOL };
 static swig_guile_clientdata _swig_guile_clientdatallama_batch = { NULL, SCM_EOL };
@@ -1362,17 +1364,19 @@ static swig_guile_clientdata _swig_guile_clientdatallama_beams_state = { NULL, S
 #define SWIGTYPE_p_llama_model_params swig_types[24]
 #define SWIGTYPE_p_llama_model_quantize_params swig_types[25]
 #define SWIGTYPE_p_llama_timings swig_types[26]
-#define SWIGTYPE_p_llama_token_data swig_types[27]
-#define SWIGTYPE_p_llama_token_data_array swig_types[28]
-#define SWIGTYPE_p_p_int32_t swig_types[29]
-#define SWIGTYPE_p_p_llama_grammar_element swig_types[30]
-#define SWIGTYPE_p_size_t swig_types[31]
-#define SWIGTYPE_p_uint32_t swig_types[32]
-#define SWIGTYPE_p_uint8_t swig_types[33]
-#define SWIGTYPE_p_unsigned_long swig_types[34]
-#define SWIGTYPE_p_void swig_types[35]
-static swig_type_info *swig_types[37];
-static swig_module_info swig_module = {swig_types, 36, 0, 0, 0, 0};
+#define SWIGTYPE_p_llama_token_array swig_types[27]
+#define SWIGTYPE_p_llama_token_data swig_types[28]
+#define SWIGTYPE_p_llama_token_data_array swig_types[29]
+#define SWIGTYPE_p_llama_token_data_carray swig_types[30]
+#define SWIGTYPE_p_p_int32_t swig_types[31]
+#define SWIGTYPE_p_p_llama_grammar_element swig_types[32]
+#define SWIGTYPE_p_size_t swig_types[33]
+#define SWIGTYPE_p_uint32_t swig_types[34]
+#define SWIGTYPE_p_uint8_t swig_types[35]
+#define SWIGTYPE_p_unsigned_long swig_types[36]
+#define SWIGTYPE_p_void swig_types[37]
+static swig_type_info *swig_types[39];
+static swig_module_info swig_module = {swig_types, 38, 0, 0, 0, 0};
 #define SWIG_TypeQuery(name) SWIG_TypeQueryModule(&swig_module, &swig_module, name)
 #define SWIG_MangledTypeQuery(name) SWIG_MangledTypeQueryModule(&swig_module, &swig_module, name)
 
@@ -1381,6 +1385,59 @@ static swig_module_info swig_module = {swig_types, 36, 0, 0, 0, 0};
 
 #include "llama.h"
 
+
+#include <stdlib.h>
+#ifdef _MSC_VER
+# ifndef strtoull
+#  define strtoull _strtoui64
+# endif
+# ifndef strtoll
+#  define strtoll _strtoi64
+# endif
+#endif
+
+
+typedef llama_token llama_token_array;
+
+SWIGINTERN llama_token_array *new_llama_token_array(size_t nelements){
+  return (llama_token *) calloc(nelements,sizeof(llama_token));
+}
+SWIGINTERN void delete_llama_token_array(llama_token_array *self){
+  free(self);
+}
+SWIGINTERN llama_token llama_token_array_getitem(llama_token_array *self,size_t index){
+  return self[index];
+}
+SWIGINTERN void llama_token_array_setitem(llama_token_array *self,size_t index,llama_token value){
+  self[index] = value;
+}
+SWIGINTERN llama_token *llama_token_array_cast(llama_token_array *self){
+  return self;
+}
+SWIGINTERN llama_token_array *llama_token_array_frompointer(llama_token *t){
+  return (llama_token_array *) t;
+}
+
+typedef llama_token_data llama_token_data_carray;
+
+SWIGINTERN llama_token_data_carray *new_llama_token_data_carray(size_t nelements){
+  return (llama_token_data *) calloc(nelements,sizeof(llama_token_data));
+}
+SWIGINTERN void delete_llama_token_data_carray(llama_token_data_carray *self){
+  free(self);
+}
+SWIGINTERN llama_token_data llama_token_data_carray_getitem(llama_token_data_carray *self,size_t index){
+  return self[index];
+}
+SWIGINTERN void llama_token_data_carray_setitem(llama_token_data_carray *self,size_t index,llama_token_data value){
+  self[index] = value;
+}
+SWIGINTERN llama_token_data *llama_token_data_carray_cast(llama_token_data_carray *self){
+  return self;
+}
+SWIGINTERN llama_token_data_carray *llama_token_data_carray_frompointer(llama_token_data *t){
+  return (llama_token_data_carray *) t;
+}
 static int gswig_const_LLAMA_VOCAB_TYPE_NONE = (int)(LLAMA_VOCAB_TYPE_NONE);
 static int gswig_const_LLAMA_VOCAB_TYPE_SPM = (int)(LLAMA_VOCAB_TYPE_SPM);
 static int gswig_const_LLAMA_VOCAB_TYPE_BPE = (int)(LLAMA_VOCAB_TYPE_BPE);
@@ -1467,10 +1524,301 @@ static int gswig_const_LLAMA_GRETYPE_CHAR = (int)(LLAMA_GRETYPE_CHAR);
 static int gswig_const_LLAMA_GRETYPE_CHAR_NOT = (int)(LLAMA_GRETYPE_CHAR_NOT);
 static int gswig_const_LLAMA_GRETYPE_CHAR_RNG_UPPER = (int)(LLAMA_GRETYPE_CHAR_RNG_UPPER);
 static int gswig_const_LLAMA_GRETYPE_CHAR_ALT = (int)(LLAMA_GRETYPE_CHAR_ALT);
-
-llama_token *llama_token_array_create(size_t n) {
-    return (llama_token*) malloc(sizeof(llama_token) * n);
+static SCM
+_wrap_new_llama_token_array (SCM s_0)
+{
+#define FUNC_NAME "new-llama-token-array"
+  size_t arg1 ;
+  SCM gswig_result;
+  SWIGUNUSED int gswig_list_p = 0;
+  llama_token_array *result = 0 ;
+  
+  {
+    arg1 = scm_to_size_t(s_0);
+  }
+  result = (llama_token_array *)new_llama_token_array(arg1);
+  {
+    gswig_result = SWIG_NewPointerObj (result, SWIGTYPE_p_llama_token_array, 1);
+  }
+  
+  return gswig_result;
+#undef FUNC_NAME
 }
+
+
+static SCM
+_wrap_delete_llama_token_array (SCM s_0)
+{
+#define FUNC_NAME "delete-llama-token-array"
+  llama_token_array *arg1 = (llama_token_array *) 0 ;
+  SCM gswig_result;
+  SWIGUNUSED int gswig_list_p = 0;
+  
+  {
+    arg1 = (llama_token_array *)SWIG_MustGetPtr(s_0, SWIGTYPE_p_llama_token_array, 1, 0);
+  }
+  delete_llama_token_array(arg1);
+  gswig_result = SCM_UNSPECIFIED;
+  
+  SWIG_Guile_MarkPointerDestroyed(s_0);
+  
+  return gswig_result;
+#undef FUNC_NAME
+}
+
+
+static SCM
+_wrap_llama_token_array_getitem (SCM s_0, SCM s_1)
+{
+#define FUNC_NAME "llama-token-array-getitem"
+  llama_token_array *arg1 = (llama_token_array *) 0 ;
+  size_t arg2 ;
+  SCM gswig_result;
+  SWIGUNUSED int gswig_list_p = 0;
+  llama_token result;
+  
+  {
+    arg1 = (llama_token_array *)SWIG_MustGetPtr(s_0, SWIGTYPE_p_llama_token_array, 1, 0);
+  }
+  {
+    arg2 = scm_to_size_t(s_1);
+  }
+  result = llama_token_array_getitem(arg1,arg2);
+  {
+    gswig_result = scm_from_int32(result);
+  }
+  
+  
+  return gswig_result;
+#undef FUNC_NAME
+}
+
+
+static SCM
+_wrap_llama_token_array_setitem (SCM s_0, SCM s_1, SCM s_2)
+{
+#define FUNC_NAME "llama-token-array-setitem"
+  llama_token_array *arg1 = (llama_token_array *) 0 ;
+  size_t arg2 ;
+  llama_token arg3 ;
+  SCM gswig_result;
+  SWIGUNUSED int gswig_list_p = 0;
+  
+  {
+    arg1 = (llama_token_array *)SWIG_MustGetPtr(s_0, SWIGTYPE_p_llama_token_array, 1, 0);
+  }
+  {
+    arg2 = scm_to_size_t(s_1);
+  }
+  {
+    arg3 = scm_to_int32(s_2);
+  }
+  llama_token_array_setitem(arg1,arg2,arg3);
+  gswig_result = SCM_UNSPECIFIED;
+  
+  
+  return gswig_result;
+#undef FUNC_NAME
+}
+
+
+static SCM
+_wrap_llama_token_array_cast (SCM s_0)
+{
+#define FUNC_NAME "llama-token-array-cast"
+  llama_token_array *arg1 = (llama_token_array *) 0 ;
+  SCM gswig_result;
+  SWIGUNUSED int gswig_list_p = 0;
+  llama_token *result = 0 ;
+  
+  {
+    arg1 = (llama_token_array *)SWIG_MustGetPtr(s_0, SWIGTYPE_p_llama_token_array, 1, 0);
+  }
+  result = (llama_token *)llama_token_array_cast(arg1);
+  {
+    gswig_result = SWIG_NewPointerObj (result, SWIGTYPE_p_int32_t, 0);
+  }
+  
+  
+  return gswig_result;
+#undef FUNC_NAME
+}
+
+
+static SCM
+_wrap_llama_token_array_frompointer (SCM s_0)
+{
+#define FUNC_NAME "llama-token-array-frompointer"
+  llama_token *arg1 = (llama_token *) 0 ;
+  SCM gswig_result;
+  SWIGUNUSED int gswig_list_p = 0;
+  llama_token_array *result = 0 ;
+  
+  {
+    arg1 = (llama_token *)SWIG_MustGetPtr(s_0, SWIGTYPE_p_int32_t, 1, 0);
+  }
+  result = (llama_token_array *)llama_token_array_frompointer(arg1);
+  {
+    gswig_result = SWIG_NewPointerObj (result, SWIGTYPE_p_llama_token_array, 0);
+  }
+  
+  
+  return gswig_result;
+#undef FUNC_NAME
+}
+
+
+static SCM
+_wrap_new_llama_token_data_carray (SCM s_0)
+{
+#define FUNC_NAME "new-llama-token-data-carray"
+  size_t arg1 ;
+  SCM gswig_result;
+  SWIGUNUSED int gswig_list_p = 0;
+  llama_token_data_carray *result = 0 ;
+  
+  {
+    arg1 = scm_to_size_t(s_0);
+  }
+  result = (llama_token_data_carray *)new_llama_token_data_carray(arg1);
+  {
+    gswig_result = SWIG_NewPointerObj (result, SWIGTYPE_p_llama_token_data_carray, 1);
+  }
+  
+  return gswig_result;
+#undef FUNC_NAME
+}
+
+
+static SCM
+_wrap_delete_llama_token_data_carray (SCM s_0)
+{
+#define FUNC_NAME "delete-llama-token-data-carray"
+  llama_token_data_carray *arg1 = (llama_token_data_carray *) 0 ;
+  SCM gswig_result;
+  SWIGUNUSED int gswig_list_p = 0;
+  
+  {
+    arg1 = (llama_token_data_carray *)SWIG_MustGetPtr(s_0, SWIGTYPE_p_llama_token_data_carray, 1, 0);
+  }
+  delete_llama_token_data_carray(arg1);
+  gswig_result = SCM_UNSPECIFIED;
+  
+  SWIG_Guile_MarkPointerDestroyed(s_0);
+  
+  return gswig_result;
+#undef FUNC_NAME
+}
+
+
+static SCM
+_wrap_llama_token_data_carray_getitem (SCM s_0, SCM s_1)
+{
+#define FUNC_NAME "llama-token-data-carray-getitem"
+  llama_token_data_carray *arg1 = (llama_token_data_carray *) 0 ;
+  size_t arg2 ;
+  SCM gswig_result;
+  SWIGUNUSED int gswig_list_p = 0;
+  llama_token_data result;
+  
+  {
+    arg1 = (llama_token_data_carray *)SWIG_MustGetPtr(s_0, SWIGTYPE_p_llama_token_data_carray, 1, 0);
+  }
+  {
+    arg2 = scm_to_size_t(s_1);
+  }
+  result = llama_token_data_carray_getitem(arg1,arg2);
+  {
+    llama_token_data * resultptr;
+    resultptr = (llama_token_data *) malloc(sizeof(llama_token_data));
+    memmove(resultptr, &result, sizeof(llama_token_data));
+    gswig_result = SWIG_NewPointerObj(resultptr, SWIGTYPE_p_llama_token_data, 1);
+  }
+  
+  
+  return gswig_result;
+#undef FUNC_NAME
+}
+
+
+static SCM
+_wrap_llama_token_data_carray_setitem (SCM s_0, SCM s_1, SCM s_2)
+{
+#define FUNC_NAME "llama-token-data-carray-setitem"
+  llama_token_data_carray *arg1 = (llama_token_data_carray *) 0 ;
+  size_t arg2 ;
+  llama_token_data arg3 ;
+  llama_token_data *argp3 ;
+  SCM gswig_result;
+  SWIGUNUSED int gswig_list_p = 0;
+  
+  {
+    arg1 = (llama_token_data_carray *)SWIG_MustGetPtr(s_0, SWIGTYPE_p_llama_token_data_carray, 1, 0);
+  }
+  {
+    arg2 = scm_to_size_t(s_1);
+  }
+  {
+    argp3 = (llama_token_data *)SWIG_MustGetPtr(s_2, SWIGTYPE_p_llama_token_data, 3, 0);
+    if (!argp3) {
+      scm_misc_error(FUNC_NAME, "invalid null reference for argument ""3" " of type '" "llama_token_data" "'", SCM_EOL); 
+    }
+    arg3 = *argp3;
+  }
+  llama_token_data_carray_setitem(arg1,arg2,arg3);
+  gswig_result = SCM_UNSPECIFIED;
+  
+  
+  return gswig_result;
+#undef FUNC_NAME
+}
+
+
+static SCM
+_wrap_llama_token_data_carray_cast (SCM s_0)
+{
+#define FUNC_NAME "llama-token-data-carray-cast"
+  llama_token_data_carray *arg1 = (llama_token_data_carray *) 0 ;
+  SCM gswig_result;
+  SWIGUNUSED int gswig_list_p = 0;
+  llama_token_data *result = 0 ;
+  
+  {
+    arg1 = (llama_token_data_carray *)SWIG_MustGetPtr(s_0, SWIGTYPE_p_llama_token_data_carray, 1, 0);
+  }
+  result = (llama_token_data *)llama_token_data_carray_cast(arg1);
+  {
+    gswig_result = SWIG_NewPointerObj (result, SWIGTYPE_p_llama_token_data, 0);
+  }
+  
+  
+  return gswig_result;
+#undef FUNC_NAME
+}
+
+
+static SCM
+_wrap_llama_token_data_carray_frompointer (SCM s_0)
+{
+#define FUNC_NAME "llama-token-data-carray-frompointer"
+  llama_token_data *arg1 = (llama_token_data *) 0 ;
+  SCM gswig_result;
+  SWIGUNUSED int gswig_list_p = 0;
+  llama_token_data_carray *result = 0 ;
+  
+  {
+    arg1 = (llama_token_data *)SWIG_MustGetPtr(s_0, SWIGTYPE_p_llama_token_data, 1, 0);
+  }
+  result = (llama_token_data_carray *)llama_token_data_carray_frompointer(arg1);
+  {
+    gswig_result = SWIG_NewPointerObj (result, SWIGTYPE_p_llama_token_data_carray, 0);
+  }
+  
+  
+  return gswig_result;
+#undef FUNC_NAME
+}
+
 
 static SCM
 _wrap_LLAMA_VOCAB_TYPE_NONE(SCM s_0)
@@ -11643,28 +11991,6 @@ _wrap_llama_dump_timing_info_yaml (SCM s_0, SCM s_1)
 }
 
 
-static SCM
-_wrap_llama_token_array_create (SCM s_0)
-{
-#define FUNC_NAME "llama-token-array-create"
-  size_t arg1 ;
-  SCM gswig_result;
-  SWIGUNUSED int gswig_list_p = 0;
-  llama_token *result = 0 ;
-  
-  {
-    arg1 = scm_to_size_t(s_0);
-  }
-  result = (llama_token *)llama_token_array_create(arg1);
-  {
-    gswig_result = SWIG_NewPointerObj (result, SWIGTYPE_p_int32_t, 0);
-  }
-  
-  return gswig_result;
-#undef FUNC_NAME
-}
-
-
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -11698,8 +12024,10 @@ static swig_type_info _swigt__p_llama_model_kv_override = {"_p_llama_model_kv_ov
 static swig_type_info _swigt__p_llama_model_params = {"_p_llama_model_params", "struct llama_model_params *|llama_model_params *", 0, 0, (void*)0, 0};
 static swig_type_info _swigt__p_llama_model_quantize_params = {"_p_llama_model_quantize_params", "llama_model_quantize_params *|struct llama_model_quantize_params *", 0, 0, (void*)0, 0};
 static swig_type_info _swigt__p_llama_timings = {"_p_llama_timings", "struct llama_timings *|llama_timings *", 0, 0, (void*)0, 0};
+static swig_type_info _swigt__p_llama_token_array = {"_p_llama_token_array", "llama_token_array *", 0, 0, (void*)0, 0};
 static swig_type_info _swigt__p_llama_token_data = {"_p_llama_token_data", "llama_token_data *|struct llama_token_data *", 0, 0, (void*)0, 0};
 static swig_type_info _swigt__p_llama_token_data_array = {"_p_llama_token_data_array", "llama_token_data_array *|struct llama_token_data_array *", 0, 0, (void*)0, 0};
+static swig_type_info _swigt__p_llama_token_data_carray = {"_p_llama_token_data_carray", "llama_token_data_carray *", 0, 0, (void*)0, 0};
 static swig_type_info _swigt__p_p_int32_t = {"_p_p_int32_t", "llama_seq_id **|int32_t **", 0, 0, (void*)0, 0};
 static swig_type_info _swigt__p_p_llama_grammar_element = {"_p_p_llama_grammar_element", "llama_grammar_element **|struct llama_grammar_element **", 0, 0, (void*)0, 0};
 static swig_type_info _swigt__p_size_t = {"_p_size_t", "size_t *", 0, 0, (void*)0, 0};
@@ -11736,8 +12064,10 @@ static swig_type_info *swig_type_initial[] = {
   &_swigt__p_llama_model_params,
   &_swigt__p_llama_model_quantize_params,
   &_swigt__p_llama_timings,
+  &_swigt__p_llama_token_array,
   &_swigt__p_llama_token_data,
   &_swigt__p_llama_token_data_array,
+  &_swigt__p_llama_token_data_carray,
   &_swigt__p_p_int32_t,
   &_swigt__p_p_llama_grammar_element,
   &_swigt__p_size_t,
@@ -11774,8 +12104,10 @@ static swig_cast_info _swigc__p_llama_model_kv_override[] = {  {&_swigt__p_llama
 static swig_cast_info _swigc__p_llama_model_params[] = {  {&_swigt__p_llama_model_params, 0, 0, 0},{0, 0, 0, 0}};
 static swig_cast_info _swigc__p_llama_model_quantize_params[] = {  {&_swigt__p_llama_model_quantize_params, 0, 0, 0},{0, 0, 0, 0}};
 static swig_cast_info _swigc__p_llama_timings[] = {  {&_swigt__p_llama_timings, 0, 0, 0},{0, 0, 0, 0}};
+static swig_cast_info _swigc__p_llama_token_array[] = {  {&_swigt__p_llama_token_array, 0, 0, 0},{0, 0, 0, 0}};
 static swig_cast_info _swigc__p_llama_token_data[] = {  {&_swigt__p_llama_token_data, 0, 0, 0},{0, 0, 0, 0}};
 static swig_cast_info _swigc__p_llama_token_data_array[] = {  {&_swigt__p_llama_token_data_array, 0, 0, 0},{0, 0, 0, 0}};
+static swig_cast_info _swigc__p_llama_token_data_carray[] = {  {&_swigt__p_llama_token_data_carray, 0, 0, 0},{0, 0, 0, 0}};
 static swig_cast_info _swigc__p_p_int32_t[] = {  {&_swigt__p_p_int32_t, 0, 0, 0},{0, 0, 0, 0}};
 static swig_cast_info _swigc__p_p_llama_grammar_element[] = {  {&_swigt__p_p_llama_grammar_element, 0, 0, 0},{0, 0, 0, 0}};
 static swig_cast_info _swigc__p_size_t[] = {  {&_swigt__p_size_t, 0, 0, 0},{0, 0, 0, 0}};
@@ -11812,8 +12144,10 @@ static swig_cast_info *swig_cast_initial[] = {
   _swigc__p_llama_model_params,
   _swigc__p_llama_model_quantize_params,
   _swigc__p_llama_timings,
+  _swigc__p_llama_token_array,
   _swigc__p_llama_token_data,
   _swigc__p_llama_token_data_array,
+  _swigc__p_llama_token_data_carray,
   _swigc__p_p_int32_t,
   _swigc__p_p_llama_grammar_element,
   _swigc__p_size_t,
@@ -12067,6 +12401,22 @@ SWIG_init(void)
   SWIG_InitializeModule(0);
   SWIG_PropagateClientData();
   
+  SWIG_TypeClientData(SWIGTYPE_p_llama_token_array, (void *) &_swig_guile_clientdatallama_token_array);
+  scm_c_define_gsubr("new-llama-token-array", 1, 0, 0, (swig_guile_proc) _wrap_new_llama_token_array);
+  ((swig_guile_clientdata *)(SWIGTYPE_p_llama_token_array->clientdata))->destroy = (guile_destructor) _wrap_delete_llama_token_array;
+  scm_c_define_gsubr("delete-llama-token-array", 1, 0, 0, (swig_guile_proc) _wrap_delete_llama_token_array);
+  scm_c_define_gsubr("llama-token-array-getitem", 2, 0, 0, (swig_guile_proc) _wrap_llama_token_array_getitem);
+  scm_c_define_gsubr("llama-token-array-setitem", 3, 0, 0, (swig_guile_proc) _wrap_llama_token_array_setitem);
+  scm_c_define_gsubr("llama-token-array-cast", 1, 0, 0, (swig_guile_proc) _wrap_llama_token_array_cast);
+  scm_c_define_gsubr("llama-token-array-frompointer", 1, 0, 0, (swig_guile_proc) _wrap_llama_token_array_frompointer);
+  SWIG_TypeClientData(SWIGTYPE_p_llama_token_data_carray, (void *) &_swig_guile_clientdatallama_token_data_carray);
+  scm_c_define_gsubr("new-llama-token-data-carray", 1, 0, 0, (swig_guile_proc) _wrap_new_llama_token_data_carray);
+  ((swig_guile_clientdata *)(SWIGTYPE_p_llama_token_data_carray->clientdata))->destroy = (guile_destructor) _wrap_delete_llama_token_data_carray;
+  scm_c_define_gsubr("delete-llama-token-data-carray", 1, 0, 0, (swig_guile_proc) _wrap_delete_llama_token_data_carray);
+  scm_c_define_gsubr("llama-token-data-carray-getitem", 2, 0, 0, (swig_guile_proc) _wrap_llama_token_data_carray_getitem);
+  scm_c_define_gsubr("llama-token-data-carray-setitem", 3, 0, 0, (swig_guile_proc) _wrap_llama_token_data_carray_setitem);
+  scm_c_define_gsubr("llama-token-data-carray-cast", 1, 0, 0, (swig_guile_proc) _wrap_llama_token_data_carray_cast);
+  scm_c_define_gsubr("llama-token-data-carray-frompointer", 1, 0, 0, (swig_guile_proc) _wrap_llama_token_data_carray_frompointer);
   scm_c_define_gsubr("LLAMA-VOCAB-TYPE-NONE", 0, 0, 0, (swig_guile_proc) _wrap_LLAMA_VOCAB_TYPE_NONE);
   scm_c_define_gsubr("LLAMA-VOCAB-TYPE-SPM", 0, 0, 0, (swig_guile_proc) _wrap_LLAMA_VOCAB_TYPE_SPM);
   scm_c_define_gsubr("LLAMA-VOCAB-TYPE-BPE", 0, 0, 0, (swig_guile_proc) _wrap_LLAMA_VOCAB_TYPE_BPE);
@@ -12533,7 +12883,6 @@ SWIG_init(void)
   scm_c_define_gsubr("llama-print-system-info", 0, 0, 0, (swig_guile_proc) _wrap_llama_print_system_info);
   scm_c_define_gsubr("llama-log-set", 2, 0, 0, (swig_guile_proc) _wrap_llama_log_set);
   scm_c_define_gsubr("llama-dump-timing-info-yaml", 2, 0, 0, (swig_guile_proc) _wrap_llama_dump_timing_info_yaml);
-  scm_c_define_gsubr("llama-token-array-create", 1, 0, 0, (swig_guile_proc) _wrap_llama_token_array_create);
 }
 
 #ifdef __cplusplus
@@ -12544,7 +12893,7 @@ SWIG_init(void)
 static void SWIG_init_helper(void *data)
 {
 SWIG_init();
-scm_c_export("LLAMA-VOCAB-TYPE-NONE", "LLAMA-VOCAB-TYPE-SPM", "LLAMA-VOCAB-TYPE-BPE", "LLAMA-VOCAB-TYPE-WPM", "LLAMA-VOCAB-PRE-TYPE-DEFAULT", "LLAMA-VOCAB-PRE-TYPE-LLAMA3", "LLAMA-VOCAB-PRE-TYPE-DEEPSEEK-LLM", "LLAMA-VOCAB-PRE-TYPE-DEEPSEEK-CODER", "LLAMA-VOCAB-PRE-TYPE-FALCON", "LLAMA-VOCAB-PRE-TYPE-MPT", "LLAMA-VOCAB-PRE-TYPE-STARCODER", "LLAMA-VOCAB-PRE-TYPE-GPT2", "LLAMA-VOCAB-PRE-TYPE-REFACT", "LLAMA-VOCAB-PRE-TYPE-COMMAND-R", "LLAMA-VOCAB-PRE-TYPE-QWEN2", "LLAMA-VOCAB-PRE-TYPE-OLMO", "LLAMA-VOCAB-PRE-TYPE-DBRX", "LLAMA-ROPE-TYPE-NONE", "LLAMA-ROPE-TYPE-NORM", "LLAMA-ROPE-TYPE-NEOX", "LLAMA-ROPE-TYPE-GLM", "LLAMA-TOKEN-TYPE-UNDEFINED", "LLAMA-TOKEN-TYPE-NORMAL", "LLAMA-TOKEN-TYPE-UNKNOWN", "LLAMA-TOKEN-TYPE-CONTROL", "LLAMA-TOKEN-TYPE-USER-DEFINED", "LLAMA-TOKEN-TYPE-UNUSED", "LLAMA-TOKEN-TYPE-BYTE", "LLAMA-FTYPE-ALL-F32", "LLAMA-FTYPE-MOSTLY-F16", "LLAMA-FTYPE-MOSTLY-Q4-0", "LLAMA-FTYPE-MOSTLY-Q4-1", "LLAMA-FTYPE-MOSTLY-Q4-1-SOME-F16", "LLAMA-FTYPE-MOSTLY-Q8-0", "LLAMA-FTYPE-MOSTLY-Q5-0", "LLAMA-FTYPE-MOSTLY-Q5-1", "LLAMA-FTYPE-MOSTLY-Q2-K", "LLAMA-FTYPE-MOSTLY-Q3-K-S", "LLAMA-FTYPE-MOSTLY-Q3-K-M", "LLAMA-FTYPE-MOSTLY-Q3-K-L", "LLAMA-FTYPE-MOSTLY-Q4-K-S", "LLAMA-FTYPE-MOSTLY-Q4-K-M", "LLAMA-FTYPE-MOSTLY-Q5-K-S", "LLAMA-FTYPE-MOSTLY-Q5-K-M", "LLAMA-FTYPE-MOSTLY-Q6-K", "LLAMA-FTYPE-MOSTLY-IQ2-XXS", "LLAMA-FTYPE-MOSTLY-IQ2-XS", "LLAMA-FTYPE-MOSTLY-Q2-K-S", "LLAMA-FTYPE-MOSTLY-IQ3-XS", "LLAMA-FTYPE-MOSTLY-IQ3-XXS", "LLAMA-FTYPE-MOSTLY-IQ1-S", "LLAMA-FTYPE-MOSTLY-IQ4-NL", "LLAMA-FTYPE-MOSTLY-IQ3-S", "LLAMA-FTYPE-MOSTLY-IQ3-M", "LLAMA-FTYPE-MOSTLY-IQ2-S", "LLAMA-FTYPE-MOSTLY-IQ2-M", "LLAMA-FTYPE-MOSTLY-IQ4-XS", "LLAMA-FTYPE-MOSTLY-IQ1-M", "LLAMA-FTYPE-MOSTLY-BF16", "LLAMA-FTYPE-GUESSED", "LLAMA-ROPE-SCALING-TYPE-UNSPECIFIED", "LLAMA-ROPE-SCALING-TYPE-NONE", "LLAMA-ROPE-SCALING-TYPE-LINEAR", "LLAMA-ROPE-SCALING-TYPE-YARN", "LLAMA-ROPE-SCALING-TYPE-MAX-VALUE", "LLAMA-POOLING-TYPE-UNSPECIFIED", "LLAMA-POOLING-TYPE-NONE", "LLAMA-POOLING-TYPE-MEAN", "LLAMA-POOLING-TYPE-CLS", "LLAMA-SPLIT-MODE-NONE", "LLAMA-SPLIT-MODE-LAYER", "LLAMA-SPLIT-MODE-ROW", "llama-token-data-id-set", "llama-token-data-id-get", "llama-token-data-logit-set", "llama-token-data-logit-get", "llama-token-data-p-set", "llama-token-data-p-get", "new-llama-token-data", "delete-llama-token-data", "llama-token-data-array-data-set", "llama-token-data-array-data-get", "llama-token-data-array-size-set", "llama-token-data-array-size-get", "llama-token-data-array-sorted-set", "llama-token-data-array-sorted-get", "new-llama-token-data-array", "delete-llama-token-data-array", "llama-batch-n-tokens-set", "llama-batch-n-tokens-get", "llama-batch-token-set", "llama-batch-token-get", "llama-batch-embd-set", "llama-batch-embd-get", "llama-batch-pos-set", "llama-batch-pos-get", "llama-batch-n-seq-id-set", "llama-batch-n-seq-id-get", "llama-batch-seq-id-set", "llama-batch-seq-id-get", "llama-batch-logits-set", "llama-batch-logits-get", "llama-batch-all-pos-0-set", "llama-batch-all-pos-0-get", "llama-batch-all-pos-1-set", "llama-batch-all-pos-1-get", "llama-batch-all-seq-id-set", "llama-batch-all-seq-id-get", "new-llama-batch", "delete-llama-batch", "LLAMA-KV-OVERRIDE-TYPE-INT", "LLAMA-KV-OVERRIDE-TYPE-FLOAT", "LLAMA-KV-OVERRIDE-TYPE-BOOL", "LLAMA-KV-OVERRIDE-TYPE-STR", "llama-model-kv-override-tag-set", "llama-model-kv-override-tag-get", "llama-model-kv-override-key-set", "llama-model-kv-override-key-get", "llama-model-kv-override-val-i64-set", "llama-model-kv-override-val-i64-get", "llama-model-kv-override-val-f64-set", "llama-model-kv-override-val-f64-get", "llama-model-kv-override-val-bool-set", "llama-model-kv-override-val-bool-get", "llama-model-kv-override-val-str-set", "llama-model-kv-override-val-str-get", "new-llama-model-kv-override", "delete-llama-model-kv-override", "llama-model-params-n-gpu-layers-set", "llama-model-params-n-gpu-layers-get", "llama-model-params-split-mode-set", "llama-model-params-split-mode-get", "llama-model-params-main-gpu-set", "llama-model-params-main-gpu-get", "llama-model-params-tensor-split-set", "llama-model-params-tensor-split-get", "llama-model-params-progress-callback-set", "llama-model-params-progress-callback-get", "llama-model-params-progress-callback-user-data-set", "llama-model-params-progress-callback-user-data-get", "llama-model-params-kv-overrides-set", "llama-model-params-kv-overrides-get", "llama-model-params-vocab-only-set", "llama-model-params-vocab-only-get", "llama-model-params-use-mmap-set", "llama-model-params-use-mmap-get", "llama-model-params-use-mlock-set", "llama-model-params-use-mlock-get", "llama-model-params-check-tensors-set", "llama-model-params-check-tensors-get", "new-llama-model-params", "delete-llama-model-params", "llama-context-params-seed-set", "llama-context-params-seed-get", "llama-context-params-n-ctx-set", "llama-context-params-n-ctx-get", "llama-context-params-n-batch-set", "llama-context-params-n-batch-get", "llama-context-params-n-ubatch-set", "llama-context-params-n-ubatch-get", "llama-context-params-n-seq-max-set", "llama-context-params-n-seq-max-get", "llama-context-params-n-threads-set", "llama-context-params-n-threads-get", "llama-context-params-n-threads-batch-set", "llama-context-params-n-threads-batch-get", "llama-context-params-rope-scaling-type-set", "llama-context-params-rope-scaling-type-get", "llama-context-params-pooling-type-set", "llama-context-params-pooling-type-get", "llama-context-params-rope-freq-base-set", "llama-context-params-rope-freq-base-get", "llama-context-params-rope-freq-scale-set", "llama-context-params-rope-freq-scale-get", "llama-context-params-yarn-ext-factor-set", "llama-context-params-yarn-ext-factor-get", "llama-context-params-yarn-attn-factor-set", "llama-context-params-yarn-attn-factor-get", "llama-context-params-yarn-beta-fast-set", "llama-context-params-yarn-beta-fast-get", "llama-context-params-yarn-beta-slow-set", "llama-context-params-yarn-beta-slow-get", "llama-context-params-yarn-orig-ctx-set", "llama-context-params-yarn-orig-ctx-get", "llama-context-params-defrag-thold-set", "llama-context-params-defrag-thold-get", "llama-context-params-cb-eval-set", "llama-context-params-cb-eval-get", "llama-context-params-cb-eval-user-data-set", "llama-context-params-cb-eval-user-data-get", "llama-context-params-type-k-set", "llama-context-params-type-k-get", "llama-context-params-type-v-set", "llama-context-params-type-v-get", "llama-context-params-logits-all-set", "llama-context-params-logits-all-get", "llama-context-params-embeddings-set", "llama-context-params-embeddings-get", "llama-context-params-offload-kqv-set", "llama-context-params-offload-kqv-get", "llama-context-params-flash-attn-set", "llama-context-params-flash-attn-get", "llama-context-params-abort-callback-set", "llama-context-params-abort-callback-get", "llama-context-params-abort-callback-data-set", "llama-context-params-abort-callback-data-get", "new-llama-context-params", "delete-llama-context-params", "llama-model-quantize-params-nthread-set", "llama-model-quantize-params-nthread-get", "llama-model-quantize-params-ftype-set", "llama-model-quantize-params-ftype-get", "llama-model-quantize-params-output-tensor-type-set", "llama-model-quantize-params-output-tensor-type-get", "llama-model-quantize-params-token-embedding-type-set", "llama-model-quantize-params-token-embedding-type-get", "llama-model-quantize-params-allow-requantize-set", "llama-model-quantize-params-allow-requantize-get", "llama-model-quantize-params-quantize-output-tensor-set", "llama-model-quantize-params-quantize-output-tensor-get", "llama-model-quantize-params-only-copy-set", "llama-model-quantize-params-only-copy-get", "llama-model-quantize-params-pure-set", "llama-model-quantize-params-pure-get", "llama-model-quantize-params-keep-split-set", "llama-model-quantize-params-keep-split-get", "llama-model-quantize-params-imatrix-set", "llama-model-quantize-params-imatrix-get", "llama-model-quantize-params-kv-overrides-set", "llama-model-quantize-params-kv-overrides-get", "new-llama-model-quantize-params", "delete-llama-model-quantize-params", "LLAMA-GRETYPE-END", "LLAMA-GRETYPE-ALT", "LLAMA-GRETYPE-RULE-REF", "LLAMA-GRETYPE-CHAR", "LLAMA-GRETYPE-CHAR-NOT", "LLAMA-GRETYPE-CHAR-RNG-UPPER", "LLAMA-GRETYPE-CHAR-ALT", "llama-grammar-element-type-set", "llama-grammar-element-type-get", "llama-grammar-element-value-set", "llama-grammar-element-value-get", "new-llama-grammar-element", "delete-llama-grammar-element", "llama-timings-t-start-ms-set", "llama-timings-t-start-ms-get", "llama-timings-t-end-ms-set", "llama-timings-t-end-ms-get", "llama-timings-t-load-ms-set", "llama-timings-t-load-ms-get", "llama-timings-t-sample-ms-set", "llama-timings-t-sample-ms-get", "llama-timings-t-p-eval-ms-set", "llama-timings-t-p-eval-ms-get", "llama-timings-t-eval-ms-set", "llama-timings-t-eval-ms-get", "llama-timings-n-sample-set", "llama-timings-n-sample-get", "llama-timings-n-p-eval-set", "llama-timings-n-p-eval-get", "llama-timings-n-eval-set", "llama-timings-n-eval-get", "new-llama-timings", "delete-llama-timings", "llama-chat-message-role-set", "llama-chat-message-role-get", "llama-chat-message-content-set", "llama-chat-message-content-get", "new-llama-chat-message", "delete-llama-chat-message", "llama-model-default-params", "llama-context-default-params", "llama-model-quantize-default-params", "llama-backend-init", "llama-numa-init", "llama-backend-free", "llama-load-model-from-file", "llama-free-model", "llama-new-context-with-model", "llama-free", "llama-time-us", "llama-max-devices", "llama-supports-mmap", "llama-supports-mlock", "llama-supports-gpu-offload", "llama-get-model", "llama-n-ctx", "llama-n-batch", "llama-n-ubatch", "llama-n-seq-max", "llama-n-vocab", "llama-n-ctx-train", "llama-n-embd", "llama-n-layer", "llama-rope-freq-scale-train", "llama-model-meta-val-str", "llama-model-meta-count", "llama-model-meta-key-by-index", "llama-model-meta-val-str-by-index", "llama-model-desc", "llama-model-size", "llama-model-n-params", "llama-get-model-tensor", "llama-model-quantize", "llama-model-apply-lora-from-file", "llama-control-vector-apply", "llama-kv-cache-view-cell-pos-set", "llama-kv-cache-view-cell-pos-get", "new-llama-kv-cache-view-cell", "delete-llama-kv-cache-view-cell", "llama-kv-cache-view-n-cells-set", "llama-kv-cache-view-n-cells-get", "llama-kv-cache-view-n-seq-max-set", "llama-kv-cache-view-n-seq-max-get", "llama-kv-cache-view-token-count-set", "llama-kv-cache-view-token-count-get", "llama-kv-cache-view-used-cells-set", "llama-kv-cache-view-used-cells-get", "llama-kv-cache-view-max-contiguous-set", "llama-kv-cache-view-max-contiguous-get", "llama-kv-cache-view-max-contiguous-idx-set", "llama-kv-cache-view-max-contiguous-idx-get", "llama-kv-cache-view-cells-set", "llama-kv-cache-view-cells-get", "llama-kv-cache-view-cells-sequences-set", "llama-kv-cache-view-cells-sequences-get", "new-llama-kv-cache-view", "delete-llama-kv-cache-view", "llama-kv-cache-view-init", "llama-kv-cache-view-free", "llama-kv-cache-view-update", "llama-get-kv-cache-token-count", "llama-get-kv-cache-used-cells", "llama-kv-cache-clear", "llama-kv-cache-seq-rm", "llama-kv-cache-seq-cp", "llama-kv-cache-seq-keep", "llama-kv-cache-seq-add", "llama-kv-cache-seq-div", "llama-kv-cache-seq-pos-max", "llama-kv-cache-defrag", "llama-kv-cache-update", "llama-state-get-size", "llama-get-state-size", "llama-state-get-data", "llama-copy-state-data", "llama-state-set-data", "llama-set-state-data", "llama-state-load-file", "llama-load-session-file", "llama-state-save-file", "llama-save-session-file", "llama-state-seq-get-size", "llama-state-seq-get-data", "llama-state-seq-set-data", "llama-state-seq-save-file", "llama-state-seq-load-file", "llama-batch-get-one", "llama-batch-init", "llama-batch-free", "llama-decode", "llama-set-n-threads", "llama-set-causal-attn", "llama-set-abort-callback", "llama-synchronize", "llama-get-logits", "llama-get-logits-ith", "llama-get-embeddings", "llama-get-embeddings-ith", "llama-get-embeddings-seq", "llama-token-get-text", "llama-token-get-score", "llama-token-get-type", "llama-token-is-eog", "llama-token-bos", "llama-token-eos", "llama-token-cls", "llama-token-sep", "llama-token-nl", "llama-add-bos-token", "llama-add-eos-token", "llama-token-prefix", "llama-token-middle", "llama-token-suffix", "llama-token-eot", "llama-tokenize", "llama-token-to-piece", "llama-chat-apply-template", "llama-grammar-init", "llama-grammar-free", "llama-grammar-copy", "llama-set-rng-seed", "llama-sample-repetition-penalties", "llama-sample-apply-guidance", "llama-sample-softmax", "llama-sample-top-k", "llama-sample-top-p", "llama-sample-min-p", "llama-sample-tail-free", "llama-sample-typical", "llama-sample-entropy", "llama-sample-temp", "llama-sample-grammar", "llama-sample-token-mirostat", "llama-sample-token-mirostat-v2", "llama-sample-token-greedy", "llama-sample-token", "llama-grammar-accept-token", "llama-beam-view-tokens-set", "llama-beam-view-tokens-get", "llama-beam-view-n-tokens-set", "llama-beam-view-n-tokens-get", "llama-beam-view-p-set", "llama-beam-view-p-get", "llama-beam-view-eob-set", "llama-beam-view-eob-get", "new-llama-beam-view", "delete-llama-beam-view", "llama-beams-state-beam-views-set", "llama-beams-state-beam-views-get", "llama-beams-state-n-beams-set", "llama-beams-state-n-beams-get", "llama-beams-state-common-prefix-length-set", "llama-beams-state-common-prefix-length-get", "llama-beams-state-last-call-set", "llama-beams-state-last-call-get", "new-llama-beams-state", "delete-llama-beams-state", "llama-beam-search", "llama-split-path", "llama-split-prefix", "llama-get-timings", "llama-print-timings", "llama-reset-timings", "llama-print-system-info", "llama-log-set", "llama-dump-timing-info-yaml", "llama-token-array-create", NULL);
+scm_c_export("new-llama-token-array", "delete-llama-token-array", "llama-token-array-getitem", "llama-token-array-setitem", "llama-token-array-cast", "llama-token-array-frompointer", "new-llama-token-data-carray", "delete-llama-token-data-carray", "llama-token-data-carray-getitem", "llama-token-data-carray-setitem", "llama-token-data-carray-cast", "llama-token-data-carray-frompointer", "LLAMA-VOCAB-TYPE-NONE", "LLAMA-VOCAB-TYPE-SPM", "LLAMA-VOCAB-TYPE-BPE", "LLAMA-VOCAB-TYPE-WPM", "LLAMA-VOCAB-PRE-TYPE-DEFAULT", "LLAMA-VOCAB-PRE-TYPE-LLAMA3", "LLAMA-VOCAB-PRE-TYPE-DEEPSEEK-LLM", "LLAMA-VOCAB-PRE-TYPE-DEEPSEEK-CODER", "LLAMA-VOCAB-PRE-TYPE-FALCON", "LLAMA-VOCAB-PRE-TYPE-MPT", "LLAMA-VOCAB-PRE-TYPE-STARCODER", "LLAMA-VOCAB-PRE-TYPE-GPT2", "LLAMA-VOCAB-PRE-TYPE-REFACT", "LLAMA-VOCAB-PRE-TYPE-COMMAND-R", "LLAMA-VOCAB-PRE-TYPE-QWEN2", "LLAMA-VOCAB-PRE-TYPE-OLMO", "LLAMA-VOCAB-PRE-TYPE-DBRX", "LLAMA-ROPE-TYPE-NONE", "LLAMA-ROPE-TYPE-NORM", "LLAMA-ROPE-TYPE-NEOX", "LLAMA-ROPE-TYPE-GLM", "LLAMA-TOKEN-TYPE-UNDEFINED", "LLAMA-TOKEN-TYPE-NORMAL", "LLAMA-TOKEN-TYPE-UNKNOWN", "LLAMA-TOKEN-TYPE-CONTROL", "LLAMA-TOKEN-TYPE-USER-DEFINED", "LLAMA-TOKEN-TYPE-UNUSED", "LLAMA-TOKEN-TYPE-BYTE", "LLAMA-FTYPE-ALL-F32", "LLAMA-FTYPE-MOSTLY-F16", "LLAMA-FTYPE-MOSTLY-Q4-0", "LLAMA-FTYPE-MOSTLY-Q4-1", "LLAMA-FTYPE-MOSTLY-Q4-1-SOME-F16", "LLAMA-FTYPE-MOSTLY-Q8-0", "LLAMA-FTYPE-MOSTLY-Q5-0", "LLAMA-FTYPE-MOSTLY-Q5-1", "LLAMA-FTYPE-MOSTLY-Q2-K", "LLAMA-FTYPE-MOSTLY-Q3-K-S", "LLAMA-FTYPE-MOSTLY-Q3-K-M", "LLAMA-FTYPE-MOSTLY-Q3-K-L", "LLAMA-FTYPE-MOSTLY-Q4-K-S", "LLAMA-FTYPE-MOSTLY-Q4-K-M", "LLAMA-FTYPE-MOSTLY-Q5-K-S", "LLAMA-FTYPE-MOSTLY-Q5-K-M", "LLAMA-FTYPE-MOSTLY-Q6-K", "LLAMA-FTYPE-MOSTLY-IQ2-XXS", "LLAMA-FTYPE-MOSTLY-IQ2-XS", "LLAMA-FTYPE-MOSTLY-Q2-K-S", "LLAMA-FTYPE-MOSTLY-IQ3-XS", "LLAMA-FTYPE-MOSTLY-IQ3-XXS", "LLAMA-FTYPE-MOSTLY-IQ1-S", "LLAMA-FTYPE-MOSTLY-IQ4-NL", "LLAMA-FTYPE-MOSTLY-IQ3-S", "LLAMA-FTYPE-MOSTLY-IQ3-M", "LLAMA-FTYPE-MOSTLY-IQ2-S", "LLAMA-FTYPE-MOSTLY-IQ2-M", "LLAMA-FTYPE-MOSTLY-IQ4-XS", "LLAMA-FTYPE-MOSTLY-IQ1-M", "LLAMA-FTYPE-MOSTLY-BF16", "LLAMA-FTYPE-GUESSED", "LLAMA-ROPE-SCALING-TYPE-UNSPECIFIED", "LLAMA-ROPE-SCALING-TYPE-NONE", "LLAMA-ROPE-SCALING-TYPE-LINEAR", "LLAMA-ROPE-SCALING-TYPE-YARN", "LLAMA-ROPE-SCALING-TYPE-MAX-VALUE", "LLAMA-POOLING-TYPE-UNSPECIFIED", "LLAMA-POOLING-TYPE-NONE", "LLAMA-POOLING-TYPE-MEAN", "LLAMA-POOLING-TYPE-CLS", "LLAMA-SPLIT-MODE-NONE", "LLAMA-SPLIT-MODE-LAYER", "LLAMA-SPLIT-MODE-ROW", "llama-token-data-id-set", "llama-token-data-id-get", "llama-token-data-logit-set", "llama-token-data-logit-get", "llama-token-data-p-set", "llama-token-data-p-get", "new-llama-token-data", "delete-llama-token-data", "llama-token-data-array-data-set", "llama-token-data-array-data-get", "llama-token-data-array-size-set", "llama-token-data-array-size-get", "llama-token-data-array-sorted-set", "llama-token-data-array-sorted-get", "new-llama-token-data-array", "delete-llama-token-data-array", "llama-batch-n-tokens-set", "llama-batch-n-tokens-get", "llama-batch-token-set", "llama-batch-token-get", "llama-batch-embd-set", "llama-batch-embd-get", "llama-batch-pos-set", "llama-batch-pos-get", "llama-batch-n-seq-id-set", "llama-batch-n-seq-id-get", "llama-batch-seq-id-set", "llama-batch-seq-id-get", "llama-batch-logits-set", "llama-batch-logits-get", "llama-batch-all-pos-0-set", "llama-batch-all-pos-0-get", "llama-batch-all-pos-1-set", "llama-batch-all-pos-1-get", "llama-batch-all-seq-id-set", "llama-batch-all-seq-id-get", "new-llama-batch", "delete-llama-batch", "LLAMA-KV-OVERRIDE-TYPE-INT", "LLAMA-KV-OVERRIDE-TYPE-FLOAT", "LLAMA-KV-OVERRIDE-TYPE-BOOL", "LLAMA-KV-OVERRIDE-TYPE-STR", "llama-model-kv-override-tag-set", "llama-model-kv-override-tag-get", "llama-model-kv-override-key-set", "llama-model-kv-override-key-get", "llama-model-kv-override-val-i64-set", "llama-model-kv-override-val-i64-get", "llama-model-kv-override-val-f64-set", "llama-model-kv-override-val-f64-get", "llama-model-kv-override-val-bool-set", "llama-model-kv-override-val-bool-get", "llama-model-kv-override-val-str-set", "llama-model-kv-override-val-str-get", "new-llama-model-kv-override", "delete-llama-model-kv-override", "llama-model-params-n-gpu-layers-set", "llama-model-params-n-gpu-layers-get", "llama-model-params-split-mode-set", "llama-model-params-split-mode-get", "llama-model-params-main-gpu-set", "llama-model-params-main-gpu-get", "llama-model-params-tensor-split-set", "llama-model-params-tensor-split-get", "llama-model-params-progress-callback-set", "llama-model-params-progress-callback-get", "llama-model-params-progress-callback-user-data-set", "llama-model-params-progress-callback-user-data-get", "llama-model-params-kv-overrides-set", "llama-model-params-kv-overrides-get", "llama-model-params-vocab-only-set", "llama-model-params-vocab-only-get", "llama-model-params-use-mmap-set", "llama-model-params-use-mmap-get", "llama-model-params-use-mlock-set", "llama-model-params-use-mlock-get", "llama-model-params-check-tensors-set", "llama-model-params-check-tensors-get", "new-llama-model-params", "delete-llama-model-params", "llama-context-params-seed-set", "llama-context-params-seed-get", "llama-context-params-n-ctx-set", "llama-context-params-n-ctx-get", "llama-context-params-n-batch-set", "llama-context-params-n-batch-get", "llama-context-params-n-ubatch-set", "llama-context-params-n-ubatch-get", "llama-context-params-n-seq-max-set", "llama-context-params-n-seq-max-get", "llama-context-params-n-threads-set", "llama-context-params-n-threads-get", "llama-context-params-n-threads-batch-set", "llama-context-params-n-threads-batch-get", "llama-context-params-rope-scaling-type-set", "llama-context-params-rope-scaling-type-get", "llama-context-params-pooling-type-set", "llama-context-params-pooling-type-get", "llama-context-params-rope-freq-base-set", "llama-context-params-rope-freq-base-get", "llama-context-params-rope-freq-scale-set", "llama-context-params-rope-freq-scale-get", "llama-context-params-yarn-ext-factor-set", "llama-context-params-yarn-ext-factor-get", "llama-context-params-yarn-attn-factor-set", "llama-context-params-yarn-attn-factor-get", "llama-context-params-yarn-beta-fast-set", "llama-context-params-yarn-beta-fast-get", "llama-context-params-yarn-beta-slow-set", "llama-context-params-yarn-beta-slow-get", "llama-context-params-yarn-orig-ctx-set", "llama-context-params-yarn-orig-ctx-get", "llama-context-params-defrag-thold-set", "llama-context-params-defrag-thold-get", "llama-context-params-cb-eval-set", "llama-context-params-cb-eval-get", "llama-context-params-cb-eval-user-data-set", "llama-context-params-cb-eval-user-data-get", "llama-context-params-type-k-set", "llama-context-params-type-k-get", "llama-context-params-type-v-set", "llama-context-params-type-v-get", "llama-context-params-logits-all-set", "llama-context-params-logits-all-get", "llama-context-params-embeddings-set", "llama-context-params-embeddings-get", "llama-context-params-offload-kqv-set", "llama-context-params-offload-kqv-get", "llama-context-params-flash-attn-set", "llama-context-params-flash-attn-get", "llama-context-params-abort-callback-set", "llama-context-params-abort-callback-get", "llama-context-params-abort-callback-data-set", "llama-context-params-abort-callback-data-get", "new-llama-context-params", "delete-llama-context-params", "llama-model-quantize-params-nthread-set", "llama-model-quantize-params-nthread-get", "llama-model-quantize-params-ftype-set", "llama-model-quantize-params-ftype-get", "llama-model-quantize-params-output-tensor-type-set", "llama-model-quantize-params-output-tensor-type-get", "llama-model-quantize-params-token-embedding-type-set", "llama-model-quantize-params-token-embedding-type-get", "llama-model-quantize-params-allow-requantize-set", "llama-model-quantize-params-allow-requantize-get", "llama-model-quantize-params-quantize-output-tensor-set", "llama-model-quantize-params-quantize-output-tensor-get", "llama-model-quantize-params-only-copy-set", "llama-model-quantize-params-only-copy-get", "llama-model-quantize-params-pure-set", "llama-model-quantize-params-pure-get", "llama-model-quantize-params-keep-split-set", "llama-model-quantize-params-keep-split-get", "llama-model-quantize-params-imatrix-set", "llama-model-quantize-params-imatrix-get", "llama-model-quantize-params-kv-overrides-set", "llama-model-quantize-params-kv-overrides-get", "new-llama-model-quantize-params", "delete-llama-model-quantize-params", "LLAMA-GRETYPE-END", "LLAMA-GRETYPE-ALT", "LLAMA-GRETYPE-RULE-REF", "LLAMA-GRETYPE-CHAR", "LLAMA-GRETYPE-CHAR-NOT", "LLAMA-GRETYPE-CHAR-RNG-UPPER", "LLAMA-GRETYPE-CHAR-ALT", "llama-grammar-element-type-set", "llama-grammar-element-type-get", "llama-grammar-element-value-set", "llama-grammar-element-value-get", "new-llama-grammar-element", "delete-llama-grammar-element", "llama-timings-t-start-ms-set", "llama-timings-t-start-ms-get", "llama-timings-t-end-ms-set", "llama-timings-t-end-ms-get", "llama-timings-t-load-ms-set", "llama-timings-t-load-ms-get", "llama-timings-t-sample-ms-set", "llama-timings-t-sample-ms-get", "llama-timings-t-p-eval-ms-set", "llama-timings-t-p-eval-ms-get", "llama-timings-t-eval-ms-set", "llama-timings-t-eval-ms-get", "llama-timings-n-sample-set", "llama-timings-n-sample-get", "llama-timings-n-p-eval-set", "llama-timings-n-p-eval-get", "llama-timings-n-eval-set", "llama-timings-n-eval-get", "new-llama-timings", "delete-llama-timings", "llama-chat-message-role-set", "llama-chat-message-role-get", "llama-chat-message-content-set", "llama-chat-message-content-get", "new-llama-chat-message", "delete-llama-chat-message", "llama-model-default-params", "llama-context-default-params", "llama-model-quantize-default-params", "llama-backend-init", "llama-numa-init", "llama-backend-free", "llama-load-model-from-file", "llama-free-model", "llama-new-context-with-model", "llama-free", "llama-time-us", "llama-max-devices", "llama-supports-mmap", "llama-supports-mlock", "llama-supports-gpu-offload", "llama-get-model", "llama-n-ctx", "llama-n-batch", "llama-n-ubatch", "llama-n-seq-max", "llama-n-vocab", "llama-n-ctx-train", "llama-n-embd", "llama-n-layer", "llama-rope-freq-scale-train", "llama-model-meta-val-str", "llama-model-meta-count", "llama-model-meta-key-by-index", "llama-model-meta-val-str-by-index", "llama-model-desc", "llama-model-size", "llama-model-n-params", "llama-get-model-tensor", "llama-model-quantize", "llama-model-apply-lora-from-file", "llama-control-vector-apply", "llama-kv-cache-view-cell-pos-set", "llama-kv-cache-view-cell-pos-get", "new-llama-kv-cache-view-cell", "delete-llama-kv-cache-view-cell", "llama-kv-cache-view-n-cells-set", "llama-kv-cache-view-n-cells-get", "llama-kv-cache-view-n-seq-max-set", "llama-kv-cache-view-n-seq-max-get", "llama-kv-cache-view-token-count-set", "llama-kv-cache-view-token-count-get", "llama-kv-cache-view-used-cells-set", "llama-kv-cache-view-used-cells-get", "llama-kv-cache-view-max-contiguous-set", "llama-kv-cache-view-max-contiguous-get", "llama-kv-cache-view-max-contiguous-idx-set", "llama-kv-cache-view-max-contiguous-idx-get", "llama-kv-cache-view-cells-set", "llama-kv-cache-view-cells-get", "llama-kv-cache-view-cells-sequences-set", "llama-kv-cache-view-cells-sequences-get", "new-llama-kv-cache-view", "delete-llama-kv-cache-view", "llama-kv-cache-view-init", "llama-kv-cache-view-free", "llama-kv-cache-view-update", "llama-get-kv-cache-token-count", "llama-get-kv-cache-used-cells", "llama-kv-cache-clear", "llama-kv-cache-seq-rm", "llama-kv-cache-seq-cp", "llama-kv-cache-seq-keep", "llama-kv-cache-seq-add", "llama-kv-cache-seq-div", "llama-kv-cache-seq-pos-max", "llama-kv-cache-defrag", "llama-kv-cache-update", "llama-state-get-size", "llama-get-state-size", "llama-state-get-data", "llama-copy-state-data", "llama-state-set-data", "llama-set-state-data", "llama-state-load-file", "llama-load-session-file", "llama-state-save-file", "llama-save-session-file", "llama-state-seq-get-size", "llama-state-seq-get-data", "llama-state-seq-set-data", "llama-state-seq-save-file", "llama-state-seq-load-file", "llama-batch-get-one", "llama-batch-init", "llama-batch-free", "llama-decode", "llama-set-n-threads", "llama-set-causal-attn", "llama-set-abort-callback", "llama-synchronize", "llama-get-logits", "llama-get-logits-ith", "llama-get-embeddings", "llama-get-embeddings-ith", "llama-get-embeddings-seq", "llama-token-get-text", "llama-token-get-score", "llama-token-get-type", "llama-token-is-eog", "llama-token-bos", "llama-token-eos", "llama-token-cls", "llama-token-sep", "llama-token-nl", "llama-add-bos-token", "llama-add-eos-token", "llama-token-prefix", "llama-token-middle", "llama-token-suffix", "llama-token-eot", "llama-tokenize", "llama-token-to-piece", "llama-chat-apply-template", "llama-grammar-init", "llama-grammar-free", "llama-grammar-copy", "llama-set-rng-seed", "llama-sample-repetition-penalties", "llama-sample-apply-guidance", "llama-sample-softmax", "llama-sample-top-k", "llama-sample-top-p", "llama-sample-min-p", "llama-sample-tail-free", "llama-sample-typical", "llama-sample-entropy", "llama-sample-temp", "llama-sample-grammar", "llama-sample-token-mirostat", "llama-sample-token-mirostat-v2", "llama-sample-token-greedy", "llama-sample-token", "llama-grammar-accept-token", "llama-beam-view-tokens-set", "llama-beam-view-tokens-get", "llama-beam-view-n-tokens-set", "llama-beam-view-n-tokens-get", "llama-beam-view-p-set", "llama-beam-view-p-get", "llama-beam-view-eob-set", "llama-beam-view-eob-get", "new-llama-beam-view", "delete-llama-beam-view", "llama-beams-state-beam-views-set", "llama-beams-state-beam-views-get", "llama-beams-state-n-beams-set", "llama-beams-state-n-beams-get", "llama-beams-state-common-prefix-length-set", "llama-beams-state-common-prefix-length-get", "llama-beams-state-last-call-set", "llama-beams-state-last-call-get", "new-llama-beams-state", "delete-llama-beams-state", "llama-beam-search", "llama-split-path", "llama-split-prefix", "llama-get-timings", "llama-print-timings", "llama-reset-timings", "llama-print-system-info", "llama-log-set", "llama-dump-timing-info-yaml", NULL);
 }
 
 SCM

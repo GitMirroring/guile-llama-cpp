@@ -14,11 +14,9 @@
 }
 %apply (const char * text, size_t text_len) { (const char * text, int32_t text_len) };
 
+%include "carrays.i" // Include SWIG's carrays.i library
+%array_class(llama_token, llama_token_array);  // Make a typemap for arrays of llama_token
+%array_class(llama_token_data, llama_token_data_carray);  // Make a typemap for C style arrays of llama_token
+ // note use "carray" instead of "aray" to avoid name clash with existing struct llama_token_data_array
 
 %include "llama_c_header.h"
-
-%inline %{
-llama_token *llama_token_array_create(size_t n) {
-    return (llama_token*) malloc(sizeof(llama_token) * n);
-}
-%}

@@ -42,9 +42,11 @@ exec guile -e main -s "$0" "$@"
     (set! context-params (llama-context-default-params))
     (set! ctx (llama-new-context-with-model model context-params))
     (set! n-tokens-max (llama-context-params-n-ctx-get context-params))
-    (set! tokens (llama-token-array-create n-tokens-max))
-    (set! n-tokens (llama-tokenize model prompt-text tokens n-tokens-max  #t #t))
+    (set! tokens (new-llama-token-array n-tokens-max))
+    (set! n-tokens (llama-tokenize model prompt-text (llama-token-array-cast tokens) n-tokens-max  #t #t))
     (llama-free ctx)
+    (llama-free-model model)
+    (llama-backend-free)
     n-tokens
   ))
 (define (main args)
