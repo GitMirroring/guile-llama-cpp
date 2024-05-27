@@ -1,8 +1,7 @@
 manual build steps (in this src directory):
 
 swig -guile -Linkage module -I${C_INCLUDE_PATH}  llama.i
-gcc `pkg-config --cflags guile-3.0` -fPIC  -shared  ./llama_wrap.c -lllama -o libguile_llama_cpp.so -lm  -lstdc++
+gcc `pkg-config --cflags guile-3.0` -fPIC   ./llama_wrap.c -lllama -shared  -o libguile_llama_cpp.so -lm  -lstdc++
 
-then run from this src directory with:
-../scripts/guile_llama_cpp.scm
-
+then run an example from this src directory with, for example:
+ ../examples/tokenize.scm  "Q: what is guile? A:" /share/software/llm/gguf/Mistral-7B-Instruct-v0.2-GGUF//mistral-7b-instruct-v0.2.Q4_K_M.gguf
