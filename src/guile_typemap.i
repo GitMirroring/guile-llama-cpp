@@ -43,11 +43,11 @@
     $1 = scm_to_uint16($input);
 }
 
-%typemap(in) char {
+%typemap(in) int8_t {
     $1 = scm_to_int8($input);
 }
 
-%typemap(in) unsigned char {
+%typemap(in) uint8_t {
     $1 = scm_to_uint8($input);
 }
 
@@ -66,11 +66,11 @@
 %typemap(in) bool {
     $1 = scm_to_bool($input);
 }
-
+/*
 %typemap(in) float {
     $1 = scm_to_float($input);
 }
-
+*/
 %typemap(in) double {
     $1 = scm_to_double($input);
 }
@@ -101,11 +101,11 @@
     $result = scm_from_uint16($1);
 }
 
-%typemap(out) char {
+%typemap(out) int8_t {
     $result = scm_from_int8($1);
 }
 
-%typemap(out) unsigned char {
+%typemap(out) uint8_t {
     $result = scm_from_uint8($1);
 }
 
@@ -124,11 +124,11 @@
 %typemap(out) bool {
     $result = scm_from_bool($1);
 }
-
+/*
 %typemap(out) float {
     $result = scm_from_float($1);
 }
-
+*/
 %typemap(out) double {
     $result = scm_from_double($1);
 }
@@ -148,3 +148,9 @@
 %array_class(float, float_array);
 %array_class(double, double_t_array);
 
+%include "std_vector.i"
+// Instantiate templates used by example
+namespace std {
+   %template(IntVector) vector<int>;
+   %template(DoubleVector) vector<double>;
+}

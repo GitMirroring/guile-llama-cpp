@@ -3,7 +3,27 @@
 %module "guile-llama-cpp"
 %{
 #include "llama.h"
-typedef llama_seq_id*  llama_seq_id_ptr;
+#include <vector>
+void llama_batch_add(
+                 struct llama_batch & batch,
+                        llama_token   id,
+                          llama_pos   pos,
+    const std::vector<llama_seq_id> & seq_ids,
+                               bool   logits) {
+    batch.token   [batch.n_tokens] = id;
+    batch.pos     [batch.n_tokens] = pos;
+    batch.n_seq_id[batch.n_tokens] = seq_ids.size();
+    for (size_t i = 0; i < seq_ids.size(); ++i) {
+        batch.seq_id[batch.n_tokens][i] = seq_ids[i];
+    }
+    batch.logits  [batch.n_tokens] = logits;
+
+    batch.n_tokens++;
+}
+
+llama_token_data * llama_token_data_vector_data(std::vector<llama_token_data> &array)  {
+    return array.data();
+}
 %}
 
 %include "guile_typemap.i"
@@ -18,9 +38,17 @@ typedef llama_seq_id*  llama_seq_id_ptr;
 %array_class(llama_token, llama_token_array);  // Make a typemap for arrays of llama_token
 %array_class(llama_token_data, llama_token_data_carray);  // Make a typemap for C style arrays of llama_token
  // note use "carray" instead of "array" to avoid name clash with existing struct llama_token_data_array
-%array_class(llama_pos, llama_pos_array);
-typedef llama_seq_id*  llama_seq_id_ptr;
-%array_class(llama_seq_id_ptr, llama_seq_id_ptr_array);
-%array_class(llama_seq_id, llama_seq_id_array);
 
 %include "llama_c_header.h"
+
+namespace std {
+    %template(llama_seq_id_vector) vector<llama_seq_id>;
+    %template(llama_token_data_vector) vector<llama_token_data>;
+}
+extern void llama_batch_add(
+                 struct llama_batch & batch,
+                        llama_token   id,
+                          llama_pos   pos,
+    const std::vector<llama_seq_id> & seq_ids,
+                               bool   logits);
+extern llama_token_data * llama_token_data_vector_data(std::vector<llama_token_data> &array);
