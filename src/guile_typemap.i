@@ -132,3 +132,19 @@
 %typemap(out) double {
     $result = scm_from_double($1);
 }
+
+// arrays for standard C plain types
+%include "carrays.i" // Include SWIG's carrays.i library
+%array_class(int8_t, int8_array);
+%array_class(uint8_t, uint8_array);
+%array_class(int16_t, int16_array);
+%array_class(uint16_t, uint16_array);
+%array_class(int32_t, int32_array);
+%array_class(uint32_t, uint32_array);
+%array_class(int64_t, int64_array);
+%array_class(uint64_t, uint64_array);
+%array_class(size_t, size_t_array);
+%array_class(bool, bool_array);
+%array_class(float, float_array);
+%array_class(double, double_t_array);
+
