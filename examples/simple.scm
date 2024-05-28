@@ -33,14 +33,14 @@ exec guile -e main -s "$0" "$@"
     (let* ((check #f)
            (results (make-bytevector 8 0))
            (n-tokens (llama-token-to-piece (llama-get-model ctx) token
-                   (bytevector->string results  "UTF-8") (bytevector-length results)
+                   (utf8->string results) (bytevector-length results)
                    special))
            (return-results #f))
         (when (< n-tokens 0)
             (begin
                 (set! n-tokens (- n-tokens))
                 (set! check (llama-token-to-piece (llama-get-model ctx) token
-                   (bytevector->string results  "UTF-8") (bytevector-length results)
+                   (utf8->string results) (bytevector-length results)
                    special))))
         (set! return-results (make-bytevector  n-tokens))
         (bytevector-copy! results 0 return-results 0 n-tokens)
@@ -63,7 +63,7 @@ exec guile -e main -s "$0" "$@"
         (n-len 32)  ; total length of the sequence including the prompt
         (batch #f)
         (r #f)
-        (result #f)
+        (result "")
         (n-cur #f)
         (n-decode #f))
     (llama-backend-init)
@@ -127,6 +127,7 @@ exec guile -e main -s "$0" "$@"
                                 (format #t "~%")  ; end of generation
                                 (begin
                                   (set! result (string-append result (llama-token-to-piece-return-string ctx new-token-id)))
+                                  (format #t "result is now  ~:a  ~%" result)
                                 )))
                         )))
 
