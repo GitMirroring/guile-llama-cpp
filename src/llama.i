@@ -31,7 +31,7 @@ llama_token_data * llama_token_data_vector_data(std::vector<llama_token_data> &a
 %typemap(in) (const char * text, size_t text_len) {
   size_t temp;
   $1 = SWIG_Guile_scm2newstr($input,&temp);
-  $2 = temp;
+  $2 = temp + 1; // for some reason the temp is set to strlen()input) -1, see ./Lib/guile/guile_scm_run.swg
 }
 %apply (const char * text, size_t text_len) { (const char * text, int32_t text_len) };
 
