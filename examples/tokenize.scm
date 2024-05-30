@@ -20,7 +20,6 @@ exec guile -e main -s "$0" "$@"
 ;;;     gclip_select. If not, see http://www.gnu.org/licenses/.
 
 (use-modules (rnrs)            ; for bytevectors
-             (ice-9 iconv)     ; for bytevector to string
              (system foreign)) ; for FFI
 
 ;(add-to-load-path (dirname (current-filename)))
@@ -28,21 +27,7 @@ exec guile -e main -s "$0" "$@"
 (include "init_common.scm")
 (use-modules (guile-llama-cpp))
 
-(define* (llama-token-to-piece-return-string ctx token #:optional (special #t))
-    (let* ((check #f)
-           (results (make-bytevector 8 0))
-           (n-tokens (llama-token-to-piece (llama-get-model ctx) token
-                   results special))
-           (return-results #f))
-        (when (< n-tokens 0)
-            (begin
-                (set! n-tokens (- n-tokens))
-                (set! check (llama-token-to-piece (llama-get-model ctx) token
-                   (bytevector->pointer results) (bytevector-length results)
-                   special))))
-        (set! return-results (make-bytevector  n-tokens))
-        (bytevector-copy! results 0 return-results 0 n-tokens)
-        (utf8->string return-results)))
+(include "utils.scm")
 
 (define (tokenize prompt-text model-path) ;model-path is a gguf file path
   (let ((prompt #f)
