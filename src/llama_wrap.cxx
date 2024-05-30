@@ -13425,7 +13425,7 @@ _wrap_llama_tokenize (SCM s_0, SCM s_1, SCM s_2, SCM s_3, SCM s_4, SCM s_5)
   {
     size_t temp;
     arg2 = SWIG_Guile_scm2newstr(s_1,&temp);
-    arg3 = temp;
+    arg3 = temp + 1; // for some reason the temp is set to strlen()input) -1, see ./Lib/guile/guile_scm_run.swg
   }
   {
     arg4 = (llama_token *)SWIG_MustGetPtr(s_2, SWIGTYPE_p_int32_t, 4, 0);
@@ -13452,7 +13452,7 @@ _wrap_llama_tokenize (SCM s_0, SCM s_1, SCM s_2, SCM s_3, SCM s_4, SCM s_5)
 
 
 static SCM
-_wrap_llama_token_to_piece (SCM s_0, SCM s_1, SCM s_2, SCM s_3, SCM s_4)
+_wrap_llama_token_to_piece (SCM s_0, SCM s_1, SCM s_2, SCM s_3)
 {
 #define FUNC_NAME "llama-token-to-piece"
   llama_model *arg1 = (llama_model *) 0 ;
@@ -13460,7 +13460,6 @@ _wrap_llama_token_to_piece (SCM s_0, SCM s_1, SCM s_2, SCM s_3, SCM s_4)
   char *arg3 = (char *) 0 ;
   int32_t arg4 ;
   bool arg5 ;
-  int must_free3 = 0 ;
   SCM gswig_result;
   SWIGUNUSED int gswig_list_p = 0;
   int32_t result;
@@ -13472,21 +13471,17 @@ _wrap_llama_token_to_piece (SCM s_0, SCM s_1, SCM s_2, SCM s_3, SCM s_4)
     arg2 = scm_to_int32(s_1);
   }
   {
-    arg3 = (char *)SWIG_scm2str(s_2);
-    must_free3 = 1;
+    arg3 = (char*) SCM_BYTEVECTOR_CONTENTS(s_2);
+    arg4 = SCM_BYTEVECTOR_LENGTH(s_2);
   }
   {
-    arg4 = scm_to_int32(s_3);
-  }
-  {
-    arg5 = scm_to_bool(s_4);
+    arg5 = scm_to_bool(s_3);
   }
   result = llama_token_to_piece((llama_model const *)arg1,SWIG_STD_MOVE(arg2),arg3,SWIG_STD_MOVE(arg4),arg5);
   {
     gswig_result = scm_from_int32(result);
   }
   
-  if (must_free3) SWIG_free(arg3);
   
   return gswig_result;
 #undef FUNC_NAME
@@ -13494,7 +13489,7 @@ _wrap_llama_token_to_piece (SCM s_0, SCM s_1, SCM s_2, SCM s_3, SCM s_4)
 
 
 static SCM
-_wrap_llama_chat_apply_template (SCM s_0, SCM s_1, SCM s_2, SCM s_3, SCM s_4, SCM s_5, SCM s_6)
+_wrap_llama_chat_apply_template (SCM s_0, SCM s_1, SCM s_2, SCM s_3, SCM s_4, SCM s_5)
 {
 #define FUNC_NAME "llama-chat-apply-template"
   llama_model *arg1 = (llama_model *) 0 ;
@@ -13505,7 +13500,6 @@ _wrap_llama_chat_apply_template (SCM s_0, SCM s_1, SCM s_2, SCM s_3, SCM s_4, SC
   char *arg6 = (char *) 0 ;
   int32_t arg7 ;
   int must_free2 = 0 ;
-  int must_free6 = 0 ;
   SCM gswig_result;
   SWIGUNUSED int gswig_list_p = 0;
   int32_t result;
@@ -13527,11 +13521,8 @@ _wrap_llama_chat_apply_template (SCM s_0, SCM s_1, SCM s_2, SCM s_3, SCM s_4, SC
     arg5 = scm_to_bool(s_4);
   }
   {
-    arg6 = (char *)SWIG_scm2str(s_5);
-    must_free6 = 1;
-  }
-  {
-    arg7 = scm_to_int32(s_6);
+    arg6 = (char*) SCM_BYTEVECTOR_CONTENTS(s_5);
+    arg7 = SCM_BYTEVECTOR_LENGTH(s_5);
   }
   result = llama_chat_apply_template((llama_model const *)arg1,(char const *)arg2,(llama_chat_message const *)arg3,SWIG_STD_MOVE(arg4),arg5,arg6,SWIG_STD_MOVE(arg7));
   {
@@ -13540,7 +13531,6 @@ _wrap_llama_chat_apply_template (SCM s_0, SCM s_1, SCM s_2, SCM s_3, SCM s_4, SC
   
   if (must_free2) SWIG_free(arg2);
   
-  if (must_free6) SWIG_free(arg6);
   
   return gswig_result;
 #undef FUNC_NAME
@@ -17089,8 +17079,8 @@ SWIG_init(void)
   scm_c_define_gsubr("llama-token-suffix", 1, 0, 0, (swig_guile_proc) _wrap_llama_token_suffix);
   scm_c_define_gsubr("llama-token-eot", 1, 0, 0, (swig_guile_proc) _wrap_llama_token_eot);
   scm_c_define_gsubr("llama-tokenize", 6, 0, 0, (swig_guile_proc) _wrap_llama_tokenize);
-  scm_c_define_gsubr("llama-token-to-piece", 5, 0, 0, (swig_guile_proc) _wrap_llama_token_to_piece);
-  scm_c_define_gsubr("llama-chat-apply-template", 7, 0, 0, (swig_guile_proc) _wrap_llama_chat_apply_template);
+  scm_c_define_gsubr("llama-token-to-piece", 4, 0, 0, (swig_guile_proc) _wrap_llama_token_to_piece);
+  scm_c_define_gsubr("llama-chat-apply-template", 6, 0, 0, (swig_guile_proc) _wrap_llama_chat_apply_template);
   scm_c_define_gsubr("llama-grammar-init", 3, 0, 0, (swig_guile_proc) _wrap_llama_grammar_init);
   scm_c_define_gsubr("llama-grammar-free", 1, 0, 0, (swig_guile_proc) _wrap_llama_grammar_free);
   scm_c_define_gsubr("llama-grammar-copy", 1, 0, 0, (swig_guile_proc) _wrap_llama_grammar_copy);

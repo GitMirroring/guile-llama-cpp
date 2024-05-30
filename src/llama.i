@@ -28,6 +28,11 @@ llama_token_data * llama_token_data_vector_data(std::vector<llama_token_data> &a
 
 %include "guile_typemap.i"
 
+%typemap(in) (char *buf, int32_t length) {
+    $1 = (char*) SCM_BYTEVECTOR_CONTENTS($input);
+    $2 = SCM_BYTEVECTOR_LENGTH($input);
+}
+
 %typemap(in) (const char * text, size_t text_len) {
   size_t temp;
   $1 = SWIG_Guile_scm2newstr($input,&temp);
