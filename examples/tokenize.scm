@@ -42,7 +42,7 @@ exec guile -e main -s "$0" "$@"
                    special))))
         (set! return-results (make-bytevector  n-tokens))
         (bytevector-copy! results 0 return-results 0 n-tokens)
-        (bytevector->string return-results "UTF-8")))
+        (utf8->string return-results)))
 
 (define (tokenize prompt-text model-path) ;model-path is a gguf file path
   (let ((prompt #f)
