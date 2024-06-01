@@ -6,12 +6,12 @@ exec guile -e main -s "$0" "$@"
 ;;;     Copyright 2024 Li-Cheng (Andy) Tai
 ;;;                      atai@atai.org
 ;;;
-;;;     gclip_select is free software: you can redistribute it and/or modify it
+;;;     guile_llama_cpp is free software: you can redistribute it and/or modify it
 ;;;     under the terms of the GNU Lesser  General Public License as published by the Free
 ;;;     Software Foundation, either version 3 of the License, or (at your option)
 ;;;     any later version.
 ;;;
-;;;     gclip_select is distributed in the hope that it will be useful, but WITHOUT
+;;;     guile_llama_cpp is distributed in the hope that it will be useful, but WITHOUT
 ;;;     ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
 ;;;     FITNESS FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for
 ;;;     more details.
@@ -21,8 +21,6 @@ exec guile -e main -s "$0" "$@"
 
 (use-modules (rnrs)            ; for bytevectors
              (system foreign)) ; for FFI
-
-;(add-to-load-path (dirname (current-filename)))
 
 (include "init_common.scm")
 (use-modules (guile-llama-cpp))
@@ -68,8 +66,6 @@ exec guile -e main -s "$0" "$@"
          (model-path (caddr args))
        )
     (format #t "args:  '~:a' ~:a ~%"  prompt-text model-path)
-    (set! t (llama-time-us))
-    (format #t "time  ~:a  ~%"  t)
     (set! t (tokenize prompt-text model-path))
     (format #t "tokenize result: ~:a  ~%"  t)
 

@@ -3,7 +3,7 @@
 #### Copyright 2024 Li-Cheng (Andy) Tai
 #### atai@atai.org.
 
-#### This file is part of gde_appmenu
+#### This file is part of guile_llama_cpp
 
 #### guile_llama_cpp is free software; you can redistribute it and/or modify
 #### it under the terms of the GNU Lesser General Public License as
@@ -17,7 +17,7 @@
 
 #### You should have received a copy of the GNU Lesser General Public
 #### License along with guile_llama_cpp.  If not, see
-#### <https://www.gnu.org/licenses/gpl.html>.
+#### <https://www.gnu.org/licenses/Lgpl.html>.
 ####
 
 abs_top_srcdir="`cd "@abs_top_srcdir@" > /dev/null; pwd`"

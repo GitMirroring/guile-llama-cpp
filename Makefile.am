@@ -2,7 +2,7 @@
 #### Copyright 2024 Li-Cheng (Andy) Tai
 #### atai@atai.org.
 
-#### This file is part of gde_appmenu
+#### This file is part of guile_llama_cpp
 
 #### guile_llama_cpp is free software; you can redistribute it and/or modify
 #### it under the terms of the GNU Lesser General Public License as
@@ -19,10 +19,14 @@
 #### <https://www.gnu.org/licenses/lgpl.html>.
 ####
 
+SUBDIRS = src
 
-NOCOMP_SOURCES = 
+NOCOMP_SOURCES = scripts/init_common.scm \
+    scripts/utils.scm
 
-bin_SCRIPTS = 
+bin_SCRIPTS = scripts/simple.scm \
+    scripts/tokenize.scm
+
 
 # Handle substitution of fully-expanded Autoconf variables.
 do_subst = $(SED)					\

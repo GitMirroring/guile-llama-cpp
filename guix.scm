@@ -77,6 +77,7 @@
   (native-inputs
     (list autoconf
       automake
+      libtool
       pkg-config
       swig-next))
   (inputs (list
