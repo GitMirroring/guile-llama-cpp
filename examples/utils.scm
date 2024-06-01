@@ -36,8 +36,6 @@
                 (set! results (make-bytevector n-tokens))
                 (bytevector-copy! tbv 0 results 0 n-tokens)))
 
-        (format #t "current n_tokens ~:a ~%"  n-tokens) ; atai
-
         (utf8->string results)))
 
 (define (llama-batch-clear batch)

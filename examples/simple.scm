@@ -23,10 +23,6 @@ exec guile -e main -s "$0" "$@"
              (system foreign) ; for FFI
              (system vm trace))
 
-;(add-to-load-path (dirname (current-filename)))
-; debug option
-(debug-set! width 400)
-
 (include "init_common.scm")
 (use-modules (guile-llama-cpp))
 
@@ -65,16 +61,10 @@ exec guile -e main -s "$0" "$@"
     (set! n-tokens-max (llama-context-params-n-ctx-get context-params))
     (set! tokens (new-llama-token-array n-tokens-max))
     (set! n-tokens (llama-tokenize (llama-get-model ctx) prompt-text (llama-token-array-cast tokens) n-tokens-max  #t #f))
-    (format #t "prompt text  '~:a'  prompt length ~:a   n tokens  ~:a ~%"  prompt-text (string-length prompt-text) n-tokens)
-    (do ((i 0 (+ i 1)))
-        ((>= i  n-tokens) #t)
-        (format #t "~:a " (llama-token-array-getitem tokens i))
-        (format #t "~:a ~%" (llama-token-to-piece-return-string ctx (llama-token-array-getitem tokens i))))
 
     (set! n-ctx (llama-n-ctx ctx))
     (set! n-kv-req n-len)
 
-    (format #t "current n_tokens ~:a  n_tokens max ~:a ~%"  n-tokens n-tokens-max) ; atai
     (if (> n-kv-req n-ctx)
         ((format #t "error: n_kv_req > n_ctx, the required KV cache size is not big enough\n"))
         (begin
@@ -86,15 +76,8 @@ exec guile -e main -s "$0" "$@"
                 (llama-batch-add
                     batch (llama-token-array-getitem tokens i) i zero-token-vector #f))
             (let ((logits (int8-array-frompointer (llama-batch-logits-get batch))))
-                (format #t "index to set: ~:a ~%" (- (llama-batch-n-tokens-get batch) 1))
                    (int8-array-setitem logits
                       (- (llama-batch-n-tokens-get batch) 1) 1))  ; int form for #t
-
-            (do ((i 0 (+ i 1)))
-               ((>= i n-tokens) #t)
-               (let ((logits (int8-array-frompointer (llama-batch-logits-get batch))))
-                 (format #t "logit ~:a ~%" (int8-array-getitem logits i))))
-
 
             (set! r (llama-decode ctx batch))
             (if (not (eq? r 0))
@@ -132,7 +115,7 @@ exec guile -e main -s "$0" "$@"
                             (if (or eog (eq? n-cur n-len))
                                 (begin
                                     (format #t "~%")  ; end of generation-
-                                    (set! break #t))  ;need to reak out of loop
+                                    (set! break #t))  ;need to break out of loop
                                 (begin
                                   (let ((gen (llama-token-to-piece-return-string ctx new-token-id)))
                                      (set! result (string-append result gen ))
@@ -165,6 +148,7 @@ exec guile -e main -s "$0" "$@"
        )
     (format #t "args:  '~:a' ~:a ~%"  prompt-text model-path)
     (set! reply (prompt prompt-text model-path))
-    (format #t "llm reply: ~:a  ~%"  reply)
+    (newline)
+    (format #t "LLM reply: ~:a  ~%"  reply)
 
     (exit 0)))
