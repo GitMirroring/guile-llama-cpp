@@ -22,17 +22,23 @@
 
 (define* (llama-token-to-piece-return-string ctx token #:optional (special #t))
     (let* ((check #f)
-           (results (make-bytevector 8 0))
+           (tbv (make-bytevector 8 0))
            (n-tokens (llama-token-to-piece (llama-get-model ctx) token
-                   results special))
-           (return-results #f))
-        (when (< n-tokens 0)
+                   tbv special))
+           (results #f))
+        (if (< n-tokens 0)
             (begin
                 (set! n-tokens (- n-tokens))
+                (set! results (make-bytevector  n-tokens))
                 (set! check (llama-token-to-piece (llama-get-model ctx) token
-                   (bytevector->pointer results) (bytevector-length results)
-                   special))))
-        (set! return-results (make-bytevector  n-tokens))
-        (bytevector-copy! results 0 return-results 0 n-tokens)
-        (utf8->string return-results)))
+                   results special)))  ;TO DO: assert check is n-tokens
+            (begin
+                (set! results (make-bytevector n-tokens))
+                (bytevector-copy! tbv 0 results 0 n-tokens)))
 
+        (format #t "current n_tokens ~:a ~%"  n-tokens) ; atai
+
+        (utf8->string results)))
+
+(define (llama-batch-clear batch)
+    (llama-batch-n-tokens-set batch 0))

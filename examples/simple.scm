@@ -20,7 +20,8 @@ exec guile -e main -s "$0" "$@"
 ;;;     gclip_select. If not, see http://www.gnu.org/licenses/.
 
 (use-modules (rnrs)            ; for bytevectors
-             (system foreign)) ; for FFI
+             (system foreign) ; for FFI
+             (system vm trace))
 
 ;(add-to-load-path (dirname (current-filename)))
 ; debug option
@@ -29,24 +30,7 @@ exec guile -e main -s "$0" "$@"
 (include "init_common.scm")
 (use-modules (guile-llama-cpp))
 
-(define* (llama-token-to-piece-return-string ctx token #:optional (special #t))
-    (let* ((check #f)
-           (results (make-bytevector 8 0))
-           (n-tokens (llama-token-to-piece (llama-get-model ctx) token
-                   (utf8->string results) (bytevector-length results)
-                   special))
-           (return-results #f))
-        (when (< n-tokens 0)
-            (begin
-                (set! n-tokens (- n-tokens))
-                (set! check (llama-token-to-piece (llama-get-model ctx) token
-                   (utf8->string results) (bytevector-length results)
-                   special))))
-        (set! return-results (make-bytevector  n-tokens))
-        (bytevector-copy! results 0 return-results 0 n-tokens)
-        (utf8->string return-results)))
-
-
+(include "utils.scm")
 
 (define (prompt prompt-text model-path) ;model-path is a gguf file path
   (let ((prompt #f)
@@ -55,6 +39,7 @@ exec guile -e main -s "$0" "$@"
         (model #f)
         (ctx #f)
         (n-tokens-max #f)
+        (n-ctx #f)
         (tokens #f)
         (tokens-as-byte-vector #f)
         (zero-token-vector #f)
@@ -65,21 +50,35 @@ exec guile -e main -s "$0" "$@"
         (r #f)
         (result "")
         (n-cur #f)
-        (n-decode #f))
+        (n-decode #f)
+        (break #f))
     (llama-backend-init)
     (set! model-params (llama-model-default-params))
     (set! model (llama-load-model-from-file model-path model-params))
     (set! context-params (llama-context-default-params))
+    (llama-context-params-seed-set context-params 1234)
+    (llama-context-params-n-ctx-set context-params 2048)
+    (llama-context-params-n-threads-set context-params 8)
+    (llama-context-params-n-threads-batch-set context-params 8)
+
     (set! ctx (llama-new-context-with-model model context-params))
     (set! n-tokens-max (llama-context-params-n-ctx-get context-params))
     (set! tokens (new-llama-token-array n-tokens-max))
-    (set! n-tokens (llama-tokenize model prompt-text (llama-token-array-cast tokens) n-tokens-max  #t #t))
+    (set! n-tokens (llama-tokenize (llama-get-model ctx) prompt-text (llama-token-array-cast tokens) n-tokens-max  #t #f))
+    (format #t "prompt text  '~:a'  prompt length ~:a   n tokens  ~:a ~%"  prompt-text (string-length prompt-text) n-tokens)
+    (do ((i 0 (+ i 1)))
+        ((>= i  n-tokens) #t)
+        (format #t "~:a " (llama-token-array-getitem tokens i))
+        (format #t "~:a ~%" (llama-token-to-piece-return-string ctx (llama-token-array-getitem tokens i))))
+
+    (set! n-ctx (llama-n-ctx ctx))
+    (set! n-kv-req n-len)
+
     (format #t "current n_tokens ~:a  n_tokens max ~:a ~%"  n-tokens n-tokens-max) ; atai
-    (if (> n-tokens (- n-tokens-max 4))
-        ((format #t "The prompt size exceeds the context window size and cannot be processed."))
+    (if (> n-kv-req n-ctx)
+        ((format #t "error: n_kv_req > n_ctx, the required KV cache size is not big enough\n"))
         (begin
-            (set! n-kv-req n-len)
-            (set! batch (llama-batch-init n-tokens-max 0 1))
+            (set! batch (llama-batch-init 512 0 1))
             ; note in llama.h, in C: typedef int32_t llama_token;
             (set! zero-token-vector (new-llama-seq-id-vector 1))
             (do ((i 0 (+ i 1)))
@@ -90,6 +89,13 @@ exec guile -e main -s "$0" "$@"
                 (format #t "index to set: ~:a ~%" (- (llama-batch-n-tokens-get batch) 1))
                    (int8-array-setitem logits
                       (- (llama-batch-n-tokens-get batch) 1) 1))  ; int form for #t
+
+            (do ((i 0 (+ i 1)))
+               ((>= i n-tokens) #t)
+               (let ((logits (int8-array-frompointer (llama-batch-logits-get batch))))
+                 (format #t "logit ~:a ~%" (int8-array-getitem logits i))))
+
+
             (set! r (llama-decode ctx batch))
             (if (not (eq? r 0))
                 ((format #t "llama-decode failed"))
@@ -98,8 +104,8 @@ exec guile -e main -s "$0" "$@"
                 (begin
                     (set! n-cur (llama-batch-n-tokens-get batch))
                     (set! n-decode 0)
-
-                    (do () ((> n-cur n-len) #t)
+                    (set! break #f)
+                    (do () ((or break (> n-cur n-len)) #t)
                                  ;  sample the next token
                         (let ((n-vocab (llama-n-vocab model))
                               (logits (llama-get-logits-ith ctx (- (llama-batch-n-tokens-get batch) 1)))
@@ -124,16 +130,28 @@ exec guile -e main -s "$0" "$@"
                             (set! new-token-id (llama-sample-token-greedy ctx candidates-p))
                             (set! eog (llama-token-is-eog model new-token-id))
                             (if (or eog (eq? n-cur n-len))
-                                (format #t "~%")  ; end of generation
                                 (begin
-                                  (set! result (string-append result (llama-token-to-piece-return-string ctx new-token-id)))
-                                  (format #t "result is now  ~:a  ~%" result)
-                                )))
-                        )))
+                                    (format #t "~%")  ; end of generation-
+                                    (set! break #t))  ;need to reak out of loop
+                                (begin
+                                  (let ((gen (llama-token-to-piece-return-string ctx new-token-id)))
+                                     (set! result (string-append result gen ))
+                                     (format #t "~:a" gen)
+                                    )
+                                    (llama-batch-clear batch)
+                                    (llama-batch-add batch new-token-id n-cur zero-token-vector #t)
+                                    (set! n-decode (+ n-decode 1))
+
+                                    (set! n-cur (+ n-cur 1))
+                                    (set! r (llama-decode ctx batch))
+
+                                  ))
+                        ))  ;end main loop
+                    ))
 
             (llama-batch-free batch)))
 
-    (delete-llama-token-carray tokens)
+    (delete-llama-token-array tokens)
     (llama-free ctx)
     (llama-free-model model)
     (llama-backend-free)
@@ -145,7 +163,7 @@ exec guile -e main -s "$0" "$@"
          (prompt-text (cadr args))
          (model-path (caddr args))
        )
-    (format #t "args:  ~:a ~:a ~%"  prompt-text model-path)
+    (format #t "args:  '~:a' ~:a ~%"  prompt-text model-path)
     (set! reply (prompt prompt-text model-path))
     (format #t "llm reply: ~:a  ~%"  reply)
 
