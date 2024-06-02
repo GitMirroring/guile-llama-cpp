@@ -35,8 +35,7 @@ AC_COPYRIGHT(GUILE_LLAMAPCPP_CONFIGURE_COPYRIGHT)
 AC_CONFIG_SRCDIR(src/llama.i)
 AC_CONFIG_MACRO_DIR([m4])
 AC_CONFIG_AUX_DIR([build-aux])
-AM_INIT_AUTOMAKE
-
+AM_INIT_AUTOMAKE([1.12 gnu silent-rules subdir-objects  color-tests parallel-tests -Woverride -Wno-portability])
 AM_SILENT_RULES([yes])
 
 AC_GNU_SOURCE
@@ -108,7 +107,7 @@ $PACKAGE_NAME $PACKAGE_VERSION configuration:
   Host System Type:           ${host}
   Compiler:                   ${CC}
   Standard CFLAGS:            ${CFLAGS} $(GUILE_CFLAGS) ${ac_devel_default_warnings}
-  Libraries:                  ${SWIG_LIB} $(GULE_LIBS)  ${LIBREADLINE_LIBS}
+  Libraries:                  $(GUILE_LIBS)
   Install path (prefix):      ${prefix}
 
   Now type 'make' to build $PACKAGE_NAME $PACKAGE_VERSION.
