@@ -1,17 +1,20 @@
 #! /bin/sh
 # -*- mode: scheme; coding: utf-8 -*-
+local_dir=$(dirname $0)
+local_lib_dir=${local_dir}/../share/guile/site/3.0  #follow make install directory hierarchy of autotools
+export GUILE_LOAD_PATH=${local_dir}:${local_lib_dir}:${GUILE_LOAD_PATH}
 exec guile -e main -s "$0" "$@"
 !#
 
 ;;;     Copyright 2024 Li-Cheng (Andy) Tai
 ;;;                      atai@atai.org
 ;;;
-;;;     gclip_select is free software: you can redistribute it and/or modify it
+;;;     guile_llama_cpp is free software: you can redistribute it and/or modify it
 ;;;     under the terms of the GNU Lesser  General Public License as published by the Free
 ;;;     Software Foundation, either version 3 of the License, or (at your option)
 ;;;     any later version.
 ;;;
-;;;     gclip_select is distributed in the hope that it will be useful, but WITHOUT
+;;;     guile_llama_cpp is distributed in the hope that it will be useful, but WITHOUT
 ;;;     ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
 ;;;     FITNESS FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for
 ;;;     more details.
@@ -23,10 +26,10 @@ exec guile -e main -s "$0" "$@"
              (system foreign) ; for FFI
              (system vm trace))
 
-(include "init_common.scm")
+(include-from-path "init_common.scm")
 (use-modules (guile-llama-cpp))
 
-(include "utils.scm")
+(include-from-path "utils.scm")
 
 (define (prompt prompt-text model-path) ;model-path is a gguf file path
   (let ((prompt #f)

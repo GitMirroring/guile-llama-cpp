@@ -1,5 +1,8 @@
 #! /bin/sh
 # -*- mode: scheme; coding: utf-8 -*-
+local_dir=$(dirname $0)
+local_lib_dir=${local_dir}/../share/guile/site/3.0  #follow make install directory hierarchy of autotools
+export GUILE_LOAD_PATH=${local_dir}:${local_lib_dir}:${GUILE_LOAD_PATH}
 exec guile -e main -s "$0" "$@"
 !#
 
@@ -22,10 +25,10 @@ exec guile -e main -s "$0" "$@"
 (use-modules (rnrs)            ; for bytevectors
              (system foreign)) ; for FFI
 
-(include "init_common.scm")
+(include-from-path "init_common.scm")
 (use-modules (guile-llama-cpp))
 
-(include "utils.scm")
+(include-from-path "utils.scm")
 
 (define (tokenize prompt-text model-path) ;model-path is a gguf file path
   (let ((prompt #f)
