@@ -11,6 +11,6 @@ llama_wrap.cxx: $(abs_srcdir)/llama.i $(abs_srcdir)/guile_typemap.i $(abs_srcdir
 pkglib_LTLIBRARIES = libguile_llama_cpp.la
 
 libguile_llama_cpp_la_SOURCES = $(BUILT_SOURCES)
-libguile_llama_cpp_la_CPPFLAGS =  $(GUILE_CFLAGS) -fPIC 
-libguile_llama_cpp_la_LIBADD = $(GUILE_LIBS) -lllama -lm  -lstdc++ 
+libguile_llama_cpp_la_CPPFLAGS =  $(GUILE_CFLAGS) $(LLAMA_CFLAGS) -fPIC 
+libguile_llama_cpp_la_LIBADD = $(GUILE_LIBS) $(LLAMA_LIBS) -lm  -lstdc++ 
 libguile_llama_cpp_la_LDFLAGS = -module -avoid-version -shared

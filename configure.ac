@@ -61,7 +61,10 @@ AX_PKG_SWIG(
 AX_SWIG_ENABLE_CXX
 
 dnl check for existenve of llama-cpp; TO DO
-dnl for now, assuming it exists; n0 check
+dnl for now, assuming it exists; no check
+AC_SUBST([LLAMA_CFLAGS])
+AC_SUBST([LLAMA_LIBS], "-lllama")
+
 
 PKG_CHECK_MODULES([GUILE], [guile-3.0 >= 3.0],
                   [
@@ -106,8 +109,8 @@ $PACKAGE_NAME $PACKAGE_VERSION configuration:
   Source code location:       ${srcdir}
   Host System Type:           ${host}
   Compiler:                   ${CC}
-  Standard CFLAGS:            ${CFLAGS} $(GUILE_CFLAGS) ${ac_devel_default_warnings}
-  Libraries:                  $(GUILE_LIBS)
+  Standard CFLAGS:            ${CFLAGS} ${GUILE_CFLAGS} ${LLAMA_CFLAGS} ${ac_devel_default_warnings}
+  Libraries:                  ${GUILE_LIBS} ${LLAMA_LIBS}
   Install path (prefix):      ${prefix}
 
   Now type 'make' to build $PACKAGE_NAME $PACKAGE_VERSION.

@@ -671,6 +671,8 @@ GUILE_CFLAGS
 PKG_CONFIG_LIBDIR
 PKG_CONFIG_PATH
 PKG_CONFIG
+LLAMA_LIBS
+LLAMA_CFLAGS
 SWIG_LIB
 SWIG
 CXXCPP
@@ -16262,6 +16264,10 @@ $as_echo "$as_me: WARNING: cannot determine SWIG version" >&2;}
 AX_SWIG_ENABLE_CXX
 
 
+LLAMA_LIBS="-lllama"
+
+
+
 
 
 
@@ -19237,8 +19243,8 @@ $PACKAGE_NAME $PACKAGE_VERSION configuration:
   Source code location:       ${srcdir}
   Host System Type:           ${host}
   Compiler:                   ${CC}
-  Standard CFLAGS:            ${CFLAGS} $(GUILE_CFLAGS) ${ac_devel_default_warnings}
-  Libraries:                  $(GUILE_LIBS)
+  Standard CFLAGS:            ${CFLAGS} ${GUILE_CFLAGS} ${LLAMA_CFLAGS} ${ac_devel_default_warnings}
+  Libraries:                  ${GUILE_LIBS} ${LLAMA_LIBS}
   Install path (prefix):      ${prefix}
 
   Now type 'make' to build $PACKAGE_NAME $PACKAGE_VERSION.

@@ -130,7 +130,8 @@ am__uninstall_files_from_dir = { \
 am__installdirs = "$(DESTDIR)$(pkglibdir)"
 LTLIBRARIES = $(pkglib_LTLIBRARIES)
 am__DEPENDENCIES_1 =
-libguile_llama_cpp_la_DEPENDENCIES = $(am__DEPENDENCIES_1)
+libguile_llama_cpp_la_DEPENDENCIES = $(am__DEPENDENCIES_1) \
+	$(am__DEPENDENCIES_1)
 am__objects_1 = libguile_llama_cpp_la-llama_wrap.lo
 am_libguile_llama_cpp_la_OBJECTS = $(am__objects_1)
 libguile_llama_cpp_la_OBJECTS = $(am_libguile_llama_cpp_la_OBJECTS)
@@ -263,6 +264,8 @@ LIBS = @LIBS@
 LIBTOOL = @LIBTOOL@
 LICENSE = @LICENSE@
 LIPO = @LIPO@
+LLAMA_CFLAGS = @LLAMA_CFLAGS@
+LLAMA_LIBS = @LLAMA_LIBS@
 LN_S = @LN_S@
 LTLIBOBJS = @LTLIBOBJS@
 LT_SYS_LIBRARY_PATH = @LT_SYS_LIBRARY_PATH@
@@ -356,8 +359,8 @@ EXTRA_DIST = llama.i guile_typemap.i notes.txt
 # telling this is meant as a plugin (shared library plugin)		
 pkglib_LTLIBRARIES = libguile_llama_cpp.la
 libguile_llama_cpp_la_SOURCES = $(BUILT_SOURCES)
-libguile_llama_cpp_la_CPPFLAGS = $(GUILE_CFLAGS) -fPIC 
-libguile_llama_cpp_la_LIBADD = $(GUILE_LIBS) -lllama -lm  -lstdc++ 
+libguile_llama_cpp_la_CPPFLAGS = $(GUILE_CFLAGS) $(LLAMA_CFLAGS) -fPIC 
+libguile_llama_cpp_la_LIBADD = $(GUILE_LIBS) $(LLAMA_LIBS) -lm  -lstdc++ 
 libguile_llama_cpp_la_LDFLAGS = -module -avoid-version -shared
 all: $(BUILT_SOURCES)
 	$(MAKE) $(AM_MAKEFLAGS) all-am
