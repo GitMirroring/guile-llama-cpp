@@ -21,11 +21,11 @@
 
 SUBDIRS = src
 
-NOCOMP_SOURCES = scripts/init_common.scm \
-    scripts/utils.scm
-
 bin_SCRIPTS = scripts/simple.scm \
     scripts/tokenize.scm
+
+NOCOMP_SOURCES = $(bin_SCRIPTS) scripts/init_common.scm \
+    scripts/utils.scm
 
 
 # Handle substitution of fully-expanded Autoconf variables.

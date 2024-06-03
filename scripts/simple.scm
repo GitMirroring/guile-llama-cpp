@@ -1,8 +1,9 @@
 #! /bin/sh
 # -*- mode: scheme; coding: utf-8 -*-
-local_dir=$(dirname $0)
-local_lib_dir=${local_dir}/../share/guile/site/3.0  #follow make install directory hierarchy of autotools
-export GUILE_LOAD_PATH=${local_dir}:${local_lib_dir}:${GUILE_LOAD_PATH}
+install_dir=$(dirname $0)/..
+local_lib_dir=${install_dir}/share/guile/site/3.0/scripts  #follow make install directory hierarchy of autotools
+export GUILE_LOAD_PATH=${install_dir}:${local_lib_dir}:${GUILE_LOAD_PATH}
+export LD_LIBRARY_PATH=${install_dir}/lib:${LD_LIBRARY_PATH}
 exec guile -e main -s "$0" "$@"
 !#
 
