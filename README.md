@@ -28,7 +28,7 @@ make install
 
 Once in the future llama.cpp provides pkg-config support, the first two "export" lines can be omitted.
 
-If you are running GNU Guix on your system, you can get a shall with all needed dependencies set up with
+If you are running GNU Guix on your system, you can get a shell with all needed dependencies set up with
 
 guix shell -D -f guix.scm
 
@@ -61,7 +61,7 @@ in the build directory, pretend the command with
 
 as it sets up the needed paths and environment variables for proper guile invocation.
 
-Currently, the chat supported is limited; you would see the replies from the LLM cut of after a sentence or so.
+Currently, the chat supported is limited; you would see the replies from the LLM cut ofd after a sentence or so.
 The outputs length issue will be further addressed in future releases.
 
 ## roadmap
