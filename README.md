@@ -49,7 +49,7 @@ wget https://huggingface.co/microsoft/Phi-3-mini-4k-instruct-gguf/resolve/main/P
 
 then you can chat with it, in the build directory:
 
-./pre-inst-env simple.scm  "What are the planets?" /share/software/llm/gguf/Phi-3-mini-4k-instruct-q4.gguf
+./pre-inst-env simple.scm  "What are the planets?" Phi-3-mini-4k-instruct-q4.gguf
 
 The general form to do a chat with a model is to invoke the script scripts/simple.scm
 
@@ -61,9 +61,8 @@ in the build directory, pretend the command with
 
 as it sets up the needed paths and environment variables for proper guile invocation.
 
-Currently, the chat supported is limited; you would see the replies from the LLM are cut of after a sentence or so.
-As this is the first release, still lots of improvements are needed to be done.  This release is an early technical
-demonstration at this point.
+Currently, the chat supported is limited; you would see the replies from the LLM cut of after a sentence or so.
+The outputs length issue will be further addressed in future releases.
 
 ## roadmap
 
