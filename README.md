@@ -68,7 +68,7 @@ The outputs length issue will be further addressed in future releases.
 
 * support for continuous chat, with long replies
 * support for expose the LLM as a web end point, using a web server built in Guile, so
-  the LLM can be done via a web interface, to allow chatting with remote users
+  the LLM can be exposed via a web interface, to allow chatting with remote users
 * support for embedding LLMs in Guile programs for scenarios like LLM driven software
   agents
 
