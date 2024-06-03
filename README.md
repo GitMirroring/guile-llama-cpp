@@ -81,7 +81,7 @@ This program is licensed under the GNU Lesser General Public License, version 3
 or later, as published by the Free Software Foundation. See the license
 text in the file COPYING.
 
-gde_appmenu is distributed in the hope that it will be useful, but
+Guile_llama_cpp is distributed in the hope that it will be useful, but
 WITHOUT ANY WARRANTY; without even the implied warranty of
 MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Lesser General
 Public License for more details.
