@@ -13,7 +13,7 @@ Currently a simple Guile script is provided to allow simple "chat" with a LLM in
 
 guile_llama_cpp is written in GNU Guile and C++ and requires
 
-Swig 4.0 or later, GNU guile 3.0, and llama.cpp (obviosuly)
+Swig 4.0 or later, GNU guile 3.0, and llama.cpp (obviously)
 
 installed on your system.
 
