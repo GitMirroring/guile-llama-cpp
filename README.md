@@ -2,7 +2,7 @@
 
 GNU Guile binding for llama.cpp
 
-This is version 0.1, Copyright 2024 Li-Cheng (Andy) Tai, atai@atai.org
+Version 0.1.1, Copyright 2024 Li-Cheng (Andy) Tai, atai@atai.org
 
 Guile_llama_cpp wraps around llama.cpp APIs so llama.cpp can be accessed from Guile scripts and programs, in a manner
 similar to llama-cpp-ython allowing the use of llama.cpp in Python programs.
@@ -89,6 +89,9 @@ Public License for more details.
 Hopefully this program is useful to you.
 
 ## changes
+
+   Version 0.1.1    20240603
+      * fixing packaging issues, license notices and typos
 
    Version 0.1      20240602
       * initial release

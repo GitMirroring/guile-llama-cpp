@@ -12,7 +12,7 @@
 #### guile_llama_cpp is distributed in the hope that it will be useful, but
 #### WITHOUT ANY WARRANTY; without even the implied warranty of
 #### MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
-#### General Public License for more details.
+#### Lesser General Public License for more details.
 
 #### You should have received a copy of the GNU Lesser General Public
 #### License along with guile_llama_cpp.  If not, see
@@ -54,7 +54,8 @@ nobase_go_DATA = $(GOBJECTS)
 guile_install_go_files = install-nobase_goDATA
 $(guile_install_go_files): install-nobase_modDATA
 
-EXTRA_DIST = $(SOURCES) $(NOCOMP_SOURCES)
+EXTRA_DIST = $(SOURCES) $(NOCOMP_SOURCES) lgpl-3.0.txt
+
 GUILE_WARNINGS = -Wunbound-variable -Warity-mismatch -Wformat
 SUFFIXES = .scm .go
 .scm.go:

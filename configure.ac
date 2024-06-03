@@ -24,9 +24,9 @@ License along with guile_llama_cpp.  If not, see
 ]])
 
 
-AC_INIT(guile_llama_cpp, 0.1)
+AC_INIT(guile_llama_cpp, 0.1.1)
 
-AC_SUBST(VERSION, "\"0.1\"")
+AC_SUBST(VERSION, "\"0.1.1\"")
 AC_SUBST(AUTHOR, "\"Andy Tai\"")
 AC_SUBST(COPYRIGHT, "'(2024)")
 AC_SUBST(LICENSE, lgpl3+)
@@ -48,14 +48,14 @@ AC_PROG_CXX
 LT_INIT
 
 AX_PKG_SWIG(
-    [3.0.12],
+    [4.0],
     [
         AC_MSG_NOTICE([Found SWIG version $SWIG_VERSION])
         AC_SUBST([SWIG])     # Make SWIG path available to Makefiles
         AC_SUBST([SWIG_LIB]) # Make SWIG library path available to Makefiles
     ],
     [
-        AC_MSG_ERROR([SWIG version 3.0.12 or newer is required.])
+        AC_MSG_ERROR([SWIG version 4.0 or newer is required.])
     ]
 )
 AX_SWIG_ENABLE_CXX
