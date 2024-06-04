@@ -5,28 +5,27 @@ define(GUILE_LLAMAPCPP_CONFIGURE_COPYRIGHT,[[
 Copyright 2024 Li-Cheng (Andy) Tai
 atai@atai.org
 
-This file is part of guile_llama_cpp
+    This file is part of guile_llama_cpp.
 
-guile_llama_cpp is free software; you can redistribute it and/or modify
-it under the terms of the GNU LESSER General Public License as
-published by the Free Software Foundation; either version 3 of the
-License, or (at your option) any later version.
+    guile_llama_cpp is free software: you can redistribute it and/or modify it
+    under the terms of the GNU Lsser General Public License as published by the
+    Free Software Foundation, either version 3 of the License, or (at your
+    option) any later version.
 
-guile_llama_cpp is distributed in the hope that it will be useful, but
-WITHOUT ANY WARRANTY; without even the implied warranty of
-MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
-General Public License for more details.
+    guile_llama_cpp is distributed in the hope that it will be useful, but
+    WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY
+    or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public
+    License for more details.
 
-You should have received a copy of the GNU General Public
-License along with guile_llama_cpp.  If not, see
-<https://www.gnu.org/licenses/lgpl.html>.
+    You should have received a copy of the GNU Lesser General Public License
+    along with guile_llama_cpp. If not, see <https://www.gnu.org/licenses/>.
 
 ]])
 
 
-AC_INIT(guile_llama_cpp, 0.1.1)
+AC_INIT(guile_llama_cpp, 0.1.2)
 
-AC_SUBST(VERSION, "\"0.1.1\"")
+AC_SUBST(VERSION, "\"0.1.2\"")
 AC_SUBST(AUTHOR, "\"Andy Tai\"")
 AC_SUBST(COPYRIGHT, "'(2024)")
 AC_SUBST(LICENSE, lgpl3+)

@@ -18,21 +18,20 @@
 #### Copyright 2024 Li-Cheng (Andy) Tai
 #### atai@atai.org.
 
-#### This file is part of guile_llama_cpp
+#### This file is part of guile_llama_cpp.
 
-#### guile_llama_cpp is free software; you can redistribute it and/or modify
-#### it under the terms of the GNU Lesser General Public License as
-#### published by the Free Software Foundation; either version 3 of the
-#### License, or (at your option) any later version.
+#### guile_llama_cpp is free software: you can redistribute it and/or modify it
+#### under the terms of the GNU Lsser General Public License as published by the
+#### Free Software Foundation, either version 3 of the License, or (at your
+#### option) any later version.
 
 #### guile_llama_cpp is distributed in the hope that it will be useful, but
-#### WITHOUT ANY WARRANTY; without even the implied warranty of
-#### MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
-#### Lesser General Public License for more details.
+#### WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY
+#### or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public
+#### License for more details.
 
-#### You should have received a copy of the GNU Lesser General Public
-#### License along with guile_llama_cpp.  If not, see
-#### <https://www.gnu.org/licenses/lgpl.html>.
+#### You should have received a copy of the GNU Lesser General Public License
+#### along with guile_llama_cpp. If not, see <https://www.gnu.org/licenses/>.
 ####
 
 
@@ -390,8 +389,8 @@ am__DIST_COMMON = $(srcdir)/Makefile.in $(srcdir)/pre-inst-env.in \
 	$(top_srcdir)/build-aux/config.sub \
 	$(top_srcdir)/build-aux/install-sh \
 	$(top_srcdir)/build-aux/ltmain.sh \
-	$(top_srcdir)/build-aux/missing AUTHORS COPYING ChangeLog \
-	INSTALL NEWS README.md build-aux/compile \
+	$(top_srcdir)/build-aux/missing AUTHORS COPYING COPYING.LESSER \
+	ChangeLog INSTALL NEWS README.md build-aux/compile \
 	build-aux/config.guess build-aux/config.sub \
 	build-aux/install-sh build-aux/ltmain.sh build-aux/missing
 DISTFILES = $(DIST_COMMON) $(DIST_SOURCES) $(TEXINFOS) $(EXTRA_DIST)
@@ -613,8 +612,7 @@ nobase_go_DATA = $(GOBJECTS)
 # <http://lists.gnu.org/archive/html/guile-devel/2010-07/msg00125.html>
 # for details.
 guile_install_go_files = install-nobase_goDATA
-EXTRA_DIST = $(SOURCES) $(NOCOMP_SOURCES) lgpl-3.0.txt README.md \
-	COPYING
+EXTRA_DIST = $(SOURCES) $(NOCOMP_SOURCES) License README.md COPYING
 GUILE_WARNINGS = -Wunbound-variable -Warity-mismatch -Wformat
 SUFFIXES = .scm .go
 TEST_EXTENSIONS = .scm

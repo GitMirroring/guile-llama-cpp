@@ -21,7 +21,7 @@ exec guile -e main -s "$0" "$@"
 ;;;     more details.
 ;;;
 ;;;     You should have received a copy of the GNU Lesser General Public License along with
-;;;     gclip_select. If not, see http://www.gnu.org/licenses/.
+;;;     guile_llama_cpp. If not, see http://www.gnu.org/licenses/.
 
 (use-modules (rnrs)            ; for bytevectors
              (system foreign) ; for FFI
