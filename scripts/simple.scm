@@ -72,84 +72,84 @@ exec guile -e main -s "$0" "$@"
     (if (> n-kv-req n-ctx)
         ((format #t "error: n_kv_req > n_ctx, the required KV cache size is not big enough\n"))
         (begin
-            (set! batch (llama-batch-init 512 0 1))
-            ; note in llama.h, in C: typedef int32_t llama_token;
-            (set! zero-token-vector (new-llama-seq-id-vector 1))
-            (do ((i 0 (+ i 1)))
-                ((>= i n-tokens) #t)
-                (llama-batch-add
-                    batch (llama-token-array-getitem tokens i) i zero-token-vector #f))
-            (let ((logits (int8-array-frompointer (llama-batch-logits-get batch))))
-                   (int8-array-setitem logits
-                      (- (llama-batch-n-tokens-get batch) 1) 1))  ; int form for #t
+          (set! batch (llama-batch-init 512 0 1))
+					; note in llama.h, in C: typedef int32_t llama_token;
+          (set! zero-token-vector (new-llama-seq-id-vector 1))
+          (do ((i 0 (+ i 1)))
+              ((>= i n-tokens) #t)
+            (llama-batch-add
+             batch (llama-token-array-getitem tokens i) i zero-token-vector #f))
+          (let ((logits (int8-array-frompointer (llama-batch-logits-get batch))))
+            (int8-array-setitem logits
+				(- (llama-batch-n-tokens-get batch) 1) 1))  ; int form for #t
 
-            (set! r (llama-decode ctx batch))
-            (if (not (eq? r 0))
-                ((format #t "llama-decode failed"))
+          (set! r (llama-decode ctx batch))
+          (if (not (eq? r 0))
+              ((format #t "llama-decode failed"))
 
-                ; main loop
-                (begin
-                    (set! n-cur (llama-batch-n-tokens-get batch))
-                    (set! n-decode 0)
-                    (set! break #f)
-                    (do () ((or break (> n-cur n-len)) #t)
-                                 ;  sample the next token
-                        (let ((n-vocab (llama-n-vocab model))
-                              (logits (llama-get-logits-ith ctx (- (llama-batch-n-tokens-get batch) 1)))
-                              (candidates (new-llama-token-data-vector))
-                              (candidates-p #f)
-                              (new-token-id #f)
-                              (eog #f))
-                            ;(llama-token-data-array-size-set candidates n-vocab)
-                            (do ((token-id 0 (+ token-id 1)))
-                                 ((>= token-id n-vocab) #t)
-                                 (let ((token-data (new-llama-token-data))
-                                       (logits-a (float-array-frompointer logits)))
-                                     (llama-token-data-id-set token-data token-id)
-                                     (llama-token-data-logit-set token-data (float-array-getitem logits-a token-id))
-                                     (llama-token-data-p-set token-data 0.0)
+					; main loop
+              (begin
+                (set! n-cur (llama-batch-n-tokens-get batch))
+                (set! n-decode 0)
+                (set! break #f)
+                (do () ((or break (> n-cur n-len)) #t)
+					;  sample the next token
+                  (let ((n-vocab (llama-n-vocab model))
+                        (logits (llama-get-logits-ith ctx (- (llama-batch-n-tokens-get batch) 1)))
+                        (candidates (new-llama-token-data-vector))
+                        (candidates-p #f)
+                        (new-token-id #f)
+                        (eog #f))
+					;(llama-token-data-array-size-set candidates n-vocab)
+                    (do ((token-id 0 (+ token-id 1)))
+                        ((>= token-id n-vocab) #t)
+                      (let ((token-data (new-llama-token-data))
+                            (logits-a (float-array-frompointer logits)))
+                        (llama-token-data-id-set token-data token-id)
+                        (llama-token-data-logit-set token-data (float-array-getitem logits-a token-id))
+                        (llama-token-data-p-set token-data 0.0)
 
-                                     (llama-token-data-vector-push! candidates token-data)))
-                            (set!  candidates-p (new-llama-token-data-array))
-                            (llama-token-data-array-data-set candidates-p (llama-token-data-vector-data candidates))
-                            (llama-token-data-array-size-set candidates-p n-vocab)
-                            (llama-token-data-array-sorted-set candidates-p #f)
-                            (set! new-token-id (llama-sample-token-greedy ctx candidates-p))
-                            (set! eog (llama-token-is-eog model new-token-id))
-                            (if (or eog (eq? n-cur n-len))
-                                (begin
-                                    (format #t "~%")  ; end of generation-
-                                    (set! break #t))  ;need to break out of loop
-                                (begin
-                                  (let ((gen (llama-token-to-piece-return-string ctx new-token-id)))
-                                     (set! result (string-append result gen ))
-                                     (format #t "~:a" gen)
-                                    )
-                                    (llama-batch-clear batch)
-                                    (llama-batch-add batch new-token-id n-cur zero-token-vector #t)
-                                    (set! n-decode (+ n-decode 1))
+                        (llama-token-data-vector-push! candidates token-data)))
+                    (set!  candidates-p (new-llama-token-data-array))
+                    (llama-token-data-array-data-set candidates-p (llama-token-data-vector-data candidates))
+                    (llama-token-data-array-size-set candidates-p n-vocab)
+                    (llama-token-data-array-sorted-set candidates-p #f)
+                    (set! new-token-id (llama-sample-token-greedy ctx candidates-p))
+                    (set! eog (llama-token-is-eog model new-token-id))
+                    (if (or eog (eq? n-cur n-len))
+                        (begin
+                          (format #t "~%")  ; end of generation-
+                          (set! break #t))  ;need to break out of loop
+                        (begin
+                          (let ((gen (llama-token-to-piece-return-string ctx new-token-id)))
+                            (set! result (string-append result gen ))
+                            (format #t "~:a" gen)
+                            )
+                          (llama-batch-clear batch)
+                          (llama-batch-add batch new-token-id n-cur zero-token-vector #t)
+                          (set! n-decode (+ n-decode 1))
 
-                                    (set! n-cur (+ n-cur 1))
-                                    (set! r (llama-decode ctx batch))
+                          (set! n-cur (+ n-cur 1))
+                          (set! r (llama-decode ctx batch))
 
-                                  ))
-                        ))  ;end main loop
-                    ))
+                          ))
+                    ))  ;end main loop
+                ))
 
-            (llama-batch-free batch)))
+          (llama-batch-free batch)))
 
     (delete-llama-token-array tokens)
     (llama-free ctx)
     (llama-free-model model)
     (llama-backend-free)
     result
-  ))
+    ))
 
 (define (main args)
   (let* ((reply #f)
          (prompt-text (cadr args))
          (model-path (caddr args))
-       )
+	 )
     (format #t "args:  '~:a' ~:a ~%"  prompt-text model-path)
     (set! reply (prompt prompt-text model-path))
     (newline)
