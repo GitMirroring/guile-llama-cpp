@@ -94,7 +94,7 @@ Hopefully this program is useful to you.
 
 ## changes
    version 0.1.2    20240604
-      * further fixes for license consietency
+      * further fixes for license consistency
 
    Version 0.1.1    20240603
       * fixing packaging issues, license notices and typos
