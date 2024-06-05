@@ -5,7 +5,7 @@
     This file is part of guile_llama_cpp.
 
     guile_llama_cpp is free software: you can redistribute it and/or modify it
-    under the terms of the GNU Lsser General Public License as published by the
+    under the terms of the GNU Lesser General Public License as published by the
     Free Software Foundation, either version 3 of the License, or (at your
     option) any later version.
 
