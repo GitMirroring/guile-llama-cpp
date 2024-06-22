@@ -20,7 +20,8 @@
 
 SUBDIRS = src
 
-bin_SCRIPTS = scripts/simple.scm \
+bin_SCRIPTS = scripts/chat.scm \
+    scripts/simple.scm \
     scripts/tokenize.scm
 
 NOCOMP_SOURCES = $(bin_SCRIPTS) scripts/init_common.scm \
