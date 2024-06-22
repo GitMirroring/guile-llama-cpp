@@ -45,7 +45,7 @@ exec guile -e main -s "$0" "$@"
         (zero-token-vector #f)
         (n-tokens #f)
         (n-kv-req #f)
-        (n-len 32)  ; total length of the sequence including the prompt
+        (n-predict 512)  ; total length of the sequence including the prompt
         (batch #f)
         (r #f)
         (result "")
@@ -67,7 +67,7 @@ exec guile -e main -s "$0" "$@"
     (set! n-tokens (llama-tokenize (llama-get-model ctx) prompt-text (llama-token-array-cast tokens) n-tokens-max  #t #f))
 
     (set! n-ctx (llama-n-ctx ctx))
-    (set! n-kv-req n-len)
+    (set! n-kv-req n-predict)
 
     (if (> n-kv-req n-ctx)
         ((format #t "error: n_kv_req > n_ctx, the required KV cache size is not big enough\n"))
@@ -92,7 +92,7 @@ exec guile -e main -s "$0" "$@"
                 (set! n-cur (llama-batch-n-tokens-get batch))
                 (set! n-decode 0)
                 (set! break #f)
-                (do () ((or break (> n-cur n-len)) #t)
+                (do () ((or break (> n-cur n-predict)) #t)
 					;  sample the next token
                   (let ((n-vocab (llama-n-vocab model))
                         (logits (llama-get-logits-ith ctx (- (llama-batch-n-tokens-get batch) 1)))
@@ -116,7 +116,7 @@ exec guile -e main -s "$0" "$@"
                     (llama-token-data-array-sorted-set candidates-p #f)
                     (set! new-token-id (llama-sample-token-greedy ctx candidates-p))
                     (set! eog (llama-token-is-eog model new-token-id))
-                    (if (or eog (eq? n-cur n-len))
+                    (if (or eog (eq? n-cur n-predict))
                         (begin
                           (format #t "~%")  ; end of generation-
                           (set! break #t))  ;need to break out of loop
