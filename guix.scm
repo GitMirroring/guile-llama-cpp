@@ -4,7 +4,7 @@
 ;;;     based on guix.scm of guile-gi,
 ;;;     Copyright (C) 2019 Jan Nieuwenhuizen <janneke@gnu.org>
 
-This file is part of guile_llama_cpp.
+;;  This file is part of guile_llama_cpp.
 
 ;;; guile_llama_cpp is free software: you can redistribute it and/or modify it
 ;;; under the terms of the GNU Lesser General Public License as published by the
