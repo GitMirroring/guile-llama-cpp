@@ -26,7 +26,8 @@ exec guile -e main -s "$0" "$@"
 (use-modules (rnrs)            ; for bytevectors
              (system foreign) ; for FFI
              (system vm trace)
-             (ice-9 getopt-long))  ; getopt
+             (ice-9 rdelim)   ; read-line
+             (ice-9 getopt-long)) ; getopt
 
 (include-from-path "init_common.scm")
 (use-modules (guile-llama-cpp))
@@ -37,7 +38,7 @@ exec guile -e main -s "$0" "$@"
         #:key
         (prompt-text "")
         (model-path "")  ;model-path is a gguf file path
-        (n-predict -1)
+        (n-predict 1024)  ; has to be reasonable positive length for generating reply by default
         (n-ctx 0)
         (temperature 0.8)
         (repeat-penality 1.1))
@@ -155,19 +156,21 @@ exec guile -e main -s "$0" "$@"
                         (help    (single-char #\h))
                         (prompt  (single-char #\p) (value #t))
                         (model   (single-char #\m) (value #t))
-                        (context (single-char #\c) (value 0))
-                        (n-predict (single-char #\n) (value -1))
-                        (temperature (single-char #\t) (value 0.8))
-                        (repeat-penality (single-char #\r) (value 1.1))))
+                        (ctx-size (single-char #\c) (value #t))
+                        (n-predict (single-char #\n) (value #t))
+                        (temperature (single-char #\t) (value #t))
+                        (interactive (single-char #\i))
+                        (repeat-penality (value 1.1))))
          (options (getopt-long args option-spec))
          (version-wanted (option-ref options 'version #f))
          (help-wanted (option-ref options 'help  #f))
+         (interactive (option-ref options 'interactive #f))
          (prompt-text (option-ref options 'prompt ""))
          (model-path (option-ref options 'model ""))
-         (context-length (option-ref options 'context 0))
-         (prediction-length (option-ref options 'n-predict 1024))
-         (temperature-value (option-ref options 'temperature 0.8))
-         (repeat-penality-value (option-ref options 'repeat-penality 1.1))
+         (context-length (string->number (option-ref options 'ctx-size  "0")))
+         (prediction-length (string->number (option-ref options 'n-predict "1024")))
+         (temperature-value (string->number (option-ref options 'temperature "0.8")))
+         (repeat-penality-value (string->number (option-ref options 'repeat-penality "1.1")))
          (reply #f))
     (if help-wanted
         (begin
@@ -177,16 +180,21 @@ exec guile -e main -s "$0" "$@"
         (begin
             ; version info already shown
             (exit 0)))
-
-    (format #t "args:  '~:a' ~%"  args)
-    (set! reply (prompt-and-answer
-            #:prompt-text prompt-text
-            #:model-path model-path
-            #:n-predict prediction-length
-            #:n-ctx context-length
-            #:repeat-penality repeat-penality-value
-            #:temperature temperature-value))
-    (newline)
-    (format #t "LLM reply: ~:a  ~%"  reply)
+    (do ((looping #t interactive))
+        ((not looping))
+        (if (string-null? prompt-text)
+            (begin
+              (format #t "Please enter new prompt: ")
+              (set! prompt-text (read-line))))
+        (set! reply (prompt-and-answer
+                #:prompt-text prompt-text
+                #:model-path model-path
+                #:n-predict prediction-length
+                #:n-ctx context-length
+                #:repeat-penality repeat-penality-value
+                #:temperature temperature-value))
+        (newline)
+        (format #t "LLM reply: ~:a  ~%"  reply)
+        (set! prompt-text ""))
 
     (exit 0)))
