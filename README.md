@@ -2,31 +2,36 @@
 
 GNU Guile binding for llama.cpp
 
-Version 0.1.1, Copyright 2024 Li-Cheng (Andy) Tai, atai@atai.org
+Version 0.2, Copyright 2024 Li-Cheng (Andy) Tai, atai@atai.org
 
 Guile_llama_cpp wraps around llama.cpp APIs so llama.cpp can be accessed from Guile scripts and programs, in a manner
 similar to llama-cpp-ython allowing the use of llama.cpp in Python programs.
+Currently simple Guile scripts are provided to allow simple "chat" with a LLM in gguf format.
 
-Currently a simple Guile script is provided to allow simple "chat" with a LLM in gguf format.
+## Project Information
+
+guile_llama_cpp releases are available from http://download.savannah.nongnu.org/releases/guile-llama-cpp/
+sources in git repo at https://git.savannah.nongnu.org/git/guile-llama-cpp.git
+Bug tracker at https://savannah.nongnu.org/bugs/?group=guile-llama-cpp
+Mailing lists can be accessed at https://savannah.nongnu.org/mail/?group=guile-llama-cpp
+Currently, we have three mailing lists:
+    bug-guile-llama-cpp@nongnu.org for bug reports and general development discussions
+    guile-llama-cpp@nongnu.org for general  user discussions
+    info-guile-llama-cpp@nongnu.org for release and other announcements
 
 ## setup and build
 
 guile_llama_cpp is written in GNU Guile and C++ and requires
 
-Swig 4.0 or later, GNU guile 3.0, and llama.cpp (obviously)
+Swig 4.0 or later, GNU guile 3.0, and llama.cpp (obviously) with pkg-config support (at or after commit 017e21)
 
 installed on your system.
 
 From sources, guile_llama_cpp can be built via the usual GNU convention,
 
-export LLAMA_CFLAGS=-I<llama_install_dir>/include
-export LLAMA_LIBS=-L<llama_install_dir>/lib -lllama
-
 ./configure --prefix=<install dir>
 make
 make install
-
-Once in the future llama.cpp provides pkg-config support, the first two "export" lines can be omitted.
 
 If you are running GNU Guix on your system, you can get a shell with all needed dependencies set up with
 
@@ -49,11 +54,20 @@ wget https://huggingface.co/microsoft/Phi-3-mini-4k-instruct-gguf/resolve/main/P
 
 then you can chat with it, in the build directory:
 
-./pre-inst-env simple.scm  "What are the planets?" Phi-3-mini-4k-instruct-q4.gguf
+./pre-inst-env simple.scm  "What is llama.cpp?" Phi-3-mini-4k-instruct-q4.gguf
 
 The general form to do a chat with a model is to invoke the script scripts/simple.scm
 
 simple.scm prompt_text model_file_path
+
+The script chat.scm provides more complete control over the chat parameters
+
+chat.scm [-v] [-h]
+ [-c context_length]
+ [-n prediction_length]
+ -m model_path
+ -p prompt
+
 
 in the build directory, pretend the command with
 
@@ -61,12 +75,9 @@ in the build directory, pretend the command with
 
 as it sets up the needed paths and environment variables for proper guile invocation.
 
-Currently, the chat supported is limited; you would see the replies from the LLM cut ofd after a sentence or so.
-The outputs length issue will be further addressed in future releases.
-
 ## roadmap
 
-* support for continuous chat, with long replies
+* support for interactive, continuous chat
 * support for expose the LLM as a web end point, using a web server built in Guile, so
   the LLM can be exposed via a web interface, to allow chatting with remote users
 * support for embedding LLMs in Guile programs for scenarios like LLM driven software
@@ -93,6 +104,10 @@ along with guile_llama_cpp. If not, see <https://www.gnu.org/licenses/>.
 Hopefully this program is useful to you.
 
 ## changes
+   version 0.2      20240629
+      * introduction of chat.scm, with more control over char parameters
+      * chat scripts now output long replies from LLM
+
    version 0.1.2    20240604
       * further fixes for license consistency
 
