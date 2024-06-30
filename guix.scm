@@ -71,7 +71,7 @@
 
 (package
   (name "guile_llama_cpp")
-  (version "0.1")
+  (version "0.2")
   (source (local-file %source-dir
                         #:recursive? #t
                         #:select? (git-predicate %source-dir)))

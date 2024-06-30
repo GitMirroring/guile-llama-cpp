@@ -23,9 +23,9 @@ atai@atai.org
 ]])
 
 
-AC_INIT(guile_llama_cpp, 0.1.2)
+AC_INIT(guile_llama_cpp, 0.2)
 
-AC_SUBST(VERSION, "\"0.1.2\"")
+AC_SUBST(VERSION, "\"0.2\"")
 AC_SUBST(AUTHOR, "\"Andy Tai\"")
 AC_SUBST(COPYRIGHT, "'(2024)")
 AC_SUBST(LICENSE, lgpl3+)

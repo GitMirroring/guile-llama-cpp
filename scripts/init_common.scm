@@ -21,7 +21,7 @@
              (system vm trace)
              )
 (let ((prog_name "guile_llama_cpp")
-      (version_string "0.1"))
+      (version_string "0.2"))
   (format #t "~:a ~:a Copyright 2024 Li-Cheng (Andy) Tai ~%" prog_name  version_string)
   (format #t "License: GNU LGPL3+ ~%"))
 
