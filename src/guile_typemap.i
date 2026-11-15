@@ -151,6 +151,7 @@
 %array_class(bool, bool_array);
 %array_class(float, float_array);
 %array_class(double, double_t_array);
+%array_class(llama_token, llama_token_array);
 
 %include "std_vector.i"
 // Instantiate templates used by example

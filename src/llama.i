@@ -21,6 +21,8 @@
 %{
 #include "llama.h"
 #include <vector>
+#include <string>
+
 void llama_batch_add(
                  struct llama_batch & batch,
                         llama_token   id,
@@ -41,13 +43,73 @@ void llama_batch_add(
 llama_token_data * llama_token_data_vector_data(std::vector<llama_token_data> &array)  {
     return array.data();
 }
+
+/* ---- llama.cpp 1.0 marshaling helpers ---- */
+
+struct llama_batch glc_batch_get_one(llama_token * tokens, int32_t n_tokens) {
+    return llama_batch_get_one(tokens, n_tokens);
+}
+
+/* renamed buffer arguments so the (char * buf, int32_t length) bytevector
+   typemap applies; llama_detokenize's "text" argument is an output */
+int32_t glc_detokenize(const llama_vocab * vocab,
+                       const llama_token * tokens,
+                       int32_t n_tokens,
+                       char * buf,
+                       int32_t length,
+                       bool remove_special,
+                       bool unparse_special) {
+    return llama_detokenize(vocab, tokens, n_tokens, buf, length,
+                            remove_special, unparse_special);
+}
+
+int32_t glc_chat_apply_template(const char * tmpl,
+                                std::vector<std::string> roles,
+                                std::vector<std::string> contents,
+                                bool add_ass,
+                                char * buf,
+                                int32_t length) {
+    if (roles.size() != contents.size()) {
+        return -2;
+    }
+    std::vector<llama_chat_message> msgs(roles.size());
+    for (size_t i = 0; i < roles.size(); ++i) {
+        msgs[i].role    = roles[i].c_str();
+        msgs[i].content = contents[i].c_str();
+    }
+    return llama_chat_apply_template(tmpl, msgs.data(), msgs.size(),
+                                     add_ass, buf, length);
+}
+
+const char * glc_model_chat_template(const llama_model * model) {
+    return llama_model_chat_template(model, nullptr);
+}
+
+int32_t glc_state_load_file(struct llama_context * ctx,
+                            const char * path_session,
+                            llama_token * tokens_out,
+                            int32_t n_token_capacity) {
+    size_t n_token_count_out = 0;
+    bool ok = llama_state_load_file(ctx, path_session, tokens_out,
+                                    (size_t) n_token_capacity,
+                                    &n_token_count_out);
+    return ok ? (int32_t) n_token_count_out : 0;
+}
 %}
 
+%import "ggml_shim.i"
 %include "guile_typemap.i"
+%include "std_string.i"
 
 %typemap(in) (char *buf, int32_t length) {
     $1 = (char*) SCM_BYTEVECTOR_CONTENTS($input);
     $2 = SCM_BYTEVECTOR_LENGTH($input);
+}
+
+/* llama_model_desc / llama_model_meta_* use (buf, buf_size) naming */
+%typemap(in) (char * buf, size_t buf_size) {
+    $1 = (char*) SCM_BYTEVECTOR_CONTENTS($input);
+    $2 = (size_t) SCM_BYTEVECTOR_LENGTH($input);
 }
 
 %typemap(in) (const char * text, size_t text_len) {
@@ -57,16 +119,14 @@ llama_token_data * llama_token_data_vector_data(std::vector<llama_token_data> &a
 }
 %apply (const char * text, size_t text_len) { (const char * text, int32_t text_len) };
 
-%array_class(llama_token, llama_token_array);  // Make a typemap for arrays of llama_token
-%array_class(llama_token_data, llama_token_data_carray);  // Make a typemap for C style arrays of llama_token
- // note use "carray" instead of "array" to avoid name clash with existing struct llama_token_data_array
-
 %include "llama_c_header.h"
 
 namespace std {
     %template(llama_seq_id_vector) vector<llama_seq_id>;
     %template(llama_token_data_vector) vector<llama_token_data>;
+    %template(string_vector) vector<std::string>;
 }
+
 extern void llama_batch_add(
                  struct llama_batch & batch,
                         llama_token   id,
@@ -74,3 +134,15 @@ extern void llama_batch_add(
     const std::vector<llama_seq_id> & seq_ids,
                                bool   logits);
 extern llama_token_data * llama_token_data_vector_data(std::vector<llama_token_data> &array);
+
+extern struct llama_batch glc_batch_get_one(llama_token * tokens, int32_t n_tokens);
+extern int32_t glc_detokenize(const llama_vocab * vocab, const llama_token * tokens,
+                              int32_t n_tokens, char * buf, int32_t length,
+                              bool remove_special, bool unparse_special);
+extern int32_t glc_chat_apply_template(const char * tmpl,
+                                       std::vector<std::string> roles,
+                                       std::vector<std::string> contents,
+                                       bool add_ass, char * buf, int32_t length);
+extern const char * glc_model_chat_template(const llama_model * model);
+extern int32_t glc_state_load_file(struct llama_context * ctx, const char * path_session,
+                                   llama_token * tokens_out, int32_t n_token_capacity);
