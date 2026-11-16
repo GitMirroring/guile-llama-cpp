@@ -6,6 +6,8 @@
 (use-modules (srfi srfi-64)
              (srfi srfi-1)
              (oop goops)
+             ((ice-9 receive) #:select (receive))
+             (rnrs bytevectors)
              (guile-llama-cpp high)
              ((guile-llama-cpp) #:prefix swig:))
 
@@ -79,6 +81,30 @@
     (let ((toks (llama-restore-state llama path)))
       (test-assert "restored tokens" (> (length toks) 0)))
     (delete-file path)))
+
+(test-group "streaming utf8 split decode"
+  ;; unit-test the internal streaming decoder that lets generate! hand the
+  ;; callback only complete UTF-8 characters across piece boundaries
+  ;; module-local-variable returns the <variable> (or #f) on guile 3.0
+  (define var
+    (module-local-variable (resolve-module '(guile-llama-cpp high))
+                           'split-decodable-utf8))
+  (when (not var)
+    (error "split-decodable-utf8 not found in (guile-llama-cpp high)"))
+  (define helper (variable-ref var))
+  (receive (s carry) (helper (string->utf8 "abc"))
+    (test-assert "valid utf8 fully decoded, empty carry"
+      (and (string=? s "abc") (zero? (bytevector-length carry)))))
+  (receive (s carry) (helper #vu8(226 130)) ; truncated 3-byte char
+    (test-assert "truncated tail carried undecoded"
+      (and (string=? s "") (= (bytevector-length carry) 2))))
+  ;; e + combining tilde U+0301, with the lead CC byte dropped: 65 CC 81 6F 6B
+  ;; becomes 65 81 6F 6B -- decodable prefix "A" (65), carry the rest
+  (receive (s carry) (helper #vu8(#x41 #x81 #x6F #x6B))
+    (test-assert "decodes complete prefix before invalid byte"
+      (and (string=? s "A")
+           (= (bytevector-length carry) 3)
+           (= (bytevector-u8-ref carry 0) #x81)))))
 
 ;; test-end returns the runner; test-runner-current is #f afterwards
 ;; (verified against Guile 3.0 srfi-64)

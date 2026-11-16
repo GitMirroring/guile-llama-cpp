@@ -328,31 +328,65 @@ returns (values array count)"
         (swig:llama-token-to-piece (llama-vocab self) token buf 0 #f)
         buf)))))
 
-(define (bytevector->string* bv)
-  "decode UTF-8, escaping (rather than failing on) incomplete sequences --
-generated pieces may split multi-byte characters"
-  (catch 'decoding-error
-    (lambda () (utf8->string bv))
-    (lambda args (bytevector->string bv "utf-8" 'escape))))
+(define (split-decodable-utf8 bv)
+  "decode the longest valid UTF-8 prefix of bv; returns (values string carry-bytevector).
+generated pieces may split multi-byte characters, so a trailing carry is expected and
+must be prepended to the next piece; bytes that never decode (invalid lead bytes left
+after a complete prefix, or a sequence still truncated at end of stream) stay in carry"
+  (let ((len (bytevector-length bv)))
+    (let loop ((k len))
+      (if (zero? k)
+          (values "" bv)
+          (let ((head (catch 'decoding-error
+                        (lambda ()
+                          (let ((tmp (make-bytevector k)))
+                            (bytevector-copy! bv 0 tmp 0 k)
+                            (utf8->string tmp)))
+                        (lambda args #f))))
+            (if head
+                (let ((carry (make-bytevector (- len k))))
+                  (bytevector-copy! bv k carry 0 (- len k))
+                  (values head carry))
+                (loop (- k 1))))))))
 
 (define (generate! self n-predict callback)
-  "sampling loop after the prompt has been evaluated; returns list of piece bytevectors"
-  (let loop ((count 0) (pieces '()))
+  "sampling loop after the prompt has been evaluated; returns list of piece bytevectors.
+when callback is set, pieces are streamed as complete UTF-8 strings: a pending
+bytevector carries bytes of a character split across piece boundaries; the raw
+bytevectors are still accumulated unchanged for the final joined decode"
+  (let loop ((count 0) (pieces '()) (pending (make-bytevector 0)))
     (let ((id (swig:llama-sampler-sample (llama-sampler self)
                                          (llama-ctx self) -1)))
       (cond
        ((or (>= count n-predict)
             (swig:llama-vocab-is-eog (llama-vocab self) id))
+        ;; final flush of a character truncated by end-of-generation; if even the
+        ;; longest prefix does not decode, the tail is corrupt model output and
+        ;; is dropped silently (the callback only ever sees valid strings)
+        (when (and callback (> (bytevector-length pending) 0))
+          (receive (text carry) (split-decodable-utf8 pending)
+            (when (> (string-length text) 0)
+              (callback text))))
         (reverse pieces))
        (else
         (let ((piece (token-piece self id)))
-          (when (and callback (> (bytevector-length piece) 0))
-            (callback (bytevector->string* piece)))
-          (receive (arr n) (list->token-array (list id))
-            (decode-checked self
-              (swig:glc-batch-get-one (swig:llama-token-array-cast arr) n))
-            (swig:delete-llama-token-array arr))
-          (loop (+ count 1) (cons piece pieces))))))))
+          ;; pending is only threaded when a callback consumes decoded text;
+          ;; without one, skip the merge/decode machinery entirely
+          (let ((pending
+                 (if callback
+                      (let ((merged (if (zero? (bytevector-length pending))
+                                        piece
+                                        (join-bytevectors (list pending piece)))))
+                        (receive (text carry) (split-decodable-utf8 merged)
+                          (when (> (string-length text) 0)
+                            (callback text))
+                          carry))
+                      pending)))
+            (receive (arr n) (list->token-array (list id))
+              (decode-checked self
+                (swig:glc-batch-get-one (swig:llama-token-array-cast arr) n))
+              (swig:delete-llama-token-array arr))
+            (loop (+ count 1) (cons piece pieces) pending))))))))
 
 (define* (llama-complete self prompt
            #:key (n-predict 128) (add-special #t) (parse-special #f)
@@ -408,7 +442,7 @@ generated pieces may split multi-byte characters"
                   (swig:llama-get-embeddings-seq (llama-ctx self) 0)
                   (swig:llama-get-embeddings-ith (llama-ctx self) -1))))
     (when (not ptr)
-      (error "guile-llama-cpp: no embeddings available (pooling ~s)" (llama-pooling self)))
+      (error "guile-llama-cpp: no embeddings available for pooling" (llama-pooling self)))
     (let ((arr (swig:float-array-frompointer ptr)))
       (let loop ((i 0) (acc '()))
         (if (>= i n)
