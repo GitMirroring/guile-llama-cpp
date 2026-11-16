@@ -592,9 +592,7 @@ bin_SCRIPTS = scripts/chat.scm \
     scripts/simple.scm \
     scripts/tokenize.scm
 
-NOCOMP_SOURCES = $(bin_SCRIPTS) scripts/init_common.scm \
-    scripts/utils.scm
-
+NOCOMP_SOURCES = $(bin_SCRIPTS)
 
 # Handle substitution of fully-expanded Autoconf variables.
 do_subst = $(SED)					\
