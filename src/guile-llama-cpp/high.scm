@@ -21,6 +21,8 @@
   #:use-module (oop goops)
   #:use-module (ice-9 format)
   #:use-module (ice-9 iconv)
+  #:use-module ((ice-9 receive) #:select (receive))
+  #:use-module ((rnrs base) #:select (let*-values))
   #:use-module (rnrs bytevectors))
 
 (use-modules (guile-llama-cpp loader))
@@ -241,9 +243,210 @@ returns (values array count)"
     (when (not (= r 0))
       (error "guile-llama-cpp: llama-decode failed with code" r))))
 
+(define (join-bytevectors bvs)
+  "concatenate a list of bytevectors; (rnrs bytevectors) does not export
+   bytevector-append on all guile 3.0 releases, so do it with bytevector-copy!"
+  (let* ((total (apply + (map bytevector-length bvs)))
+         (out (make-bytevector total 0)))
+    (let loop ((bvs bvs) (pos 0))
+      (when (pair? bvs)
+        (let ((len (bytevector-length (car bvs))))
+          (bytevector-copy! (car bvs) 0 out pos len)
+          (loop (cdr bvs) (+ pos len)))))
+    out))
+
+;;; ---- tokenization ----
+
+(define* (llama-tokenize self text #:key (add-special #t) (parse-special #f))
+  (let retry ((cap (max 32 (* 4 (+ 1 (string-length text))))))
+    (let ((arr (swig:new-llama-token-array cap)))
+      (let ((n (swig:llama-tokenize (llama-vocab self) text
+                                    (swig:llama-token-array-cast arr) cap
+                                    add-special parse-special)))
+        (if (< n 0)
+            (begin
+              (swig:delete-llama-token-array arr)
+              (retry (- n)))
+            (let collect ((i 0) (acc '()))
+              (if (>= i n)
+                  (begin
+                    (swig:delete-llama-token-array arr)
+                    (reverse acc))
+                  (collect (+ i 1)
+                           (cons (swig:llama-token-array-getitem arr i) acc)))))))))
+
+(define* (llama-detokenize self tokens #:key (remove-special #t) (unparse-special #f))
+  (receive (arr n) (list->token-array tokens)
+    (let retry ((cap (max 64 (* 8 (+ 1 n)))))
+      (let ((buf (make-bytevector cap 0)))
+        (let ((r (swig:glc-detokenize (llama-vocab self)
+                                      (swig:llama-token-array-cast arr) n
+                                      buf remove-special unparse-special)))
+          (if (< r 0)
+              (retry (- r))
+              (begin
+                (swig:delete-llama-token-array arr)
+                (let ((out (make-bytevector r 0)))
+                  (bytevector-copy! buf 0 out 0 r)
+                  (utf8->string out)))))))))
+
+;;; ---- evaluation and generation ----
+
+(define-method (llama-eval (self <llama>) tokens)
+  (when (null? tokens)
+    (error "guile-llama-cpp: llama-eval called with empty token list"))
+  (let ((chunk-size (max 1 (llama-n-batch self))))
+    (let outer ((rest tokens))
+      (when (pair? rest)
+        (let*-values (((chunk tail) (split-at-most rest chunk-size)))
+          (receive (arr n) (list->token-array chunk)
+            (decode-checked self
+              (swig:glc-batch-get-one (swig:llama-token-array-cast arr) n))
+            (swig:delete-llama-token-array arr))
+          (outer tail))))))
+
+(define (split-at-most lst n)
+  (let loop ((lst lst) (i 0) (acc '()))
+    (if (or (null? lst) (>= i n))
+        (values (reverse acc) lst)
+        (loop (cdr lst) (+ i 1) (cons (car lst) acc)))))
+
+(define (token-piece self token)
+  "bytevector of the UTF-8 text of one token piece"
+  (let ((n (swig:llama-token-to-piece (llama-vocab self) token
+                                      (make-bytevector 8 0) 0 #f)))
+    (cond
+     ((> n 0)
+      (let ((buf (make-bytevector 8 0)))
+        (swig:llama-token-to-piece (llama-vocab self) token buf 0 #f)
+        (let ((out (make-bytevector n 0)))
+          (bytevector-copy! buf 0 out 0 n)
+          out)))
+     ((= n 0) (make-bytevector 0))
+     (else
+      (let ((buf (make-bytevector (- n) 0)))
+        (swig:llama-token-to-piece (llama-vocab self) token buf 0 #f)
+        buf)))))
+
+(define (bytevector->string* bv)
+  "decode UTF-8, escaping (rather than failing on) incomplete sequences --
+generated pieces may split multi-byte characters"
+  (catch 'decoding-error
+    (lambda () (utf8->string bv))
+    (lambda args (bytevector->string bv "utf-8" 'escape))))
+
+(define (generate! self n-predict callback)
+  "sampling loop after the prompt has been evaluated; returns list of piece bytevectors"
+  (let loop ((count 0) (pieces '()))
+    (let ((id (swig:llama-sampler-sample (llama-sampler self)
+                                         (llama-ctx self) -1)))
+      (cond
+       ((or (>= count n-predict)
+            (swig:llama-vocab-is-eog (llama-vocab self) id))
+        (reverse pieces))
+       (else
+        (let ((piece (token-piece self id)))
+          (when (and callback (> (bytevector-length piece) 0))
+            (callback (bytevector->string* piece)))
+          (receive (arr n) (list->token-array (list id))
+            (decode-checked self
+              (swig:glc-batch-get-one (swig:llama-token-array-cast arr) n))
+            (swig:delete-llama-token-array arr))
+          (loop (+ count 1) (cons piece pieces))))))))
+
+(define* (llama-complete self prompt
+           #:key (n-predict 128) (add-special #t) (parse-special #f)
+           (callback #f))
+  (llama-reset self)
+  (llama-eval self
+    (llama-tokenize self prompt
+      #:add-special add-special #:parse-special parse-special))
+  (let ((pieces (generate! self n-predict callback)))
+    (if (null? pieces)
+        ""
+        (utf8->string (join-bytevectors pieces)))))
+
+;;; ---- chat ----
+
+(define (chat-render tmpl messages add-ass)
+  (let ((roles (map car messages))
+        (contents (map cdr messages)))
+    (let retry ((cap 256))
+      (let ((buf (make-bytevector cap 0)))
+        (let ((n (swig:glc-chat-apply-template tmpl roles contents add-ass buf)))
+          (cond
+           ((< n 0)
+            (error "guile-llama-cpp: chat template rendering failed" n tmpl))
+           ((>= n cap)
+            ;; v1.0.0 returns the full needed size and truncates the buffer
+            (retry (* 2 (+ n 1))))
+           (else
+            (let ((out (make-bytevector n 0)))
+              (bytevector-copy! buf 0 out 0 n)
+              (utf8->string out)))))))))
+
+(define* (llama-chat self messages
+           #:key (n-predict 128) (callback #f) (add-generation-prompt #t))
+  (let ((tmpl (swig:glc-model-chat-template (llama-model self))))
+    (when (or (not tmpl) (string-null? tmpl))
+      (error "guile-llama-cpp: model provides no chat template; use llama-complete"))
+    (llama-complete self
+      (chat-render tmpl messages add-generation-prompt)
+      #:n-predict n-predict
+      #:callback callback
+      #:parse-special #t)))
+
+;;; ---- embeddings ----
+
+(define-method (llama-embed (self <llama>) text)
+  (when (not (llama-embeddings? self))
+    (error "guile-llama-cpp: llama-embed requires #:embeddings #t at construction"))
+  (llama-reset self)
+  (llama-eval self (llama-tokenize self text))
+  (let* ((n (swig:llama-model-n-embd (llama-model self)))
+         (ptr (if (memq (llama-pooling self) '(mean cls last))
+                  (swig:llama-get-embeddings-seq (llama-ctx self) 0)
+                  (swig:llama-get-embeddings-ith (llama-ctx self) -1))))
+    (when (not ptr)
+      (error "guile-llama-cpp: no embeddings available (pooling ~s)" (llama-pooling self)))
+    (let ((arr (swig:float-array-frompointer ptr)))
+      (let loop ((i 0) (acc '()))
+        (if (>= i n)
+            (reverse acc)
+            (loop (+ i 1) (cons (swig:float-array-getitem arr i) acc)))))))
+
+;;; ---- state ----
+
+(define* (llama-save-state self path #:key (tokens '()))
+  (receive (arr n) (list->token-array tokens)
+    (let ((ok (swig:llama-state-save-file (llama-ctx self) path
+                                          (swig:llama-token-array-cast arr) n)))
+      (swig:delete-llama-token-array arr)
+      (when (not ok)
+        (error "guile-llama-cpp: failed to save state" path))
+      #t)))
+
+(define-method (llama-restore-state (self <llama>) path)
+  (let* ((cap (+ (llama-n-ctx self) (llama-n-batch self)))
+         (arr (swig:new-llama-token-array cap)))
+    (let ((n (swig:glc-state-load-file (llama-ctx self) path
+                                       (swig:llama-token-array-cast arr) cap)))
+      (let ((tokens (let collect ((i 0) (acc '()))
+                      (if (>= i n)
+                          (reverse acc)
+                          (collect (+ i 1)
+                                   (cons (swig:llama-token-array-getitem arr i) acc))))))
+        (swig:delete-llama-token-array arr)
+        (when (zero? n)
+          (error "guile-llama-cpp: failed to restore state" path))
+        tokens))))
+
 ;;; exported names
 (export <llama>
         llama-model llama-ctx llama-vocab llama-sampler
         llama-n-ctx llama-n-batch llama-n-vocab llama-model-desc
         llama-pooling llama-embeddings?
-        llama-reset close-llama)
+        llama-reset close-llama
+        llama-tokenize llama-detokenize llama-eval
+        llama-complete llama-chat llama-embed
+        llama-save-state llama-restore-state)

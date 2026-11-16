@@ -4,6 +4,7 @@
 ;;;     LGPL v3+ -- see src/llama.i for the full notice
 
 (use-modules (srfi srfi-64)
+             (srfi srfi-1)
              (oop goops)
              (guile-llama-cpp high)
              ((guile-llama-cpp) #:prefix swig:))
@@ -36,6 +37,48 @@
   (test-assert "effective n-ctx"  (>= (llama-n-ctx llama) 128))
   (test-assert "model desc"
     (and (string? (llama-model-desc llama)) (> (string-length (llama-model-desc llama)) 0))))
+
+(test-group "tokenize round trip"
+  (define text "The quick brown fox jumps over the lazy dog.")
+  (define toks (llama-tokenize llama text))
+  (test-assert "tokens produced" (and (> (length toks) 3) (every integer? toks)))
+  (test-assert "detokenize contains words"
+    (let ((back (llama-detokenize llama toks)))
+      (and (string? back) (string-contains back "quick") (string-contains back "lazy")))))
+
+(test-group "greedy completion"
+  (define seen '())
+  (define out
+    (llama-complete llama "One, two, three, four,"
+      #:n-predict 8
+      #:callback (lambda (piece) (set! seen (cons piece seen)))))
+  (test-assert "returns a string" (and (string? out) (> (string-length out) 0)))
+  (test-assert "callback fired" (> (length seen) 0)))
+
+(test-group "chat"
+  ;; skip gracefully if the test model provides no built-in chat template,
+  ;; but never silently pass when a template exists
+  (let ((tmpl (swig:glc-model-chat-template (llama-model llama))))
+    (cond
+     ((or (not tmpl) (string-null? tmpl))
+      (format (current-error-port) "note: test model has no chat template; chat skipped\n"))
+     (else
+      (let ((reply (llama-chat llama `(("user" . "Reply with the single word OK."))
+                               #:n-predict 8)))
+        (test-assert "reply is a string" (string? reply)))))))
+
+(test-group "state save/restore"
+  ;; llama.cpp persists exactly the token list handed to llama-state-save-file,
+  ;; so save the prompt tokens that were evaluated into the context; restoring
+  ;; after a reset must give a non-empty token list back
+  (let ((path (string-append "/tmp/glcstate-" (number->string (getpid)) ".bin"))
+        (ptoks (llama-tokenize llama "Remember this number: 42.")))
+    (llama-eval llama ptoks)
+    (llama-save-state llama path #:tokens ptoks)
+    (llama-reset llama)
+    (let ((toks (llama-restore-state llama path)))
+      (test-assert "restored tokens" (> (length toks) 0)))
+    (delete-file path)))
 
 ;; test-end returns the runner; test-runner-current is #f afterwards
 ;; (verified against Guile 3.0 srfi-64)
