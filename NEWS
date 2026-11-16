@@ -1,3 +1,20 @@
+   version 0.3      20261115
+      * ported to llama.cpp 1.0: new model/context lifecycle, vocab API,
+        sampler-chain sampling in C (replacing the sample free functions
+        removed upstream; the old loader and context-creation entry points
+        are gone)
+      * new high-level GOOPS API (guile-llama-cpp high): <llama> class with
+        llama-complete, llama-chat, llama-embed, llama-tokenize/detokenize,
+        llama-save-state/restore-state, modeled on llama-cpp-python
+      * module split: (guile-llama-cpp) keeps the raw SWIG bindings; new
+        (guile-llama-cpp loader) loads the extension library
+      * keyword-taking entry points (llama-complete, llama-chat, ...) are
+        plain procedures rather than GOOPS generics, as Guile 3.0 cannot
+        parse define-method together with keyword arguments
+      * build: llama.cpp detected via pkg-config; test suite with make check
+      * chat scripts rewritten on the high-level API; the old --embedding
+        script flag is gone, embeddings are available via llama-embed
+
    version 0.2      20240629
       * introduction of chat.scm, with more control over char parameters
       * chat scripts now output long replies from LLM

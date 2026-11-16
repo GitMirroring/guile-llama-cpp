@@ -59,6 +59,8 @@
 (define %source-dir (dirname (current-filename)))
 
 
+;; note: this binding requires llama.cpp >= 1.0; update the input package
+;; source when a guix llama-cpp >= 1.0 release is packaged.
 (define-public llama-cpp-cpu-only
   (let ((base llama-cpp))
     (package/inherit base
@@ -71,7 +73,7 @@
 
 (package
   (name "guile_llama_cpp")
-  (version "0.2")
+  (version "0.3")
   (source (local-file %source-dir
                         #:recursive? #t
                         #:select? (git-predicate %source-dir)))
