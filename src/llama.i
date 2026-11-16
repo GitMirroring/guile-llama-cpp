@@ -119,6 +119,24 @@ int32_t glc_state_load_file(struct llama_context * ctx,
 }
 %apply (const char * text, size_t text_len) { (const char * text, int32_t text_len) };
 
+/* Documented binding semantic: when a llama.cpp constructor/accessor returns
+   NULL (e.g. llama_model_load_from_file on a non-loadable file), the guile
+   backend's default SWIGTYPE * out typemap would wrap the NULL pointer as a
+   typed pointer object (truthy), so Scheme guards like (when (not model) ...)
+   never fire and later calls dereference NULL and segfault.  Override the
+   default so any NULL SWIGTYPE * becomes #f.  The guile backend has no
+   $1_isnull and no SWIG_as_voidptr (those are python/php constructs); its
+   SWIG_NewPointerObj macro already casts to (void*), so test $1 directly.
+   This also covers float * (llama_get_embeddings*); llama_c_header.h has no
+   const-qualified pointer returns, and high.scm's guards use (not ptr), so #f
+   is the correct value there too. */
+%typemap(out) SWIGTYPE * %{
+  if ($1)
+    $result = SWIG_NewPointerObj($1, $1_descriptor, 0);
+  else
+    $result = SCM_BOOL_F;
+%}
+
 %include "llama_c_header.h"
 
 namespace std {

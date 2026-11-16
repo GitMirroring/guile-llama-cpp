@@ -22,6 +22,21 @@
   (and (string? (swig:llama-print-system-info))
        (string-contains (swig:llama-print-system-info) "CPU")))
 
+(test-group "NULL pointer becomes #f"
+  ;; a file that exists but is not a loadable GGUF: llama_model_load_from_file
+  ;; returns NULL.  The binding must surface #f (not a typed-NULL pointer
+  ;; object) so the low-level guard sees falsy and the high-level <llama>
+  ;; constructor raises instead of dereferencing NULL and segfaulting
+  (let ((junk (string-append "/tmp/glcjunk-" (number->string (getpid)) ".gguf")))
+    (call-with-output-file junk (lambda (p) (display "not a gguf\n" p)))
+    (test-assert "low-level NULL model -> #f"
+      (not (swig:llama-model-load-from-file junk (swig:llama-model-default-params))))
+    (test-assert "high-level bad model path raises"
+      (catch #t
+        (lambda () (make <llama> #:model-path junk #:n-ctx 32) #f)
+        (lambda args #t)))
+    (delete-file junk)))
+
 (define llama #f)
 
 (test-group "model construction"

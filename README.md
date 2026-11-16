@@ -105,6 +105,10 @@ llama-model-get-vocab, llama-sampler-chain-init. The module
 place, otherwise the dynamic linker must find it (together with the
 llama.cpp shared libraries) via LD_LIBRARY_PATH — `make install` into the
 default libdir, or `./pre-inst-env` from the build tree, take care of this.
+When llama.cpp returns NULL (e.g. `llama-model-load-from-file` on a file that
+exists but is not a loadable GGUF) the low-level binding returns `#f`; the
+high-level `<llama>` constructor turns such a failure into a descriptive
+Scheme error instead of dereferencing NULL.
 
 ## environment variables
 
