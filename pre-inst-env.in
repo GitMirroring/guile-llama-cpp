@@ -26,7 +26,7 @@ GUILE_LOAD_COMPILED_PATH="@GUILE_LOAD_COMPILED_PATH@"
 GUILE_LOAD_PATH="@GUILE_LOAD_PATH@"
 
 GUILE_LOAD_COMPILED_PATH="$abs_top_builddir${GUILE_LOAD_COMPILED_PATH:+:}$GUILE_LOAD_COMPILED_PATH"
-GUILE_LOAD_PATH="$abs_top_builddir:$abs_top_srcdir/scripts:$abs_top_srcdir${GUILE_LOAD_PATH:+:}:$GUILE_LOAD_PATH"
+GUILE_LOAD_PATH="$abs_top_builddir:$abs_top_srcdir/src:$abs_top_srcdir/scripts:$abs_top_srcdir${GUILE_LOAD_PATH:+:}:$GUILE_LOAD_PATH"
 
 export GUILE_LOAD_COMPILED_PATH GUILE_LOAD_PATH
 
@@ -34,4 +34,5 @@ PATH="$abs_top_srcdir/scripts:$PATH"
 export PATH
 
 export LD_LIBRARY_PATH="$abs_top_builddir/src/.libs:$LD_LIBRARY_PATH"    #adding libtool .lib directory to load path
+export GUILE_LLAMA_CPP_LIB="$abs_top_builddir/src/.libs/libguile_llama_cpp.so"
 exec "$@"

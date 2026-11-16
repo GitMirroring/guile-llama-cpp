@@ -15,7 +15,7 @@
 @SET_MAKE@
 
 ####
-#### Copyright 2024 Li-Cheng (Andy) Tai
+#### Copyright 2024-2026 Li-Cheng (Andy) Tai
 #### atai@atai.org.
 
 #### This file is part of guile_llama_cpp.
@@ -33,6 +33,7 @@
 #### You should have received a copy of the GNU Lesser General Public License
 #### along with guile_llama_cpp. If not, see <https://www.gnu.org/licenses/>.
 ####
+
 
 VPATH = @srcdir@
 am__is_gnu_make = { \
@@ -116,7 +117,8 @@ am__aclocal_m4_deps = $(top_srcdir)/m4/libtool.m4 \
 	$(top_srcdir)/m4/m4_ax_pkg_swig.m4 $(top_srcdir)/configure.ac
 am__configure_deps = $(am__aclocal_m4_deps) $(CONFIGURE_DEPENDENCIES) \
 	$(ACLOCAL_M4)
-DIST_COMMON = $(srcdir)/Makefile.am $(am__DIST_COMMON)
+DIST_COMMON = $(srcdir)/Makefile.am $(dist_guilego_DATA) \
+	$(dist_guilemod_DATA) $(am__DIST_COMMON)
 mkinstalldirs = $(install_sh) -d
 CONFIG_CLEAN_FILES =
 CONFIG_CLEAN_VPATH_FILES =
@@ -147,7 +149,8 @@ am__uninstall_files_from_dir = { \
     || { echo " ( cd '$$dir' && rm -f" $$files ")"; \
          $(am__cd) "$$dir" && rm -f $$files; }; \
   }
-am__installdirs = "$(DESTDIR)$(libdir)"
+am__installdirs = "$(DESTDIR)$(libdir)" "$(DESTDIR)$(guilegodir)" \
+	"$(DESTDIR)$(guilemoddir)"
 LTLIBRARIES = $(lib_LTLIBRARIES)
 am__DEPENDENCIES_1 =
 libguile_llama_cpp_la_DEPENDENCIES = $(am__DEPENDENCIES_1) \
@@ -206,6 +209,7 @@ am__can_run_installinfo = \
     n|no|NO) false;; \
     *) (install-info --version) >/dev/null 2>&1;; \
   esac
+DATA = $(dist_guilego_DATA) $(dist_guilemod_DATA)
 am__tagged_files = $(HEADERS) $(SOURCES) $(TAGS_FILES) $(LISP)
 # Read a list of newline-separated strings from the standard input,
 # and print each of them once, without duplicates.  Input order is
@@ -239,7 +243,6 @@ CC = @CC@
 CCDEPMODE = @CCDEPMODE@
 CFLAGS = @CFLAGS@
 COPYRIGHT = @COPYRIGHT@
-CPP = @CPP@
 CPPFLAGS = @CPPFLAGS@
 CSCOPE = @CSCOPE@
 CTAGS = @CTAGS@
@@ -364,6 +367,7 @@ pdfdir = @pdfdir@
 prefix = @prefix@
 program_transform_name = @program_transform_name@
 psdir = @psdir@
+runstatedir = @runstatedir@
 sbindir = @sbindir@
 sharedstatedir = @sharedstatedir@
 srcdir = @srcdir@
@@ -373,7 +377,7 @@ top_build_prefix = @top_build_prefix@
 top_builddir = @top_builddir@
 top_srcdir = @top_srcdir@
 BUILT_SOURCES = llama_wrap.cxx
-EXTRA_DIST = llama.i guile_typemap.i notes.txt llama_c_header.h
+EXTRA_DIST = llama.i ggml_shim.i guile_typemap.i notes.txt llama_c_header.h
 
 # reference: https://stackoverflow.com/a/5674708
 # telling this is meant as a plugin (shared library plugin)
@@ -382,11 +386,25 @@ libguile_llama_cpp_la_SOURCES = $(BUILT_SOURCES)
 libguile_llama_cpp_la_CPPFLAGS = $(GUILE_CFLAGS) $(LLAMA_CFLAGS) -fPIC
 libguile_llama_cpp_la_LIBADD = $(GUILE_LIBS) $(LLAMA_LIBS) -lm  -lstdc++
 libguile_llama_cpp_la_LDFLAGS = -module -avoid-version -shared
+
+#### high-level scheme modules: (guile-llama-cpp loader) (guile-llama-cpp high)
+MODFILES = guile-llama-cpp/loader.scm guile-llama-cpp/high.scm
+MOBJECTS = $(MODFILES:%.scm=%.go)
+GUILE_WARNINGS = -Wunbound-variable -Warity-mismatch -Wformat
+SUFFIXES = .scm .go
+guilemoddir = $(guilemoduledir)/guile-llama-cpp
+guilegodir = $(guileobjectdir)/guile-llama-cpp
+dist_guilemod_DATA = $(MODFILES)
+dist_guilego_DATA = $(MOBJECTS)
+
+# make sure source files are installed before compiled files
+guile_install_go_files = install-dist_guilegoDATA
+CLEANFILES = $(MOBJECTS) llama_wrap.cxx
 all: $(BUILT_SOURCES)
 	$(MAKE) $(AM_MAKEFLAGS) all-am
 
 .SUFFIXES:
-.SUFFIXES: .cxx .lo .o .obj
+.SUFFIXES: .scm .go .cxx .lo .o .obj
 $(srcdir)/Makefile.in:  $(srcdir)/Makefile.am  $(am__configure_deps)
 	@for dep in $?; do \
 	  case '$(am__configure_deps)' in \
@@ -505,6 +523,48 @@ mostlyclean-libtool:
 
 clean-libtool:
 	-rm -rf .libs _libs
+install-dist_guilegoDATA: $(dist_guilego_DATA)
+	@$(NORMAL_INSTALL)
+	@list='$(dist_guilego_DATA)'; test -n "$(guilegodir)" || list=; \
+	if test -n "$$list"; then \
+	  echo " $(MKDIR_P) '$(DESTDIR)$(guilegodir)'"; \
+	  $(MKDIR_P) "$(DESTDIR)$(guilegodir)" || exit 1; \
+	fi; \
+	for p in $$list; do \
+	  if test -f "$$p"; then d=; else d="$(srcdir)/"; fi; \
+	  echo "$$d$$p"; \
+	done | $(am__base_list) | \
+	while read files; do \
+	  echo " $(INSTALL_DATA) $$files '$(DESTDIR)$(guilegodir)'"; \
+	  $(INSTALL_DATA) $$files "$(DESTDIR)$(guilegodir)" || exit $$?; \
+	done
+
+uninstall-dist_guilegoDATA:
+	@$(NORMAL_UNINSTALL)
+	@list='$(dist_guilego_DATA)'; test -n "$(guilegodir)" || list=; \
+	files=`for p in $$list; do echo $$p; done | sed -e 's|^.*/||'`; \
+	dir='$(DESTDIR)$(guilegodir)'; $(am__uninstall_files_from_dir)
+install-dist_guilemodDATA: $(dist_guilemod_DATA)
+	@$(NORMAL_INSTALL)
+	@list='$(dist_guilemod_DATA)'; test -n "$(guilemoddir)" || list=; \
+	if test -n "$$list"; then \
+	  echo " $(MKDIR_P) '$(DESTDIR)$(guilemoddir)'"; \
+	  $(MKDIR_P) "$(DESTDIR)$(guilemoddir)" || exit 1; \
+	fi; \
+	for p in $$list; do \
+	  if test -f "$$p"; then d=; else d="$(srcdir)/"; fi; \
+	  echo "$$d$$p"; \
+	done | $(am__base_list) | \
+	while read files; do \
+	  echo " $(INSTALL_DATA) $$files '$(DESTDIR)$(guilemoddir)'"; \
+	  $(INSTALL_DATA) $$files "$(DESTDIR)$(guilemoddir)" || exit $$?; \
+	done
+
+uninstall-dist_guilemodDATA:
+	@$(NORMAL_UNINSTALL)
+	@list='$(dist_guilemod_DATA)'; test -n "$(guilemoddir)" || list=; \
+	files=`for p in $$list; do echo $$p; done | sed -e 's|^.*/||'`; \
+	dir='$(DESTDIR)$(guilemoddir)'; $(am__uninstall_files_from_dir)
 
 ID: $(am__tagged_files)
 	$(am__define_uniq_tagged_files); mkid -fID $$unique
@@ -593,9 +653,9 @@ distdir-am: $(DISTFILES)
 check-am: all-am
 check: $(BUILT_SOURCES)
 	$(MAKE) $(AM_MAKEFLAGS) check-am
-all-am: Makefile $(LTLIBRARIES)
+all-am: Makefile $(LTLIBRARIES) $(DATA)
 installdirs:
-	for dir in "$(DESTDIR)$(libdir)"; do \
+	for dir in "$(DESTDIR)$(libdir)" "$(DESTDIR)$(guilegodir)" "$(DESTDIR)$(guilemoddir)"; do \
 	  test -z "$$dir" || $(MKDIR_P) "$$dir"; \
 	done
 install: $(BUILT_SOURCES)
@@ -622,6 +682,7 @@ install-strip:
 mostlyclean-generic:
 
 clean-generic:
+	-test -z "$(CLEANFILES)" || rm -f $(CLEANFILES)
 
 distclean-generic:
 	-test -z "$(CONFIG_CLEAN_FILES)" || rm -f $(CONFIG_CLEAN_FILES)
@@ -654,7 +715,7 @@ info: info-am
 
 info-am:
 
-install-data-am:
+install-data-am: install-dist_guilegoDATA install-dist_guilemodDATA
 
 install-dvi: install-dvi-am
 
@@ -700,7 +761,8 @@ ps: ps-am
 
 ps-am:
 
-uninstall-am: uninstall-libLTLIBRARIES
+uninstall-am: uninstall-dist_guilegoDATA uninstall-dist_guilemodDATA \
+	uninstall-libLTLIBRARIES
 
 .MAKE: all check install install-am install-exec install-strip
 
@@ -709,19 +771,29 @@ uninstall-am: uninstall-libLTLIBRARIES
 	ctags ctags-am distclean distclean-compile distclean-generic \
 	distclean-libtool distclean-tags distdir dvi dvi-am html \
 	html-am info info-am install install-am install-data \
-	install-data-am install-dvi install-dvi-am install-exec \
-	install-exec-am install-html install-html-am install-info \
-	install-info-am install-libLTLIBRARIES install-man install-pdf \
-	install-pdf-am install-ps install-ps-am install-strip \
-	installcheck installcheck-am installdirs maintainer-clean \
-	maintainer-clean-generic mostlyclean mostlyclean-compile \
-	mostlyclean-generic mostlyclean-libtool pdf pdf-am ps ps-am \
-	tags tags-am uninstall uninstall-am uninstall-libLTLIBRARIES
+	install-data-am install-dist_guilegoDATA \
+	install-dist_guilemodDATA install-dvi install-dvi-am \
+	install-exec install-exec-am install-html install-html-am \
+	install-info install-info-am install-libLTLIBRARIES \
+	install-man install-pdf install-pdf-am install-ps \
+	install-ps-am install-strip installcheck installcheck-am \
+	installdirs maintainer-clean maintainer-clean-generic \
+	mostlyclean mostlyclean-compile mostlyclean-generic \
+	mostlyclean-libtool pdf pdf-am ps ps-am tags tags-am uninstall \
+	uninstall-am uninstall-dist_guilegoDATA \
+	uninstall-dist_guilemodDATA uninstall-libLTLIBRARIES
 
 .PRECIOUS: Makefile
 
-llama_wrap.cxx: $(abs_srcdir)/llama.i $(abs_srcdir)/guile_typemap.i $(abs_srcdir)/llama_c_header.h
+llama_wrap.cxx: $(abs_srcdir)/llama.i $(abs_srcdir)/ggml_shim.i \
+  $(abs_srcdir)/guile_typemap.i $(abs_srcdir)/llama_c_header.h
 	$(SWIG) -c++ -guile -Linkage module -I${C_INCLUDE_PATH} $(abs_srcdir)/llama.i
+.scm.go:
+	$(AM_V_GEN)$(top_builddir)/pre-inst-env $(GUILE_TOOLS) compile $(GUILE_WARNINGS) -o "$@" "$<"
+
+# compiling modules loads the extension; build it first
+$(MOBJECTS): libguile_llama_cpp.la
+$(guile_install_go_files): install-dist_guilemodDATA
 
 # Tell versions [3.59,3.63) of GNU make to not export all variables.
 # Otherwise a system limit (for SysV at least) may be exceeded.

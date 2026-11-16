@@ -62,7 +62,7 @@ SUFFIXES = .scm .go
 	$(AM_V_GEN)$(top_builddir)/pre-inst-env $(GUILE_TOOLS) compile $(GUILE_WARNINGS) -o "$@" "$<"
 
 
-TESTS =
+TESTS = tests/test-basic.sh
 
 TEST_EXTENSIONS = .scm
 SCM_LOG_DRIVER =                                \
@@ -79,7 +79,8 @@ AM_SCM_LOG_FLAGS = --no-auto-compile -L "$(top_srcdir)"
 AM_TESTS_ENVIRONMENT = abs_top_srcdir="$(abs_top_srcdir)"
 
 EXTRA_DIST += README.md \
-              COPYING
+              COPYING \
+              tests/test-basic.sh tests/test-basic.scm
 
 ACLOCAL_AMFLAGS = -I m4
 

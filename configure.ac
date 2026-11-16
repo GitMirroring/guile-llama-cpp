@@ -23,11 +23,11 @@ atai@atai.org
 ]])
 
 
-AC_INIT(guile_llama_cpp, 0.2)
+AC_INIT(guile_llama_cpp, 0.3)
 
-AC_SUBST(VERSION, "\"0.2\"")
+AC_SUBST(VERSION, "\"0.3\"")
 AC_SUBST(AUTHOR, "\"Andy Tai\"")
-AC_SUBST(COPYRIGHT, "'(2024)")
+AC_SUBST(COPYRIGHT, "'(2024-2026)")
 AC_SUBST(LICENSE, lgpl3+)
 AC_COPYRIGHT(GUILE_LLAMAPCPP_CONFIGURE_COPYRIGHT)
 
@@ -59,10 +59,33 @@ AX_PKG_SWIG(
 )
 AX_SWIG_ENABLE_CXX
 
-dnl check for existenve of llama-cpp; TO DO
-dnl for now, assuming it exists; no check
+dnl Detect llama.cpp (>= 1.0) via pkg-config.  Point PKG_CONFIG_PATH at the
+dnl lib/pkgconfig directory of the llama.cpp installation.
+PKG_CHECK_MODULES([LLAMA], [llama],
+  [
+    dnl llama.cpp v1.0 static-only installs list only -lggml -lggml-base -lllama
+    dnl in llama.pc; the CPU backend must be linked explicitly or no backend
+    dnl registers at runtime.
+    LLAMA_LIBS="$LLAMA_LIBS -lggml-cpu"
+
+    dnl verify the library links and the CPU backend is usable
+    save_CPPFLAGS="$CPPFLAGS"; save_LIBS="$LIBS"
+    CPPFLAGS="$CPPFLAGS $LLAMA_CFLAGS"
+    LIBS="$LIBS $LLAMA_LIBS"
+    AC_LINK_IFELSE(
+      [AC_LANG_PROGRAM([[#include <llama.h>]],
+                       [[llama_backend_init();
+                         if (!llama_print_system_info()) return 1;]])],
+      [],
+      [AC_MSG_ERROR([llama.cpp >= 1.0 detected via pkg-config but failed to link.
+Check that the installation contains static or shared libllama/libggml* libraries.])])
+    CPPFLAGS="$save_CPPFLAGS"
+    LIBS="$save_LIBS"
+  ],
+  [AC_MSG_ERROR([llama.cpp >= 1.0 with pkg-config support is required.
+Set PKG_CONFIG_PATH to the lib/pkgconfig directory of your llama.cpp installation.])])
 AC_SUBST([LLAMA_CFLAGS])
-AC_SUBST([LLAMA_LIBS], "-lllama")
+AC_SUBST([LLAMA_LIBS])
 
 
 PKG_CHECK_MODULES([GUILE], [guile-3.0 >= 3.0],
