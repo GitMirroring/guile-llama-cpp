@@ -394,7 +394,7 @@ am__DIST_COMMON = $(srcdir)/Makefile.in $(srcdir)/pre-inst-env.in \
 	$(top_srcdir)/build-aux/test-driver AUTHORS COPYING \
 	COPYING.LESSER ChangeLog INSTALL NEWS README.md \
 	build-aux/compile build-aux/config.guess \
-	build-aux/config.rpath build-aux/config.sub \
+	build-aux/config.rpath build-aux/config.sub build-aux/depcomp \
 	build-aux/install-sh build-aux/ltmain.sh build-aux/missing
 DISTFILES = $(DIST_COMMON) $(DIST_SOURCES) $(TEXINFOS) $(EXTRA_DIST)
 distdir = $(PACKAGE)-$(VERSION)
@@ -498,6 +498,7 @@ LIBTOOL = @LIBTOOL@
 LICENSE = @LICENSE@
 LIPO = @LIPO@
 LLAMA_CFLAGS = @LLAMA_CFLAGS@
+LLAMA_LIBDIR = @LLAMA_LIBDIR@
 LLAMA_LIBS = @LLAMA_LIBS@
 LN_S = @LN_S@
 LTLIBOBJS = @LTLIBOBJS@
@@ -632,7 +633,7 @@ SCM_LOG_DRIVER = \
 # not indivdual test names.
 AM_SCM_LOG_DRIVER_FLAGS = --brief=yes
 AM_SCM_LOG_FLAGS = --no-auto-compile -L "$(top_srcdir)"
-AM_TESTS_ENVIRONMENT = abs_top_srcdir="$(abs_top_srcdir)"
+AM_TESTS_ENVIRONMENT = abs_top_srcdir="$(abs_top_srcdir)" abs_top_builddir="$(abs_top_builddir)"
 ACLOCAL_AMFLAGS = -I m4
 CLEANFILES = \
   $(GOBJECTS)					\

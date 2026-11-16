@@ -694,6 +694,7 @@ GUILE
 GUILE_EFFECTIVE_VERSION
 GUILE_LIBS
 GUILE_CFLAGS
+LLAMA_LIBDIR
 LLAMA_LIBS
 LLAMA_CFLAGS
 PKG_CONFIG_LIBDIR
@@ -17219,7 +17220,13 @@ printf "%s\n" "$as_me: WARNING: cannot determine SWIG version" >&2;}
         fi
 
 
-AX_SWIG_ENABLE_CXX
+
+
+
+        if test "z$SWIG" != "z"; then
+                SWIG="$SWIG -c++"
+        fi
+
 
 
 
@@ -17454,6 +17461,9 @@ rm -f core conftest.err conftest.$ac_objext conftest.beam \
 
 fi
 
+
+
+LLAMA_LIBDIR="$($PKG_CONFIG --variable=libdir llama 2>/dev/null)"
 
 
 

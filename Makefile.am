@@ -76,7 +76,7 @@ AM_SCM_LOG_DRIVER_FLAGS = --brief=yes
 
 AM_SCM_LOG_FLAGS = --no-auto-compile -L "$(top_srcdir)"
 
-AM_TESTS_ENVIRONMENT = abs_top_srcdir="$(abs_top_srcdir)"
+AM_TESTS_ENVIRONMENT = abs_top_srcdir="$(abs_top_srcdir)" abs_top_builddir="$(abs_top_builddir)"
 
 EXTRA_DIST += README.md \
               COPYING \

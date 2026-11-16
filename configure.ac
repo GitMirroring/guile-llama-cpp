@@ -87,6 +87,10 @@ Set PKG_CONFIG_PATH to the lib/pkgconfig directory of your llama.cpp installatio
 AC_SUBST([LLAMA_CFLAGS])
 AC_SUBST([LLAMA_LIBS])
 
+dnl directory holding libllama.so, needed at build/test time by pre-inst-env
+LLAMA_LIBDIR="$($PKG_CONFIG --variable=libdir llama 2>/dev/null)"
+AC_SUBST([LLAMA_LIBDIR])
+
 
 PKG_CHECK_MODULES([GUILE], [guile-3.0 >= 3.0],
                   [
