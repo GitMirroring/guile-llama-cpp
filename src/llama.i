@@ -127,9 +127,12 @@ int32_t glc_state_load_file(struct llama_context * ctx,
    default so any NULL SWIGTYPE * becomes #f.  The guile backend has no
    $1_isnull and no SWIG_as_voidptr (those are python/php constructs); its
    SWIG_NewPointerObj macro already casts to (void*), so test $1 directly.
-   This also covers float * (llama_get_embeddings*); llama_c_header.h has no
-   const-qualified pointer returns, and high.scm's guards use (not ptr), so #f
-   is the correct value there too. */
+   This also covers float * (llama_get_embeddings*).  The NULL-guarded entry
+   points (model/ctx/sampler constructors) are non-const returns, but
+   const-qualified pointer returns (e.g. llama_model_get_vocab) map NULL to #f
+   the same way: SWIG strips const when resolving out-typemaps, so this rule
+   applies unchanged.  All Scheme-side guards test falsiness, so #f is the
+   correct value in every case. */
 %typemap(out) SWIGTYPE * %{
   if ($1)
     $result = SWIG_NewPointerObj($1, $1_descriptor, 0);

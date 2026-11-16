@@ -55,6 +55,18 @@
   (test-assert "model desc"
     (and (string? (llama-model-desc llama)) (> (string-length (llama-model-desc llama)) 0))))
 
+(test-group "embeddings"
+  ;; embeddings must be requested at context construction, so use a separate
+  ;; small instance; the vector must have exactly n_embd real components,
+  ;; queried from the model itself
+  (let ((emb (make <llama> #:model-path model-path #:embeddings #t #:n-ctx 64)))
+    (let ((vec (llama-embed emb "hello")))
+      (test-assert "embedding is n-embd reals"
+        (and (pair? vec)
+             (every real? vec)
+             (= (length vec) (swig:llama-model-n-embd (llama-model emb))))))
+    (close-llama emb)))
+
 (test-group "tokenize round trip"
   (define text "The quick brown fox jumps over the lazy dog.")
   (define toks (llama-tokenize llama text))

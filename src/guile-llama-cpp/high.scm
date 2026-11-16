@@ -197,7 +197,7 @@
      ((eq? (llama-mirostat self) #f)
       (add (if (<= (llama-temp self) 0.0)
                (swig:llama-sampler-init-greedy)
-                (swig:llama-sampler-init-dist (llama-seed self)))))
+               (swig:llama-sampler-init-dist (llama-seed self)))))
      (else
       (swig:llama-sampler-free chain)
       (release-native! self)
@@ -210,14 +210,22 @@
   (swig:llama-vocab-n-tokens (llama-vocab self)))
 
 (define-method (llama-model-desc (self <llama>))
+  ;; llama.cpp 1.0 llama_model_desc returns the FULL description length and
+  ;; truncates the buffer (verified: 13 for any cap <= 13), so n >= cap means
+  ;; "did not fit" -- grow and retry as in chat-render; "" covers a genuinely
+  ;; empty description and the -1 failure (output buffer cleared).
   ;; subbytevector is not exported by (rnrs bytevectors) on all guile 3.0
   ;; releases; bytevector-copy! is, so copy the prefix instead of slicing.
-  (let ((buf (make-bytevector 256 0)))
-    (let* ((n (swig:llama-model-desc (llama-model self) buf))
-           (len (max n 0))
-           (out (make-bytevector len 0)))
-      (bytevector-copy! buf 0 out 0 len)
-      (utf8->string out))))
+  (let retry ((cap 64))
+    (let ((buf (make-bytevector cap 0)))
+      (let ((n (swig:llama-model-desc (llama-model self) buf)))
+        (cond
+         ((< n 0) "")
+         ((>= n cap) (retry (* 2 (+ n 1))))
+         (else
+          (let ((out (make-bytevector n 0)))
+            (bytevector-copy! buf 0 out 0 n)
+            (utf8->string out))))))))
 
 ;;; ---- reset ----
 
@@ -364,7 +372,7 @@ bytevectors are still accumulated unchanged for the final joined decode"
         ;; longest prefix does not decode, the tail is corrupt model output and
         ;; is dropped silently (the callback only ever sees valid strings)
         (when (and callback (> (bytevector-length pending) 0))
-          (receive (text carry) (split-decodable-utf8 pending)
+          (receive (text) (split-decodable-utf8 pending)
             (when (> (string-length text) 0)
               (callback text))))
         (reverse pieces))

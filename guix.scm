@@ -84,7 +84,7 @@
       automake
       libtool
       pkg-config
-      swig-next))
+      swig))
   (inputs (list
   		  guile-3.0
   		  guile-lib

@@ -14,10 +14,21 @@ GUILE_LOAD_PATH="$abs_top_srcdir:$abs_top_srcdir/src:${GUILE_LOAD_PATH}"
 GUILE_LLAMA_CPP_LIB="${abs_top_builddir}/src/.libs/libguile_llama_cpp.so"
 GUILE_LLAMA_CPP_QUIET=1
 
-LLAMA_LIBDIR="$(PKG_CONFIG_PATH=$(cd "$abs_top_srcdir" && pwd)/.local-llama/installed/lib/pkgconfig pkg-config --variable=libdir llama 2>/dev/null)"
+# locate libllama: (i) ask pkg-config with the AMBIENT PKG_CONFIG_PATH (the
+# installation configure used, wherever the user put it), (ii) the
+# .local-llama dev-provisioning directory; accept whichever directory
+# actually contains the library (soname .so.1 or bare .so)
+LLAMA_LIBDIR=""
+for dir in "$(pkg-config --variable=libdir llama 2>/dev/null)" \
+           "$(PKG_CONFIG_PATH="$abs_top_srcdir/.local-llama/installed/lib/pkgconfig" pkg-config --variable=libdir llama 2>/dev/null)"; do
+    if test -n "$dir" && { test -e "$dir/libllama.so.1" || test -e "$dir/libllama.so"; }; then
+        LLAMA_LIBDIR="$dir"
+        break
+    fi
+done
 
-if test ! -f "$GUILE_LLAMA_CPP_LIB" || test ! -f "$LLAMA_LIBDIR/libllama.so.1"; then
-    echo "SKIP: build tree stale -- libguile_llama_cpp.so or libllama.so.1 not found (run configure && make, and point PKG_CONFIG_PATH at llama.cpp)"
+if test ! -f "$GUILE_LLAMA_CPP_LIB" || test -z "$LLAMA_LIBDIR"; then
+    echo "SKIP: libguile_llama_cpp.so or libllama.so not found -- run configure && make, with PKG_CONFIG_PATH pointing at the lib/pkgconfig directory of your llama.cpp installation (also probed $abs_top_srcdir/.local-llama/installed/lib/pkgconfig)"
     exit 77
 fi
 
