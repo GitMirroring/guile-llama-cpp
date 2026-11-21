@@ -1,0 +1,27 @@
+# GNU build system artifacts
+/autom4te.cache/
+/configure~
+/aclocal.m4~
+/config.status
+/config.status~
+/config.log
+/config.cache
+/libtool
+/Makefile
+/src/Makefile
+/pre-inst-env
+/build-aux/config.rpath
+
+# SWIG + compiler outputs
+/src/llama_wrap.cxx
+*.o
+*.lo
+*.la
+*.so
+*.go
+/.libs/
+/.deps/
+
+# test harness output
+*.log
+*.trs
